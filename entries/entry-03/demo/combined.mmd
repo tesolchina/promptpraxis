@@ -1,0 +1,48 @@
+%% Combined map — §1 Introduction feeding §2 Literature review, Jwa (2027), p.1–p.3.
+%% Optional view: the two verified maps joined at the study declaration.
+%% Every node carries a short quoted anchor and a page; dashed edges are inferred.
+flowchart TD
+    subgraph S1["§1 Introduction · p.1–2"]
+        A["territory: 'diverse sectors of society' · p.1"]
+        B["context: 'educational contexts' · p.1"]
+        C["L2 writer: 'especially for L2 writers' · p.1"]
+        D["writing skill: 'translation, revision, editing, paraphrasing …' · p.1"]
+        E["criticism: 'opaque information processing, misinformation generation …' · p.1"]
+        F["offset: 'explicit control over sophisticated discourse skills' · p.1"]
+        G["concern survey: JSLW 62nd volume (2023) · p.1–2"]
+        H["declaration: 'the present study examines a pedagogical model' · p.2"]
+        A -->|narrows| B
+        B -->|narrows| C
+        C -->|narrows| D
+        B -->|criticism-then-offset| E
+        F -->|offsets| E
+        D -->|turns to concerns| G
+        G -->|documents| H
+    end
+
+    subgraph S2["§2 Literature review · p.2–3"]
+        R1["¶4 survey: consensus — 'not whether but how to use GenAI' · p.2"]
+        R2["¶5 survey: roles + feedback-quality evidence · p.2"]
+        R3["¶6 criticism-then-offset: feedback engagement · p.2"]
+        R4["¶7 survey → gap: scaffolding, voice, agency · p.2"]
+        R5["¶8 explicit pivot: theory → empirical · p.2–3"]
+        R6["¶9 survey: empirical cases · p.3"]
+        R7["¶10 gap: comprehensive long-term model · p.3"]
+        G1["gap: feedback processing/engagement · p.2"]
+        G2["gap: sustained explicit systematic scaffolding · p.2"]
+        G3["gap: comprehensive instructional model · p.3"]
+        RQ(["milestone RQ: 'How do students engage with the evolving instructional model …?' · p.3"])
+        R1 -.->|inferred: sets up the review| R2
+        R2 -->|documents| R3
+        R3 -->|lands on| G1
+        R4 -->|lands on| G2
+        R5 -->|pivots| R6
+        R6 -.->|inferred: points to what is missing| R7
+        R7 -->|lands on| G3
+        G1 -.->|inferred: accumulates toward| RQ
+        G2 -.->|inferred: accumulates toward| RQ
+        G3 -->|leads to| RQ
+        R7 -->|declares need behind| RQ
+    end
+
+    H -.->|inferred: frames the review that follows| R1

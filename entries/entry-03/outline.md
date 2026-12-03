@@ -78,3 +78,10 @@ Step 3 of a 2019-style... — see page (drafted in the gated page)
 - Build chain: `entry_body.html` + `header.html` → `build.py` → `02-embed.html` → upload to `ieee/` on the ECS box (NOT `/var/www/blog.ieee/assets` — path trap documented)
 - **Gate rule (Simon, 24 Nov 2026): password gates live INSIDE the iframe embed (`0X-embed.html`), never in WordPress content** — removing a password must never involve a WordPress operation. (Entry 02's WP-side gate was stripped 24 Nov via REST with fresh credentials; entries 03+ gate embed-side only, same SHA-256 pattern, series password.)
 - Style rules learned in Entry 02 (Traci): **no prose colons**, **users as sentence subjects** (no GUI/API/tech-terms as subjects), parallel headings, reference tables/figures before showing them, word cap ~1,600
+
+## Superseded 3 Dec 2026 (D1 + frame)
+
+- This 24 Nov draft is archived, not maintained. Its "six maps / whole-paper overview" scope was dropped; the settled scope is Introduction and literature review only, up to Method.
+- The current outline is [`outline-en.md`](outline-en.md), written to the five-point frame Simon set before any reading.
+- The roadmap skill item now lives under `entries/entry-03/skill/`; the BYOK upload-a-PDF front end remains a later-stage item, one sentence in the entry only.
+- Do not rewrite this file; keep it as the prior record.

@@ -1,0 +1,31 @@
+%% Review map — Jwa (2027) §2 Literature review, p.2–p.3, up to §3.1 Method.
+%% Every node carries a short quoted anchor and a page; no node without an anchor.
+%% Solid edge = the paragraph ends on that point in the text.
+%% Dashed edge = implicit link, marked inferred; it is not drawn as a stated pivot.
+%% RQ node is the milestone; check each edge that reaches it.
+flowchart TD
+    R1["¶4 survey: consensus — 'not whether but how to use GenAI' · p.2"]
+    R2["¶5 survey: 'serve versatile roles' + feedback-quality evidence · p.2"]
+    R3["¶6 criticism-then-offset: how students engage with feedback · p.2"]
+    O3["offset: Yan & Zhang (2024) engagement patterns · p.2"]
+    R4["¶7 survey → gap: partial implementation, voice, agency · p.2"]
+    R5["¶8 explicit pivot: theoretical proposals → empirical research · p.2–3"]
+    R6["¶9 survey: empirical cases — ADDIE, one-week practicum, two-week intervention · p.3"]
+    R7["¶10 gap: comprehensive, long-term instructional model · p.3"]
+    G1["gap: 'how students actually process or engage with feedback' · p.2"]
+    G2["gap: 'more sustained, explicit, and systematic scaffolding' · p.2"]
+    G3["gap: 'building a comprehensive GenAI-assisted L2 writing instructional model' · p.3"]
+    RQ(["milestone RQ: 'How do students engage with the evolving instructional model in the ChatGPT-assisted L2 writing classroom?' · p.3"])
+
+    R1 -.->|inferred: sets up the review| R2
+    R2 -->|documents| R3
+    R3 -->|lands on| G1
+    R3 -.->|offsets| O3
+    R4 -->|lands on| G2
+    R5 -->|pivots| R6
+    R6 -.->|inferred: points to what is missing| R7
+    R7 -->|lands on| G3
+    G1 -.->|inferred: accumulates toward| RQ
+    G2 -.->|inferred: accumulates toward| RQ
+    G3 -->|leads to| RQ
+    R7 -->|declares need behind| RQ

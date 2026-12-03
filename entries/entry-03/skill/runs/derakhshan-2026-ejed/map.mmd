@@ -1,0 +1,37 @@
+---
+title: "Derakhshan et al. 2026 (EJED) — Introduction + Review map, scope to Method"
+---
+flowchart TD
+  subgraph INT["§1 Introduction (PDF p.1–2, left column)"]
+    I1["A-I1 territory: AI in L2 education"]
+    I2["A-I2 pivot: teachers; decision-making construct"]
+    I3["A-I3 survey: decision-making matters for outcomes"]
+    I4["A-I4 milestone: RQ1 (PDF p.2)"]
+    I1 -->|"narrows"| I2
+    I2 -->|"documents"| I3
+    I3 -->|"surfaces gap"| I4
+  end
+
+  subgraph REV["§2 Literature Review (PDF p.2–4)"]
+    L1["A-L1 survey: AI affordances"]
+    L2["A-L2 survey: teacher-related AI factors"]
+    L3["A-L3 definition: decision-making construct"]
+    L4["A-L4 survey: decision-making conditions"]
+    L5["A-L5 survey: EFL decision-making; closing gap"]
+    L6["A-L6 declaration: social constructivism"]
+    L7["A-L7 declaration: TAM"]
+    L8["A-L8 synthesis: complementary frameworks"]
+    L9["A-L9 restated gap + study aim"]
+  end
+
+  L1 -.->|"implicit landing"| L2
+  L2 -.->|"implicit landing"| L3
+  L3 -->|"documents"| L4
+  L4 -->|"documents"| L5
+  L5 -->|"feeds gap"| L9
+  L6 -->|"complements"| L7
+  L7 -->|"synthesized in"| L8
+  L8 -->|"grounds"| L9
+  I4 -.->|"review closes back to"| L9
+
+  classDef implicit stroke-dasharray: 4 3;

@@ -1,0 +1,4 @@
+# Full-text extracts of paywalled or third-party papers stay local.
+skill/runs/*/pages/
+skill/runs/*/raw-layout.txt
+*.pdf

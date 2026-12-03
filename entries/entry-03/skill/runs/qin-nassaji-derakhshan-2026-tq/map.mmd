@@ -1,0 +1,63 @@
+---
+title: "Qin, Nassaji & Derakhshan 2026 (TQ) — Introduction + Review map, scope to Method"
+---
+flowchart TD
+  subgraph INT["§1 Introduction (PDF p.2–5)"]
+    I1["B-I1 territory: positive psychology in L2"]
+    I2["B-I2 survey: enjoyment + vitality"]
+    I3["B-I3 survey: cognitive flexibility"]
+    I4["B-I4 survey: reflective teaching"]
+    I5["B-I5 proposed link CF ↔ RT"]
+    I6["B-I6 reverse link RT → CF / emotion"]
+    I7["B-I7 gap: mediation under-examined"]
+    I8["B-I8 declaration: serial mediation MMR design"]
+    I1 -->|"narrows"| I2
+    I2 -->|"documents constructs"| I3
+    I3 -->|"documents constructs"| I4
+    I4 -->|"proposes link"| I5
+    I5 -->|"offsets / reverses"| I6
+    I6 -->|"surfaces gap"| I7
+    I7 -->|"declares design"| I8
+  end
+
+  subgraph REV["§2 Literature Review (PDF p.5–13)"]
+    L1["B-L1 survey: RT and CF central"]
+    L2["B-L2 survey: CF supports RT"]
+    L3["B-L3 survey: enjoyment/vitality resources"]
+    L4["B-L4 gap: serial mediation untested; Figure 1"]
+    E1["B-E1 survey: FLE / enjoyment definition"]
+    E2["B-E2 survey: enjoyment vs energy/enthusiasm"]
+    E3["B-E3 survey: enjoyment dimensions; gap"]
+    E4["B-E4 survey: teaching enjoyment studies"]
+    E5["B-E5 survey: predictors; RT/CF gap"]
+    V1["B-V1 survey: vitality concept"]
+    V2["B-V2 survey: vitality dimensions; SDT"]
+    V3["B-V3 survey: vitality studies; CF/RT gap"]
+    C1["B-C1 survey: CF definition"]
+    C2["B-C2 survey: CF as balanced choice"]
+    C3["B-C3 survey: CF in EFL; RT gap"]
+    R1["B-R1 survey: RT definition/types"]
+    R2["B-R2 survey: RT empirical studies"]
+    S1["B-S1 milestone: hypotheses H1–H6 (p.12)"]
+    S2["B-S2 model alignment with SEM"]
+  end
+
+  L1 -->|"documents"| L2
+  L2 -->|"feeds"| L4
+  L3 -->|"feeds"| L4
+  E1 -->|"documents"| E2
+  E2 -->|"documents"| E3
+  E3 -->|"documents"| E4
+  E4 -->|"documents"| E5
+  V1 -->|"documents"| V2
+  V2 -->|"documents"| V3
+  C1 -->|"documents"| C2
+  C2 -->|"documents"| C3
+  R1 -->|"documents"| R2
+  E5 -.->|"implicit landing"| S1
+  V3 -.->|"implicit landing"| S1
+  C3 -.->|"implicit landing"| S1
+  R2 -.->|"implicit landing"| S1
+  L4 -->|"lands on"| S1
+  S1 -->|"justified by"| S2
+  I8 -.->|"review converges on"| S1

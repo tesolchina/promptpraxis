@@ -1,0 +1,21 @@
+%% Intro map — Jwa (2027) §1 Introduction, p.1–p.2.
+%% Every node carries a short quoted anchor and a page; no node without an anchor.
+%% Edge relation words: narrows / offsets / documents / declares.
+%% Solid edge = stated in the text; dashed = reconstructed (inferred).
+flowchart TD
+    A["territory: 'diverse sectors of society' · p.1"]
+    B["context: 'educational contexts' · p.1"]
+    C["L2 writer: 'especially for L2 writers' · p.1"]
+    D["writing skill: 'translation, revision, editing, paraphrasing, content searching, and text generation' · p.1"]
+    E["criticism: 'opaque information processing, misinformation generation, restricted context, and apathetic interactions' · p.1"]
+    F["offset: 'explicit control over sophisticated discourse skills' · p.1"]
+    G["concern survey: JSLW 62nd volume (2023) · p.1–2"]
+    H["declaration: 'the present study examines a pedagogical model that fully integrates ChatGPT into all stages of the writing process' · p.2"]
+
+    A -->|narrows| B
+    B -->|narrows| C
+    C -->|narrows| D
+    B -->|criticism-then-offset| E
+    F -->|offsets| E
+    D -->|turns to concerns| G
+    G -->|documents| H
