@@ -1,0 +1,32 @@
+flowchart TD
+    %% Section 1 Introduction: paragraphs P1-P3
+    P1["P1 p.1 (155 words): GenAI/ChatGPT in society and education<br/>criticism: opaque information processing, misinformation generation, restricted context, apathetic interactions (Garg et al., 2023)<br/>strength: explicit control over sophisticated discourse skills (Benzon, 2023, p.1)<br/>benefits for L2 writers: alleviate cognitive burden (Guo et al., 2022; Zhang et al., 2023); facilitate L2 acquisition (Song & Song, 2023; Strobl et al., 2024)"]
+    P2["P2 p.1-p.2 (145 words): GenAI-assisted L2 writing as a prominent area of inquiry<br/>JSLW 62nd volume (2023) disciplinary dialogue; many scholars hesitant about classroom integration<br/>chief concern: overreliance undermines agency and identity, plagiarism risk (Cardon et al., 2023; Pecorari, 2023)<br/>Kubota (2023): learning partner vs formidable competitor / dictator, stripping creativity, critical thinking, writing competence (p.2)"]
+    P3["P3 p.2 (87 words): PRESENT STUDY (explicitly named)<br/>pedagogical model fully integrating ChatGPT into planning, drafting, revising; authentic South Korean university EFL writing class; action research; evolves with student needs and teacher insight<br/>contribution: pedagogically sound AI-assisted writing classroom model; effectiveness for enhancing AI literacy"]
+
+    %% Section 2 Literature review: paragraphs P4-P11
+    P4["P4 p.2 (101 words): GenAI changes in L2 writing pedagogy<br/>immediate, individualized, detailed feedback; value of GenAI-assisted intervention examined in many ways<br/>Pecorari (2023): at the forefront is not whether but how to use GenAI<br/>consensus favoring incorporation; most research explores actual effects on L2 writing"]
+    P5["P5 p.2 (266 words): Versatile roles and feedback-quality evidence<br/>roles: alleviate cognitive/linguistic burden (Yan, 2023; Yuan et al., 2024; Zou & Huang, 2024); generate text (Godwin-Jones, 2022); grammar/syntactic corrections (Steiss et al., 2024; Tsai et al., 2024); automatic writing evaluation (Shi et al., 2025; Wang et al., 2024)<br/>GenAI WCF quality surpasses corpus-based traditional systems (cf. Yan & Zhang, 2024)<br/>Tsai et al. (2024): 44 essays revised, rated higher; Song & Song (2023): 12-week AI platform outperformed teacher-led class; Strobl et al. (2024): critical noticing, value-added revisions, content focus"]
+    P6["P6 p.2 (113 words): Prior literature documents writing improvement; high feedback quality and student uptake<br/>GAP-A: this evidence does not reveal how students actually process or engage with feedback; further claims provisional<br/>Yan & Zhang (2024): behavioral, cognitive, affective engagement; levels/patterns vary by language proficiency"]
+    P7["P7 p.2 (403 words): GAP-B: partial implementation - short-term trial or post-writing stage, research purposes only; scarce pedagogical models for full effective integration into curricula<br/>theory: Barrot (2023, 2024); Su et al. (2023); Wang (2024) three functions; Sandstead & Kibler (2025) AI-supported / AI-empowered / AI-directed (Ouyang & Jiao, 2021 framework)<br/>AI text intertextual (Kristeva, 1986), multivoiced (Wertsch, 1998), lacks human author voice; maintain agency and authenticity, appropriate AI feedback (Tardy, 2006)<br/>AI literacy scholarship (Hyland, 2026; Ng et al., 2021; Wang & Wang, 2025; Warschauer et al., 2023); scaffolding needed for prompting skills and engagement without losing voice/agency"]
+    P8["P8 p.2-p.3 (153 words): Additional theory<br/>Barrot (2024): ChatGPT at each writing stage; Su et al. (2023): argumentative writing integration methods; ChatGPT reactive nature; evaluation rubrics and argumentation schemes/frameworks<br/>beyond theory: growing empirical research (Strobl et al., 2024; Tseng & Lin, 2024; Yan, 2023)"]
+    P9["P9 p.3 (217 words): Empirical cases<br/>Tseng & Lin (2024): ADDIE model (Aldoobie, 2015), Taiwanese university EFL, autobiography, personalized prompts, voice/autonomy preserved<br/>Yan (2023): 116 EFL students, one-week practicum, five tasks, tip exchange and peer review<br/>Strobl et al. (2024): two-week synthesis writing, two sources, compare drafts, reflecting/noticing/revising"]
+    P10["P10 p.3 (169 words): Overall, studies show implementation paths; maximize gains while upholding integrity<br/>GAP-C: mainly short-term trials for research only (Strobl et al., 2024; Tsai et al., 2024; Yan, 2023); research on potential roles (Barrot, 2023, 2024; Godwin-Jones, 2022; Su et al., 2023; Wang, 2024) or writing improvement (Song & Song, 2023; Steiss et al., 2024; Strobl et al., 2024; Tsai et al., 2024)<br/>little attention to a comprehensive GenAI-assisted L2 writing instructional model; long-term trial warranted; need empirical investigation into systematic embedding"]
+    P11["P11 p.3 (148 words): PRESENT STUDY (explicitly named)<br/>action research; analyze ChatGPT implementation in an authentic L2 writing classroom; develop thorough instructional model fostering agency and autonomy; dynamic adaptation to student needs and teacher insights<br/>embed ChatGPT in existing university-level EFL course across pre-, during-, post-writing; not a short-term research-only practicum; expected: assist writing initiation, yield learning gains<br/>RQ: How do students engage with the evolving instructional model in the ChatGPT-assisted L2 writing classroom?"]
+
+    %% Explicit reading-order / continuation edges (solid)
+    P1 -->|As such| P2
+    P2 -->|Investigating these concerns| P3
+    P4 --> P5
+    P5 -->|As such, previous literature| P6
+    P6 -->|Another point worth noting| P7
+    P7 -->|Additional theoretical knowledge| P8
+    P8 -->|One such study| P9
+    P9 -->|Overall, these studies| P10
+
+    %% Inferred / implicit landing edges (dotted)
+    P3 -. restated with RQ .-> P11
+    P2 -. inferred echo: agency/identity concern -> agency/autonomy aim .-> P11
+    P6 -. inferred: unresolved how-students-engage question .-> P11
+    P7 -. inferred: partial-implementation gap .-> P11
+    P10 -. text says gap suggests need for further empirical work; present study named only in P11 .-> P11

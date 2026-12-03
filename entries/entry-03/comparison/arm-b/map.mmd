@@ -1,0 +1,45 @@
+%% intro-mapper v1.1 — arm-b, Jwa (2027) Introduction + review, up to Method
+%% Solid edge = verified transition; dashed edge = inferred (edge gate v1.1).
+flowchart TD
+  subgraph INT["Section 1 Introduction (p.1–p.2)"]
+    N1["N1 P1 territory ladder · p.1"]
+    N1a["N1a limitation (counter-move) · p.1"]
+    N1b["N1b offset (counter-move) · p.1"]
+    N2["N2 concern cluster · p.1–p.2"]
+    N3["N3 declaration / niche · p.2"]
+    N1a -->|"offsets"| N1b
+    N1 -->|"narrows / pivots to concern"| N2
+    N2 -->|"declares"| N3
+  end
+
+  subgraph REV["Section 2 Literature review (p.2–p.3)"]
+    N4["N4 consensus: how to use · p.2"]
+    N5["N5 roles & feedback quality · p.2"]
+    N6["N6 gap: feedback engagement · p.2"]
+    N7["N7 partial use; agency/voice · p.2"]
+    N8["N8 theory + empirical integration · p.2–p.3"]
+    N9["N9 three classroom interventions · p.3"]
+    N10["N10 gap repeat: long-term model · p.3"]
+  end
+
+  N11(["N11 milestone: research question · p.3"])
+
+  %% section hand-off and review chain
+  N3 -.->|"hands off; adjacency only"| N4
+  N4 -.->|"documents effects; adjacency"| N5
+  N5 -->|"documents, then however"| N6
+  N6 -->|"pivots to second limitation"| N7
+  N7 -->|"continues theory survey"| N8
+  N8 -->|"exemplifies empirical studies"| N9
+  N9 -->|"summarizes studies"| N10
+  N10 -->|"declares study against gap"| N11
+
+  %% implicit landings on the present study (unnamed in each block)
+  N4 -.->|"implicit landing"| N11
+  N5 -.->|"implicit landing"| N11
+  N7 -.->|"implicit landing"| N11
+  N8 -.->|"implicit landing"| N11
+  N9 -.->|"implicit landing"| N11
+
+  %% gap restatement
+  N6 -.->|"repeat gap (general form)"| N10
