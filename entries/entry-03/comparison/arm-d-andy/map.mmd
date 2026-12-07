@@ -1,0 +1,39 @@
+%% arm-d-andy — intro-mapper v1.1 (with skill, without narration)
+%% Source: Soomin Jwa (2027), DOI: 10.1016/j.jslw.2026.101387 (pp. 1-3, paragraphs 1-11, up to Method)
+%% Packaging note: Combines the two section maps from independent-ai-run/ in separate subgraphs with zero added cross-section edges.
+%% Scope distinction: P1-P3 shows local sequential narrowing (Pass 1); P1-P11 overall forms a two-pass structure (early preview at P3, re-derivation P4-P10, milestone RQ at P11).
+%% Edge styling: Solid arrow (-->) = verified (10/14); dashed arrow (-.->) = inferred (4/14); 0 unverified.
+flowchart TD
+  subgraph SEC1["Section 1: Introduction (pp. 1-2, P1-P3 — local narrowing, Pass 1)"]
+    P1["¶1 ChatGPT benefits and limits"]
+    P2["¶2 Concerns: agency, identity, plagiarism"]
+    P3["¶3 Early declaration: classroom model"]
+
+    P1 -->|"I-E1 At the same time: inherent limitations"| P1
+    P1 -->|"I-E2 nevertheless: discourse skills offset"| P1
+    P1 -->|"I-E3 As such: emerges as inquiry"| P2
+    P2 -->|"I-E4 Investigating these concerns"| P3
+  end
+
+  subgraph SEC2["Section 2: Literature review (pp. 2-3, P4-P11 — Pass 2 to Milestone P11)"]
+    P4["¶4 Consensus: not whether, how"]
+    P5["¶5 Feedback and writing gains"]
+    P6["¶6 Provisional gains; missing engagement"]
+    P7["¶7 Partial trials; voice, scaffolding"]
+    P8["¶8 Stage frameworks; empirical pivot"]
+    P9["¶9 Empirical classroom/practicum interventions"]
+    P10["¶10 Gap: comprehensive long-term model"]
+    P11(["¶11 Milestone: re-declaration and RQ"])
+
+    P4 -.->|"LR-E1 frames focus on effects [inferred]"| P5
+    P5 -->|"LR-E2 As such: documents then qualifies"| P6
+    P6 -->|"LR-E3 Another point: partial implementation"| P7
+    P7 -->|"LR-E4 Additional theoretical knowledge"| P8
+    P8 -->|"LR-E5 Beyond theoretical: empirical pivot"| P9
+    P9 -->|"LR-E6 Overall: synthesizes short-term limit"| P10
+    P10 -->|"LR-E7 answers gap: action research"| P11
+
+    P6 -.->|"LR-E8 implicit landing: engagement gap [inferred]"| P11
+    P7 -.->|"LR-E9 implicit landing: scaffolding/agency [inferred]"| P11
+    P7 -.->|"LR-E10 repeat: short-term/model gap [inferred]"| P10
+  end
