@@ -5,9 +5,12 @@ description: Map the rhetorical structure of a conventional empirical paper's In
 
 # intro-mapper
 
-**Version.** v1.1, 3 December 2026. v1 was written from the demonstration; v1.1 adds the four rules the second and third
-runs showed were missing (layout check, grain default, milestone alternatives, edge gate). The worked example behind the
-skill is [`../demo/`](../demo/); the two runs behind v1.1 are [`runs/`](runs/).
+**Version.** v1.2, 8 December 2026. v1 was written from the demonstration; v1.1 adds the four rules the second and third
+runs showed were missing (layout check, grain default, milestone alternatives, edge gate). v1.2 scopes the ladder rule —
+which v1.1 stated without a span, and which read as a blanket ban — after two operators ran the routine without narration
+and both reported the paper as two-pass. The worked example behind the skill is [`../demo/`](../demo/); the two runs
+behind v1.1 are [`runs/`](runs/); the two external packages behind v1.2 are
+[`../comparison/arm-d-andy/`](../comparison/arm-d-andy/) and `arm-e-winnie` (private, pending deposit).
 
 ## What this solves in one sentence
 
@@ -114,7 +117,14 @@ the paper's own word and the template word disagree, print both and let the pape
 to produce: a research question, a hypothesis set, or a stated aim. When a paper states hypotheses, the hypothesis block
 is the milestone, and the count of edges reaching it is taken against the block, not against a single sentence. When a
 paper previews its model in the introduction and re-derives it in the review, mark the map `two-pass` and do not draw a
-single vertical ladder over it.
+single vertical ladder across the whole passage.
+
+**Scope of the ladder rule (added in v1.2; v1.1 stated it without a span and it read as a blanket ban).** What the rule
+refuses is one ladder spanning preview and re-derivation — the stretch where the argument stops narrowing and starts
+laying out a model. Local narrowing inside the previewing span is still drawn: if the first paragraphs run territory →
+context → population → skill, with counter-moves inside the rungs, draw that ladder over its own paragraphs, label it
+`local ladder (¶a–¶b)`, and keep the milestone at the passage end. One check settles the span: does the last rung sit in or
+before the paragraph that first previews the model? If the ladder runs past that paragraph, it is the refused shape.
 
 **Observable criteria.**
 
@@ -208,6 +218,20 @@ with evidence: [`runs/failures.md`](runs/failures.md).
 
 The two failures worth carrying into any future revision are F-5 and F-7. F-5 breaks the skill's own reproducibility
 rule; F-7 breaks the honesty of the artefact. Everything else is a matter of saying where the templates stop.
+
+### What the two external runs changed (v1.2, 8 Dec 2026)
+
+Two operators were handed the passage and v1.1 with no narration. Both produced 11 nodes and 14 edges, and both marked
+the paper `two-pass` — because v1.1's Step 5 told them to. Their agreement is transfer, not discovery: the rule
+reproduced itself in two new pairs of hands. The one relation that did not travel is the ladder; neither run's headline
+was the narrowing, and the composition depends on that ladder being drawn somewhere.
+
+| Failure | What happened | Where it is now handled |
+|---|---|---|
+| F-8 ladder read as global | F-6's rule ("do not draw a single vertical ladder over it") named no span, so a mapper could read a paper that narrows in its first three paragraphs and then previews a model as having no ladder at all | Step 5 scope clause: `local ladder (¶a–¶b)`, bounded by the preview paragraph |
+
+The lesson is the one F-6 taught, one level down: a refusal rule has to say what it refuses *for*, or it gets applied to
+the whole document.
 
 
 ## Applicability limits
