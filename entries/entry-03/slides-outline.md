@@ -9,15 +9,15 @@
 **The budget.** 1,400 words spoken at a normal pace is about eleven minutes. 15 speaking slides at roughly 90 words each is that. The numbers below are ceilings, not targets: going under is fine, going over means the transcript has to be cut later.
 
 | Part | Slides | Words in the transcript |
-| --- | --- | --- |
+|-|-|-|
 | Title | 1 | 30, not counted |
-| 1 Step 3's gap | 2 | 170 |
-| 2 What the routine leaves undone | 2 | 180 |
-| 3 From narration to map | 2 | 200 |
-| 4 What a skill is | 2 | 190 |
-| 5 Demonstration, the grammar of this paper | 3 | 280 |
-| 6 What the map can and cannot do | 2 | 180 |
-| 7 The reader's first exercise | 2 | 180 |
+| 1 The gap: advice protects focus, but does not teach reading | 2 | 170 |
+| 2 What stays with you, what the agent can take over | 2 | 180 |
+| 3 From your recorded reading to a visible map | 2 | 200 |
+| 4 What a skill means in the agent workflow | 2 | 190 |
+| 5 One paper, mapped and checked against the text | 3 | 280 |
+| 6 What the map gives the reading, and what it withholds | 2 | 180 |
+| 7 Your first pass working with the agent | 2 | 180 |
 
 ---
 
@@ -31,33 +31,35 @@
 
 **Say (about 30 words, not counted):** what this is and what it is not, in one breath. One entry, one paper, one section pair, and the reading is still yours.
 
-## Part 1 · Step 3's gap — 2 slides, 170 words
+## Part 1 · The gap: advice protects focus, but does not teach reading
 
-### Slide 2 · Five suggestions, one sentence each
+### Slide 2 · The column says “actually read” but never shows how
 
-**On the slide:** the five in a row, shrunk to verb phrases. Put the reading in the schedule · fix a sequence · empty the queue or let it go · cut the distractions · make it pleasant.
+**On the slide:** the column’s five moves in a row, shrunk to verb phrases. Put the reading in the schedule · fix a sequence · empty the queue or let it go · cut the distractions · make it pleasant. The question sits underneath them.
 
-- Step 3 of a six-step routine, the step where technology gets switched off
-- Five suggestions, all of them good
-- The quote underneath: "the tricky part — you have to actually read"
+- Nature Career column: set aside time, energy, and concentration for reading
+- It never says how the reading itself works — only how to protect the time around it
+- The quote underneath: “the tricky part — you have to actually read”
+- The question this entry picks up: how can agentic AI help us read?
 
-**Say:** where the series stopped, and that her five suggestions are not the problem. Do not re-explain RSS or Zotero; if the reader did not read Entry 02, one clause is enough.
+**Say:** the column’s suggestions are not the problem; they stop at defending focus and never open the reading itself. That gap is the question this entry takes up: now that agentic AI is available, what can it actually do to help us read? Do not re-explain RSS or Zotero; if the reader did not read Entry 02, one clause is enough.
 
-### Slide 3 · Advice is not a method
+### Slide 3 · We read ourselves; then the agent learns the route
 
-**On the slide:** three lines, and the first one is the argument.
+**On the slide:** four lines, and the first one is the position.
 
-- All five work by limiting technology
-- So they answer: how do I stop drifting
-- They do not answer: what is this paper arguing against
+- The agent does not read the paper for us — the reading stays ours
+- As we read, we write the process down: where sections start and end, what each paragraph does
+- That documented process is what we hand to the agent
+- It then reads B, C, D the same way: we teach it how to read
 
-**Say:** land it once and stop. The sentence to end on is that Step 3 stops at advice, and the rest of this entry is a route through that gap.
+**Say:** we do not hand the paper to AI and wait for a verdict. We read this one ourselves, record the route as we go, and that recorded route is the handover the agent runs on the next papers. The rest of this entry demonstrates that route.
 
-> 批注：这节只做承接，不复述 Entry 02；不要在这里说"AI 能帮你读"，留到 Part 3。
+> 批注：开场两页先立问题（Slide 2）再立立场（Slide 3）；这里 AI 只是被教学的一方，不写成它替人读、替人判断。
 
-## Part 2 · What the routine leaves undone — 2 slides, 180 words
+## Part 2 · What stays with you, what the agent can take over
 
-### Slide 4 · Keep the routines
+### Slide 4 · The reading routines still work
 
 **On the slide:** one line, big. Nothing else. The concession has to look unforced.
 
@@ -65,7 +67,7 @@
 
 **Say:** mean it. Name what a good reading routine actually gets you — the reading happens, the queue moves, the notes exist — then say that working is not the same as producing something you can look at.
 
-### Slide 5 · What you cannot see
+### Slide 5 · What an agent cannot decide for you
 
 **On the slide:** two columns, four items each, equal weight.
 
@@ -76,9 +78,9 @@
 
 > 批注：这一段最容易滑成"AI 真好用"。先让步、再转折，让步要写得像真的。
 
-## Part 3 · From narration to map — 2 slides, 200 words
+## Part 3 · From your recorded reading to a visible map
 
-### Slide 6 · A recording is unwatchable; a map is not
+### Slide 6 · One reading, two artefacts: voice note versus map
 
 **On the slide:** two artefacts side by side, and one line under them. Left: a voice memo icon, labelled with its length. Right: the introduction map, `demo/intro-map.svg`.
 
@@ -88,7 +90,7 @@
 
 **Say:** the GUI→API move from Entry 02, with the object changed: not a library to manage, a paper to see.
 
-### Slide 7 · Why the map is text
+### Slide 7 · Why the map still has to be plain text
 
 **On the slide:** four short reasons, then the price, then the boundary.
 
@@ -100,9 +102,9 @@
 
 > 批注：口述稿只是素材；指不回 demo/ 逐段清单与图的句子不写。
 
-## Part 4 · What a skill is — 2 slides, 190 words
+## Part 4 · What a skill means in the agent workflow
 
-### Slide 8 · A routine written down once
+### Slide 8 · A routine written down once, to repeat on another paper
 
 **On the slide:** the definition as a single sentence, then its four parts as a strip.
 
@@ -111,7 +113,7 @@
 
 **Say:** the word "skill" only after that sentence has been said out loud. Explain it the way you would to a colleague who does not read AI writing — no jargon, no metaphor.
 
-### Slide 9 · And where it refuses
+### Slide 9 · Where the skill itself stops
 
 **On the slide:** the refusal list as one grey block, not as bullets to be read out.
 
@@ -121,9 +123,9 @@
 
 > 批注：这个词第一次出现之前必须先有无术语解释；先抛 skill 再补定义是倒过来的，不允许。
 
-## Part 5 · Demonstration, the grammar of this paper — 3 slides, 280 words
+## Part 5 · One paper, mapped and checked against the text
 
-### Slide 10 · One paper, two maps
+### Slide 10 · One paper, two section maps
 
 **On the slide:** the citation on one line in small type, the scope on the next, then the two map thumbnails.
 
@@ -133,7 +135,7 @@
 
 **Say:** why the scope is narrow on purpose. One section pair is enough to see whether the route works, and claiming the whole paper would be claiming more than one run can support.
 
-### Slide 11 · The run, in order
+### Slide 11 · The agent’s run, step by step
 
 **On the slide:** the seven steps compressed to four, numbered, one line each — do not put seven on a slide.
 
@@ -144,7 +146,7 @@
 
 **Say:** step 2 is the one people skip, and it is the one that decides whether the two maps are right. Mention that the inventory is where a 3–8 word anchor per paragraph gets chosen.
 
-### Slide 12 · Nine of eleven, and the two that are not
+### Slide 12 · Nine of eleven paragraphs, verified
 
 **On the slide:** the number big, the two exceptions named, and one line on the divergence table.
 
@@ -155,9 +157,9 @@
 
 > 批注：不要替 Jwa 写结论；图上每个结构主张都要能回到页码与短引文。
 
-## Part 6 · What the map can and cannot do — 2 slides, 180 words
+## Part 6 · What the map gives the reading, and what it withholds
 
-### Slide 13 · What it does
+### Slide 13 · What the map does for your reading
 
 **On the slide:** one sentence, plus the value in the last line.
 
@@ -167,7 +169,7 @@
 
 **Say:** keep this short. This slide is the answer to "so what", and it is stronger if it takes twenty seconds.
 
-### Slide 14 · What it cannot
+### Slide 14 · What still has to go back to you
 
 **On the slide:** three limits, in order of weight, then what is left to the reader.
 
@@ -179,9 +181,9 @@
 
 > 批注：范围声明放这里，不要塞进开头当免责声明；能做什么、不能做什么分开写，不能只列好处。
 
-## Part 7 · The reader's first exercise — 2 slides, 180 words
+## Part 7 · Your first pass working with the agent
 
-### Slide 15 · Four relations, one paragraph to open
+### Slide 15 · Four relations to look for in one paragraph
 
 **On the slide:** the four relations on one line each, numbered, nothing else.
 
@@ -192,7 +194,7 @@
 
 **Say:** these are not a template, they are what to look for. Name them before opening the paper; a map that has them is checkable, one that does not is decoration. Start with the introduction, three paragraphs, and stop if the paper does not narrow.
 
-### Slide 16 · Your turn, and one sentence forward
+### Slide 16 · Your turn with the next paper
 
 **On the slide:** the instruction, then one line in small type about what comes after.
 
