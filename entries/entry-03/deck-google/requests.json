@@ -1,0 +1,3951 @@
+{
+ "requests": [
+  {
+   "deleteObject": {
+    "objectId": "title_9c885a1f"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "subtitle_b1a4ee51"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_01x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_74009d67",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1700000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_01x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_74009d67",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1700000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 2900000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_01x",
+    "text": "Reading Research Articles with Agentic AI",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_01x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 32,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_01x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_01x",
+    "text": "Turning a paper into a structure you can see · Entry 3 · Prompt & Praxis\nSimon Wang · Andy Zheng · Winnie Fu\nEntry 03 page\nTODO: add author profile pictures\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 73
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 17,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.357,
+        "green": 0.357,
+        "blue": 0.357
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 73,
+     "endIndex": 109
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 13,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.357,
+        "green": 0.357,
+        "blue": 0.357
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 109,
+     "endIndex": 123
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 123,
+     "endIndex": 157
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 12,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.54,
+        "green": 0.54,
+        "blue": 0.54
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_01x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 109,
+     "endIndex": 122
+    },
+    "style": {
+     "link": {
+      "url": "https://procomm.ieee.org/ai-resources/prompt-and-praxis/entry03/"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_459d3521"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_334081f0"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_02x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_b117b77f",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_02x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_b117b77f",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_02x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_02x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_b117b77f",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_02x",
+    "text": "The gap: advice protects focus, but does not teach reading",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_02x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_02x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_02x",
+    "text": "• The column says “actually read”, but never shows how — Gosztyla, Nature Careers, 2022\n• Five habits, all defending the time around reading: put reading in the schedule · fix a sequence (skim, close read, highlight, quick summary) · block out time or clear the queue · cut distractions (PDF reader, Wi-Fi off, phone away) · make it pleasant\n• Written before the LLM era: an LLM can now simulate understanding and produce humanlike text\n• This entry picks up: what can agentic AI actually do to help us read?\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 88
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 88,
+     "endIndex": 342
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 342,
+     "endIndex": 437
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 437,
+     "endIndex": 509
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_02x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 57,
+     "endIndex": 87
+    },
+    "style": {
+     "link": {
+      "url": "https://www.nature.com/articles/d41586-022-01878-7"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_83ea8392"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_e44c6de4"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_03x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_866d3e2c",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_03x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_866d3e2c",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_03x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_03x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_866d3e2c",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_03x",
+    "text": "Key insights: teach AI how to read; AI can scale up",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_03x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_03x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_03x",
+    "text": "• Sending an article to an LLM for a summary or another deliverable is not human-in-the-loop\n• The human reads one article; the AI learns the route and applies the skill to more articles\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_03x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_03x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_03x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 93
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_03x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 93,
+     "endIndex": 187
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_45404aad"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_7eb4e009"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_04x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_4a2aa09b",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_04x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_4a2aa09b",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_04x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_04x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_4a2aa09b",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_04x",
+    "text": "How to teach AI",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_04x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_04x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_04x",
+    "text": "• We video-record the process of reading and commenting on a paper — Jwa, JSLW 75 (2027) 101387\n• Prepare a page showing the paper’s text annotated in both languages: original voice in Chinese, translation in English\n• Then we ask the agent to visualize the analyses\nOne customised reading approach the AI can learn and scale; it is not the only way to read\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 96
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 96,
+     "endIndex": 217
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 217,
+     "endIndex": 267
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 267,
+     "endIndex": 358
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_04x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 69,
+     "endIndex": 95
+    },
+    "style": {
+     "link": {
+      "url": "https://doi.org/10.1016/j.jslw.2026.101387"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_7cf4d53b"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_27c8115c"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_05x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_abf475a9",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_05x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_abf475a9",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_05x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_05x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_abf475a9",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_05x",
+    "text": "What a skill means in the agentic AI workflow",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_05x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_05x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_05x",
+    "text": "• A skill is a written routine: same model, same paper; the steps, output shape, and checks are written down before the reading starts\nContract · steps · outputs · limits\n• It produces a checkable object; it fails out loud with a refusal list; it is revised visibly when evidence breaks it\nSkill file: SKILL.md\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 135
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 135,
+     "endIndex": 171
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 171,
+     "endIndex": 290
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 290,
+     "endIndex": 311
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_05x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 302,
+     "endIndex": 310
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-03/skill/SKILL.md"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_9f79afb2"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_d11b0533"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_06x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_fd11f149",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_06x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_fd11f149",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_06x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_06x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_fd11f149",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_06x",
+    "text": "One paper, mapped and checked against the text",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_06x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_06x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_06x",
+    "text": "• Jwa, JSLW 75 (2027) 101387 · DOI only, no PDF — DOI link\n• Scope: Introduction ¶1–3 and review ¶4–11, stopping at Method\n• 9 of 11 paragraphs verified · 2 inferred · 0 unverified\nTODO: Simon to decide whether this slide stays; the paper is introduced earlier\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 59
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 59,
+     "endIndex": 123
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 123,
+     "endIndex": 181
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 181,
+     "endIndex": 261
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 12,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.54,
+        "green": 0.54,
+        "blue": 0.54
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_06x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 50,
+     "endIndex": 58
+    },
+    "style": {
+     "link": {
+      "url": "https://doi.org/10.1016/j.jslw.2026.101387"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_895e51a2"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_f92b1d45"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_07x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_21c151b3",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_07x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_21c151b3",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_07x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_07x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_21c151b3",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_07x",
+    "text": "Visualization of the human reading",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_07x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_07x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_07x",
+    "text": "Maps from the worked reading: demo folder\nCombined map: combined.svg\nTODO: embed the map thumbnails once the figures are final\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 42
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 42,
+     "endIndex": 69
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 69,
+     "endIndex": 127
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 12,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.54,
+        "green": 0.54,
+        "blue": 0.54
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 30,
+     "endIndex": 41
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-03/demo"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_07x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 56,
+     "endIndex": 68
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-03/demo/combined.svg"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "title_a1a34d10"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "body_710c8877"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_08x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_d544b2fb",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_08x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "slide_d544b2fb",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_08x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_08x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "slide_d544b2fb",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_08x",
+    "text": "The skill of reading the paper",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_08x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_08x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_08x",
+    "text": "• How to present the skill to AI and to human users\n• Machine-readable skill file · a clearer presentation for humans · an AI critical review of the skill\nSkill folder: skill/\nTODO: prepare the supporting pages and artefacts\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 52
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 52,
+     "endIndex": 155
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 155,
+     "endIndex": 176
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 176,
+     "endIndex": 225
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 12,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.54,
+        "green": 0.54,
+        "blue": 0.54
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_08x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 169,
+     "endIndex": 175
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-03/skill"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_9"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_10"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_09x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_8",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_09x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_8",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_09x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_09x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_8",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_09x",
+    "text": "Applying the skill",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_09x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_09x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_09x",
+    "text": "• Andy’s and Winnie’s runs are in the comparison package (arm D pushed; arm E still private)\n• Candidate test paper: Jiang & Hyland (2026), JEAP 80:101647\nTODO: locate Dong et al. (2026), Linguistics and Education; DOI not yet verified\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 93
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 93,
+     "endIndex": 155
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 155,
+     "endIndex": 236
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 12,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.54,
+        "green": 0.54,
+        "blue": 0.54
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_09x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 117,
+     "endIndex": 154
+    },
+    "style": {
+     "link": {
+      "url": "https://doi.org/10.1016/j.jeap.2026.101647"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_4"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_5"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_10x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_3",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_10x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_3",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_10x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_10x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_3",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_10x",
+    "text": "Results of applying the skill",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_10x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_10x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_10x",
+    "text": "Results on the two test papers — pending the runs\n• Jiang & Hyland (2026), JEAP 80:101647\n• Dong et al. (2026), Linguistics and Education — pending verification\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_10x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_10x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_10x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 50
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_10x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 50,
+     "endIndex": 90
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_10x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 90,
+     "endIndex": 161
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_17"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_18"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_11x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_16",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_11x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_16",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_11x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_11x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_16",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_11x",
+    "text": "Apply the skill to other papers — readers using an agent",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_11x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_11x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_11x",
+    "text": "• A skill file other agents can run\n• A second paper provided as a sample\nReaders share their outcome in GitHub issue #31\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 36
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 36,
+     "endIndex": 74
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 74,
+     "endIndex": 122
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_11x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 105,
+     "endIndex": 121
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/issues/31"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_27"
+   }
+  },
+  {
+   "deleteObject": {
+    "objectId": "hea4e9dd7727bef6_0_28"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "title_12x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_26",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 1000000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 381000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "rule_12x",
+    "shapeType": "RECTANGLE",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_26",
+     "size": {
+      "width": {
+       "magnitude": 1100000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 45000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1330000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "updateShapeProperties": {
+    "objectId": "rule_12x",
+    "shapeProperties": {
+     "shapeBackgroundFill": {
+      "solidFill": {
+       "color": {
+        "rgbColor": {
+         "red": 0.0,
+         "green": 0.384,
+         "blue": 0.608
+        }
+       }
+      }
+     },
+     "outline": {
+      "propertyState": "NOT_RENDERED"
+     }
+    },
+    "fields": "shapeBackgroundFill.solidFill.color,outline.propertyState"
+   }
+  },
+  {
+   "createShape": {
+    "objectId": "body_12x",
+    "shapeType": "TEXT_BOX",
+    "elementProperties": {
+     "pageObjectId": "hea4e9dd7727bef6_0_26",
+     "size": {
+      "width": {
+       "magnitude": 7874000,
+       "unit": "EMU"
+      },
+      "height": {
+       "magnitude": 3100000,
+       "unit": "EMU"
+      }
+     },
+     "transform": {
+      "scaleX": 1,
+      "scaleY": 1,
+      "translateX": 635000,
+      "translateY": 1560000,
+      "unit": "EMU"
+     }
+    }
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "title_12x",
+    "text": "Apply the skill to other papers — readers using a chatbot",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "title_12x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 24,
+      "unit": "PT"
+     },
+     "bold": true,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.104,
+        "green": 0.104,
+        "blue": 0.104
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "title_12x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 110,
+     "spaceBelow": {
+      "magnitude": 6,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "insertText": {
+    "objectId": "body_12x",
+    "text": "• A prompt file that instructs a chatbot to interact with the reader\n• A second paper provided as a sample\nReaders share their outcome in issue #31; the chatbot provides the instructions\n",
+    "insertionIndex": 0
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,foregroundColor"
+   }
+  },
+  {
+   "updateParagraphStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "ALL"
+    },
+    "paragraphStyle": {
+     "alignment": "START",
+     "lineSpacing": 115,
+     "spaceBelow": {
+      "magnitude": 8,
+      "unit": "PT"
+     }
+    },
+    "fields": "alignment,lineSpacing,spaceBelow"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 0,
+     "endIndex": 69
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 69,
+     "endIndex": 107
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 107,
+     "endIndex": 187
+    },
+    "style": {
+     "fontFamily": "Arial",
+     "fontSize": {
+      "magnitude": 15,
+      "unit": "PT"
+     },
+     "bold": false,
+     "italic": false,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.2,
+        "green": 0.2,
+        "blue": 0.2
+       }
+      }
+     }
+    },
+    "fields": "fontFamily,fontSize,bold,italic,foregroundColor"
+   }
+  },
+  {
+   "updateTextStyle": {
+    "objectId": "body_12x",
+    "textRange": {
+     "type": "FIXED_RANGE",
+     "startIndex": 138,
+     "endIndex": 147
+    },
+    "style": {
+     "link": {
+      "url": "https://github.com/tesolchina/promptpraxis/issues/31"
+     },
+     "underline": true,
+     "foregroundColor": {
+      "opaqueColor": {
+       "rgbColor": {
+        "red": 0.0,
+        "green": 0.384,
+        "blue": 0.608
+       }
+      }
+     }
+    },
+    "fields": "link,underline,foregroundColor"
+   }
+  }
+ ]
+}
