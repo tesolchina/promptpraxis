@@ -1,0 +1,47 @@
+# Slide walkthrough transcript — Entry 03, 13 Dec 2026
+
+- **Source:** Simon dictation, first draft of the spoken walkthrough for the Entry 03 slides.
+- **Status:** Raw transcript only. Nothing here has been turned into prose. Factual claims still have to be checked against `comparison/`, `demo/`, and `skill/` before they enter the entry.
+- **Purpose:** This transcript is the starting point for the colloquial blog draft; it is not the draft itself.
+
+## Verbatim walkthrough
+
+Entry 02 was the debut of agent AI in our blog. We showed how agent AI can replace the off-the-shelf software, and we integrated tools such as Zotero and the RSS reader to achieve similar effects. We offer practical guidance to get people started with agent AI. For those who have not tried this, it should be an eye-opening experience: compared to a chatbot, now we can actually build some mini apps that can do work for us.
+
+This entry builds on what we discussed in the last entry. We go back to the Nature career column. The author was saying that you basically have to actually read, because that is what we have to do. Then she started offering some practical advice on how we can concentrate and be more productive when we read. At the time there was no large language model, so we could not really rely on external tools to help us read the paper. That was what was available in that career column piece. But the technology has evolved, the large language model has arrived, and that changed everything.
+
+Now we have the opportunity to really leverage this intelligent agent that can actually read stuff for us. But our approach is not just to say, "hey, there is a journal article here, go ahead and read it for me." We all know that the agent has a lot of knowledge about the world in general, but they do not really know much about us until we tell them or share information about us. In this case, we want to show the AI how we read the paper. I would not call it best practice, but it would be the kind of customized practice. We want to show the AI how we read a paper, and because that is just one paper, an AI can then scale things up, can read 10 or even 100 papers for us in a similar way.
+
+That is how we are going to leverage the agent here. The agent has two important skills: number one is to learn from us, and number two is to repetitively do the same work but very efficiently.
+
+How do we do that? What I did is I used Tencent Meeting to film and record my analysis of a particular paper in my field. I can share the paper, and I can share the video notes. I gave this whole PDF, the paper, and my video scripts to the AI. The AI can do a bit of analysis. This is the process when the AI is, quote unquote, learning how I read the paper, and also developing or extracting some skills. Sometimes we use the word "distill" some skills out of that video, out of that record.
+
+Here we need to understand a couple of important concepts, and one is skill. The skill is not the kind of conventional skill that we talk about here. If you teach somebody a skill or a set of skills, sometimes you rely on text, but other times it is just a process of learning. It could be apprenticeship, and it could be tacit. Not everything that you teach or learn is tacit. Not everything that you learn is going to be written on paper black and white. But here, in order for AI to learn anything, we have to put it down in writing black and white. That is one of the challenges here.
+
+We provide the video documentation of how I read the paper, and the AI will try to put them down into a skill or a skill document. Here we actually need to provide a more rigorous definition of skill, and the whole process of turning the practice of a human researcher or human knowledge worker into a machine-readable format that another agent can read and apply to a different context, different paper, different task. For me, that is a very important approach that human students need to learn as well. The whole point of learning is you observe how other people do their work, but then when it comes to your own work, it is not going to be exactly the same task or context or setting that you have observed. You need to identify at a meta level what are the techniques or skills or whatever knowledge that has been applied to that context, and then transfer the skills into your own setting and context, so you will be able to do the job in a more effective and efficient way. Learning in this way would be challenging because your teacher, or whoever is teaching you, is not going to necessarily adapt their teaching or demonstration to your task. You have to figure out how to adapt other people's skills into your own problem.
+
+Here we have some extra work to do because now we only got the PDF. We need to have some kind of summary, or even share some raw documents or files in GitHub, just in case anyone is interested, they can check out the whole process of how we distill the skills. Let's see if we can find some external web page or even paper talking about the process. This is not something that I built, and it is not my original idea. Other people have been doing this for quite some time.
+
+The next slide is what the skill means in the agentic AI workflow. I have already talked about it. There is actually a GitHub page with all the skills already here, which seems good and nice. We just need to refer to it, and maybe we could potentially create a mind map to visualize the skill.
+
+When I say create a mind map, I really expect the agent to do it. We really want to show how we transform a paper, which is just paragraph after paragraph of text, into a much more visually appealing mind map which might be interactive as well. I envision we have an embedded window that has got two columns. On the left, there is the paper text itself, and on the right we can see some visual presentation of how this paper has been analyzed and what are the outcomes. They prepared some kind of picture already, but I feel that this picture is a little bit plain, because it is basically mermaid. Mermaid is okay, but we need to make it visually more appealing.
+
+Then there are two more papers. We plan to demonstrate how we are going to apply the same skills to two more papers, and these other two papers I published in 2026.
+
+I was talking about we are going to offer two options for the readers to try our approach. One is simply a prompt. We prepare a prompt and people can just copy and paste this prompt to an AI chatbot and then share one paper, and they should be able to get something similar to our outcome. We have not tried it, and hopefully with a good prompt and a good chatbot, we will get something that is useful. Keep in mind that this is just one paper. Whether or not you want to do this manually for 20 or 100 papers, that is really up to you. Some people say, "hey, I actually want to be in the know. I want to really understand what the AI has been doing, so I don't mind copy and paste 100 times, 100 papers. Then I got a chance to read what the AI has produced, that is fine."
+
+The second approach, which I would also encourage the readers to try, is to use some agents and take my skills. I have a skill file. If you just got some link and the agent will read that link and get all the prompt and everything, so it is going to be a whole workflow, and it will be automated. Of course you still have to decide what are the PDFs, what are the papers that you want the agent to analyze.
+
+We want this blog entry to be interactive in the sense that it is not just, "oh, I give you information, I tell you a story, I want to impress you." Of course I want to impress the readers, but on top of that, I want readers to start working on this thing by themselves, by taking some actions and following certain steps.
+
+So we could just turn what I just said into slightly more formal text. It is still going to be colloquial to some extent, but as long as we do some light editing, that is okay. Deposit this transcript into both the key hub repository and the Feishu document. Then we can transform this into a blog entry, adding some headings similar to Entry 02, and come up with something in markdown format for me to edit. We probably need an HTML version as well, which I can then edit a little bit. I need both the HTML version and the Feishu version: the Feishu version is to edit, and the HTML is just for looking at the final deliverable.
+
+## Open tasks raised in this transcript
+
+- [ ] Formalize the transcript into colloquial blog prose, with headings like Entry 02; deliver a markdown draft for editing and an HTML preview for the final look.
+- [ ] Prepare the two reader paths: (a) plain prompt to copy-paste into a chatbot; (b) agent reads the skill file and runs the automated workflow.
+- [ ] Apply the same skill to the two additional papers (transcript says published in 2026; verify against the publication list).
+- [ ] Interactive two-column embed: paper text on the left, visual map on the right; improve the current plain mermaid map's appearance.
+- [ ] Find an external web page or paper on the skill-distillation / expertise-transfer process, cited as existing practice rather than our original idea.
+- [ ] Deposit raw materials (notes, scripts) in the repo so the process is reproducible; check the `sources/` paywall PDF cleanup.
+- [ ] Check every transcript claim against `comparison/`, `demo/`, and `skill/` before it enters the prose.
