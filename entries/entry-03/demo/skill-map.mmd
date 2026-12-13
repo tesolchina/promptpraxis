@@ -1,0 +1,49 @@
+%% Skill map — the intro-mapper routine, Jwa (2027) demonstration.
+%% Source: skill/SKILL.md v1.2 (contract, steps, outputs, refusal list, hard rules).
+flowchart LR
+    ROOT(["intro-mapper skill"])
+    IN["Inputs"]
+    OUT["Outputs"]
+    ST["Steps"]
+    RF["Refusal list"]
+    HR["Hard rules"]
+
+    ROOT --> IN & OUT & ST & RF & HR
+
+    IN --> I1["One paper, PDF or text"]
+    IN --> I2["Scope: Intro and review up to Method"]
+
+    OUT --> O1["Boundaries with pages"]
+    OUT --> O2["Paragraph inventory"]
+    OUT --> O3["One map per section"]
+    OUT --> O4["Claims table"]
+    OUT --> O5["Limits list"]
+    OUT --> O6["Divergence table on narration input"]
+
+    ST --> S0["0 Contract stated before reading"]
+    ST --> S1["1 Boundaries read from body"]
+    ST --> S2["2 Inventory, one move per paragraph"]
+    ST --> S3["3 Vertical map of the intro"]
+    ST --> S4["4 Landing map of the review"]
+    ST --> S5["5 Milestone marked"]
+    ST --> S6["6 Verification node and edge"]
+    ST --> S7["7 Limits stated in sentences"]
+
+    RF --> R1["Humanities essay"]
+    RF --> R2["Book review"]
+    RF --> R3["Pure theory piece"]
+    RF --> R4["Non-English text"]
+    RF --> R5["No review section"]
+    RF --> R6["Quality judgement"]
+
+    HR --> H1["No anchorless node"]
+    HR --> H2["No edge without a relation"]
+    HR --> H3["Two readers, same node count"]
+    HR --> H4["Failures reported, not repaired"]
+
+    classDef root fill:#001e36,stroke:#001e36,color:#ffffff,font-weight:bold
+    classDef branch fill:#00629b,stroke:#004270,color:#ffffff,font-weight:bold
+    classDef leaf fill:#eef4f8,stroke:#00629b,color:#1a1a1a
+    class ROOT root
+    class IN,OUT,ST,RF,HR branch
+    class I1,I2,O1,O2,O3,O4,O5,O6,S0,S1,S2,S3,S4,S5,S6,S7,R1,R2,R3,R4,R5,R6,H1,H2,H3,H4 leaf

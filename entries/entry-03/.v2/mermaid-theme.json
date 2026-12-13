@@ -1,0 +1,19 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#eef4f8",
+    "primaryBorderColor": "#00629b",
+    "primaryTextColor": "#1a1a1a",
+    "lineColor": "#00629b",
+    "secondaryColor": "#fdeee2",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Open Sans, Trebuchet MS, Verdana, sans-serif",
+    "fontSize": "15px"
+  },
+  "flowchart": {
+    "nodeBorderRadius": 6,
+    "padding": 10,
+    "nodeSpacing": 34,
+    "rankSpacing": 44
+  }
+}
