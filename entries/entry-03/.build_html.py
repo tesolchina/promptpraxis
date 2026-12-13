@@ -31,6 +31,12 @@ for ln in lines:
 def esc(t):
     return html.escape(t, quote=False)
 
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r'`([^`]+)`', r'<code style="white-space:nowrap !important;overflow-wrap:normal !important;word-break:normal !important;">\1</code>', t)
+    t = re.sub(r'\*([^*\n]+)\*', r'<em>\1</em>', t)
+    return t
+
 # --- body blocks ---
 body = []
 fig_combined_done = False
@@ -40,32 +46,32 @@ for idx, (heading, paras) in enumerate(sections, start=1):
     num, htext = m.group(1), m.group(2)
     body.append(f'<h2><span class="partnum">Part {num} &middot;</span> {esc(htext)}</h2>')
     for p in paras:
-        body.append(f"<p>{esc(p)}</p>")
-    # Figure 1: combined two-pass map, end of Part 3
-    if num == "3":
-        body.append(
-            '<div class="figure-box">'
-            '<img src="assets/combined.svg" alt="Figure 1: Review map over paragraphs ¶1–¶11, two-pass shape" class="figure-img">'
-            '<div class="figure-caption"><span class="fig-badge">Figure 1</span>'
-            '<div class="fig-content"><strong>The review map over ¶1–¶11.</strong> The model previewed at ¶3 and re-derived at ¶11; the top-level shape is two-pass, not one vertical climb.</div>'
-            '</div></div>'
-        )
-    # Figure 2: skill routine map, end of Part 4
+        body.append(f"<p>{inline(p)}</p>")
+    # Figure 1: skill routine map, end of section 4
     if num == "4":
         body.append(
             '<div class="figure-box">'
-            '<img src="assets/skill-map.svg" alt="Figure 2: The intro-mapper skill as inputs, outputs, steps, refusal list and hard rules" class="figure-img">'
-            '<div class="figure-caption"><span class="fig-badge">Figure 2</span>'
+            '<img src="assets/skill-map.svg" alt="Figure 1: The intro-mapper skill as inputs, outputs, steps, refusal list and hard rules" class="figure-img">'
+            '<div class="figure-caption"><span class="fig-badge">Figure 1</span>'
             '<div class="fig-content"><strong>The intro-mapper skill as a written routine.</strong> Inputs, outputs, the seven steps, the refusal list and the hard rules are fixed before the reading starts; the model does not decide the shape mid-read.</div>'
             '</div></div>'
         )
-    # Figure 3: local ladder, end of Part 5
+    # Figure 2: local ladder, end of section 5
     if num == "5":
         body.append(
             '<div class="figure-box">'
-            '<img src="assets/intro-map.svg" alt="Figure 3: Local narrowing ladder inside ¶1–¶3" class="figure-img">'
-            '<div class="figure-caption"><span class="fig-badge">Figure 3</span>'
+            '<img src="assets/intro-map.svg" alt="Figure 2: Local narrowing ladder inside ¶1–¶3" class="figure-img">'
+            '<div class="figure-caption"><span class="fig-badge">Figure 2</span>'
             '<div class="fig-content"><strong>The local narrowing ladder inside ¶1–¶3.</strong> It stays confined to the opening span; the whole passage is two-pass.</div>'
+            '</div></div>'
+        )
+    # Figure 3: combined two-pass overview, end of section 6
+    if num == "6":
+        body.append(
+            '<div class="figure-box">'
+            '<img src="assets/combined.svg" alt="Figure 3: Review map over paragraphs ¶1–¶11, two-pass shape" class="figure-img">'
+            '<div class="figure-caption"><span class="fig-badge">Figure 3</span>'
+            '<div class="fig-content"><strong>The review map over ¶1–¶11.</strong> The model previewed at ¶3 and re-derived at ¶11; the top-level shape is two-pass, not one vertical climb. Introduction and review only; not a whole-paper overview.</div>'
             '</div></div>'
         )
 
@@ -130,7 +136,7 @@ tpl = re.sub(r"<title>.*?</title>", "<title>Entry 3 — Reading Research Article
 tpl = re.sub(r'<meta name="description" content="[^"]*">',
              '<meta name="description" content="Entry 3 of Prompt & Praxis: a competent prompt can find the parts; the expert supplies the relations and pays for them with anchors. One reader, one paper, one map, made and checked with the reader watching.">', tpl)
 # keep tall flowchart SVGs from dominating the preview
-tpl = tpl.replace("</head>", "<style>.figure-img{max-height:520px;object-fit:contain;background:#fff}</style>\n</head>")
+tpl = tpl.replace("</head>", "<style>.figure-img{max-height:520px;object-fit:contain;background:#fff} body code{white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;}</style>\n</head>")
 
 start = tpl.index('<div class="wrap entryarea">')
 end = tpl.index('<footer class="ieeefooter">')
