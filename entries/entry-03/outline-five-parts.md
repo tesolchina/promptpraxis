@@ -141,13 +141,15 @@ Drafting home: https://my.feishu.cn/docx/NLFVdFIALot3sjxFqLmcu4ofn1d
 - What comes next: later stage takes the reader's own PDF in the browser —
   next entry's job. — transcript ¶12.
 - Entry's own limits, stated once: machine-readable routine shown only;
-  human-facing write-up and external AI review pending; two test papers
-  pending; bilingual annotated page pending.
+  human-facing write-up and external AI review pending; two further runs
+  deposited (`jiang-2026-jeap`, `dong-2026-linged`), results write-up pending;
+  bilingual annotated page pending.
 
 ## Progress tracker
 
-- [ ] Part 1 prose settled
-- [ ] Part 2 remaining bullets turned to prose
+- [x] Part 1 prose settled
+- [ ] Part 2 remaining bullets turned to prose (in progress: two-limitations
+      paragraph + teach-the-route paragraph written; rest pending)
 - [ ] Part 3 demonstration table + two paths drafted
 - [ ] Part 4 guidance checklist drafted
 - [ ] Part 5 close drafted
