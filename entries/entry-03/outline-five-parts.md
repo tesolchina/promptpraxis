@@ -89,12 +89,17 @@ Drafting home: https://my.feishu.cn/docx/NLFVdFIALot3sjxFqLmcu4ofn1d
   two-pass overview. Two-column embed (paper text left, map right) pending. —
   demo/*.svg; transcript ¶9.
 
-### 3b Two further test papers, runs pending
+### 3b Two further test papers, runs deposited 16 Dec 2026
 
-- Jiang & Hyland (2026), JEAP 80:101647. Dong et al. (2026), Linguistics and
-  Education: DOI/metadata unverified, placeholder only, not cited until checked.
-  — draft-en §8.
-- Results section fills after the runs; no result numbers reported now.
+- Jiang, Wang, Dong & Liu (2026), *Journal of English for Academic Purposes*,
+  81, 101683. DOI 10.1016/j.jeap.2026.101683. Run:
+  `skill/runs/jiang-2026-jeap/` — 9 nodes, 9/9 verified, 7/7 edges verified.
+- Dong, Wang & Li (2026), *Linguistics and Education*, 93, 101542. DOI
+  10.1016/j.linged.2026.101542. Run: `skill/runs/dong-2026-linged/` —
+  16 nodes, 16/16 verified, 12/14 edges verified, 2 inferred dashed.
+- Both papers list S. Wang as co-author; their results must not be presented as
+  independent third-party validation of the skill.
+- Results section fills after the runs; no outcome numbers reported here.
 
 ### 3c Two reader paths
 

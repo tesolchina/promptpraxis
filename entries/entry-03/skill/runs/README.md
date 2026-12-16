@@ -8,6 +8,8 @@ v1.1 in [`../SKILL.md`](../SKILL.md) is the version that came out of them.
 |---|---|---|---|---|
 | A | Derakhshan et al. (2026), *European Journal of Education*. DOI [10.1111/ejed.70639](https://doi.org/10.1111/ejed.70639). Paywalled; phrase-level quotes only. | Phenomenological qualitative report; framework sits inside the review | 13 (Introduction 4, review 9) | 11 / 2 / 0 |
 | B | Qin, Nassaji & Derakhshan (2026), *TESOL Quarterly*. DOI [10.1002/tesq.70109](https://doi.org/10.1002/tesq.70109). CC BY-NC-ND. | Mixed-methods serial mediation; hypothesis block instead of a research question | 27 (Introduction 8, review 19) | 26 / 1 / 0 |
+| Jiang | Jiang, Wang, Dong & Liu (2026), *Journal of English for Academic Purposes*, 81, 101683. DOI [10.1016/j.jeap.2026.101683](https://doi.org/10.1016/j.jeap.2026.101683). CC BY-NC. | Pedagogical trial; local intro ladder, review converges on RQ1/RQ2 | 9 (context 5, issue 4) | 9 / 0 / 0 |
+| Dong | Dong, Wang & Li (2026), *Linguistics and Education*, 93, 101542. DOI [10.1016/j.linged.2026.101542](https://doi.org/10.1016/j.linged.2026.101542). CC BY-NC. | Design-and-deployment study; two-pass check, no global ladder | 15 + milestone (Intro 5, review 10) | 16 / 0 / 0 |
 
 Each run folder holds `boundaries.md` (section start and end, paragraph count, and how the boundaries were
 established), `inventory.md` (one line per paragraph, anchor quote and status), `map.mmd` with `map.svg`, and `notes.md`

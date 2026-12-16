@@ -1,0 +1,48 @@
+---
+title: "Dong et al. 2026 (LingEd 93:101542) — Introduction + Review map, scope to Method"
+---
+flowchart TD
+  subgraph INT["§1 Introduction (PDF p.1–2)"]
+    I1["D-I1 territory: GenAI in higher education"]
+    I2["D-I2 niche: genre analysis; DDL limits"]
+    I3["D-I3 survey: prompt engineering skill gap"]
+    I4["D-I4 survey: chatbot customization"]
+    I5["D-I5 declaration: study purpose"]
+    I1 -->|"narrows: one area where"| I2
+    I2 -->|"pivots: nevertheless, constraints"| I3
+    I3 -->|"recent advances"| I4
+    I4 -->|"grounds: this study investigates"| I5
+  end
+
+  subgraph R21["§2.1 GenAI in language education (PDF p.2)"]
+    L1["D-L1 survey: user-level prompt skill"]
+    L2["D-L2 survey: prompt design and output"]
+    L3["D-L3 gap: barriers; pave way to system-level"]
+    L1 -.->|"adjacency only"| L2
+    L2 -->|"documents: nevertheless, teaching"| L3
+  end
+
+  subgraph R22["§2.2 System-level customization (PDF p.2–3)"]
+    L4["D-L4 need: solutions without prompt expertise"]
+    L5["D-L5 survey: Custom GPTs; adoption constraints"]
+    L6["D-L6 survey: embedded-knowledge studies; limits"]
+    L4 -->|"contrasts: one promising direction"| L5
+    L5 -->|"responds: recent research"| L6
+  end
+
+  subgraph R23["§2.3 Genre analysis and technology (PDF p.3)"]
+    L7["D-L7 territory: genre analysis cornerstone"]
+    L8["D-L8 survey: DDL / corpus tools"]
+    L9["D-L9 gap: persistent DDL problems"]
+    L10["D-L10 gap: no systematic iterative customization study"]
+    M["D-M milestone: RQ1 & RQ2"]
+    L7 -->|"documents"| L8
+    L8 -->|"offsets: despite these advances"| L9
+    L9 -->|"motivates: GenAI opportunities"| L10
+    L10 -->|"declares: given these considerations"| M
+  end
+
+  L3 -->|"leads to"| L4
+  L6 -.->|"implicit landing"| L10
+
+  classDef implicit stroke-dasharray: 4 3;
