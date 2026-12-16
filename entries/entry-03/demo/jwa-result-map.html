@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jwa (2027) — structure map, draft v1</title>
+<style>
+  body { margin: 0; background: #fff; font-family: -apple-system, "Segoe UI", verdana, arial, sans-serif; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1240 840" width="1240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jwa 2027 introduction and review structure map">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <g font-size="13" fill="#1F2937">
+    <rect x="24" y="20" width="16" height="16" rx="4" fill="#E8F1FB" stroke="#2563A8"/>
+    <text x="48" y="33">Territory / context</text>
+    <rect x="180" y="20" width="16" height="16" rx="4" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="204" y="33">Survey</text>
+    <rect x="280" y="20" width="16" height="16" rx="4" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="304" y="33">Criticism / gap</text>
+    <rect x="420" y="20" width="16" height="16" rx="4" fill="#FDF3E0" stroke="#B7791F"/>
+    <text x="444" y="33">Offset</text>
+    <rect x="520" y="20" width="16" height="16" rx="4" fill="#F0EAFB" stroke="#6D3FC4"/>
+    <text x="544" y="33">Declaration / milestone</text>
+    <line x1="720" y1="28" x2="756" y2="28" stroke="#9CA3AF" stroke-dasharray="5 4"/>
+    <text x="764" y="33">inferred link (reconstructed, not stated)</text>
+  </g>
+
+  <!-- Panels -->
+  <rect x="24" y="60" width="396" height="500" rx="12" fill="#FAFBFC" stroke="#E5E7EB"/>
+  <text x="40" y="86" font-size="15" font-weight="700" fill="#111827">§1 Introduction · ¶1–3</text>
+
+  <rect x="440" y="60" width="776" height="720" rx="12" fill="#FAFBFC" stroke="#E5E7EB"/>
+  <text x="456" y="86" font-size="15" font-weight="700" fill="#111827">§2 Literature review · ¶4–10 (to Method)</text>
+
+  <!-- Edges: §1 chain -->
+  <g stroke="#374151" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="125" y1="147" x2="125" y2="171"/>
+    <line x1="125" y1="225" x2="125" y2="249"/>
+    <line x1="125" y1="303" x2="125" y2="327"/>
+    <line x1="125" y1="381" x2="125" y2="405"/>
+    <line x1="125" y1="459" x2="125" y2="483"/>
+  </g>
+  <g font-size="11" fill="#6B7280">
+    <text x="135" y="164">narrows</text>
+    <text x="135" y="242">narrows</text>
+    <text x="135" y="320">narrows</text>
+  </g>
+
+  <!-- §1 branch: criticism then offset -->
+  <line x1="210" y1="198" x2="230" y2="198" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="315" y1="276" x2="315" y2="228" stroke="#B7791F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="323" y="256" font-size="11" fill="#6B7280">offsets</text>
+
+  <!-- Edges: §2 -->
+  <g stroke="#374151" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="570" y1="225" x2="570" y2="249"/>
+    <line x1="675" y1="276" x2="755" y2="276"/>
+    <line x1="675" y1="354" x2="755" y2="354"/>
+    <line x1="675" y1="432" x2="675" y2="483"/>
+    <line x1="675" y1="510" x2="675" y2="561"/>
+    <line x1="945" y1="588" x2="980" y2="660"/>
+  </g>
+  <g stroke="#9CA3AF" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow-dash)">
+    <line x1="570" y1="147" x2="570" y2="171"/>
+    <line x1="675" y1="276" x2="700" y2="220"/>
+    <line x1="675" y1="510" x2="675" y2="561"/>
+    <line x1="945" y1="276" x2="990" y2="660"/>
+    <line x1="945" y1="354" x2="1000" y2="660"/>
+  </g>
+  <g font-size="11" fill="#6B7280">
+    <text x="580" y="218">documents</text>
+    <text x="690" y="348">lands on</text>
+    <text x="690" y="426">pivots</text>
+    <text x="690" y="504">points to gap</text>
+    <text x="820" y="500">accumulates toward</text>
+  </g>
+
+  <!-- Intro feeds review (dashed) -->
+  <path d="M345,510 C400,510 400,120 465,120" stroke="#9CA3AF" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow-dash)"/>
+
+  <!-- §1 nodes -->
+  <g>
+    <rect x="40" y="93" width="170" height="54" rx="8" fill="#E8F1FB" stroke="#2563A8"/>
+    <text x="125" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#163F66">Territory</text>
+    <text x="125" y="133" text-anchor="middle" font-size="11" fill="#163F66">“diverse sectors of society” · p.1</text>
+
+    <rect x="40" y="171" width="170" height="54" rx="8" fill="#E8F1FB" stroke="#2563A8"/>
+    <text x="125" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#163F66">Context</text>
+    <text x="125" y="211" text-anchor="middle" font-size="11" fill="#163F66">“educational contexts” · p.1</text>
+
+    <rect x="40" y="249" width="170" height="54" rx="8" fill="#E8F1FB" stroke="#2563A8"/>
+    <text x="125" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#163F66">L2 writer</text>
+    <text x="125" y="289" text-anchor="middle" font-size="11" fill="#163F66">“especially for L2 writers” · p.1</text>
+
+    <rect x="40" y="327" width="170" height="54" rx="8" fill="#E8F1FB" stroke="#2563A8"/>
+    <text x="125" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#163F66">Writing skill</text>
+    <text x="125" y="367" text-anchor="middle" font-size="11" fill="#163F66">editing, paraphrasing… · p.1</text>
+
+    <rect x="40" y="405" width="170" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="125" y="427" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Concern survey</text>
+    <text x="125" y="445" text-anchor="middle" font-size="11" fill="#125443">JSLW 62nd vol. (2023)</text>
+
+    <rect x="40" y="483" width="170" height="54" rx="8" fill="#F0EAFB" stroke="#6D3FC4"/>
+    <text x="125" y="505" text-anchor="middle" font-size="12" font-weight="700" fill="#43247A">Declaration</text>
+    <text x="125" y="523" text-anchor="middle" font-size="11" fill="#43247A">model across writing stages · p.2</text>
+
+    <rect x="230" y="171" width="170" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="315" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Criticism</text>
+    <text x="315" y="211" text-anchor="middle" font-size="11" fill="#7A2E05">opaque output, misinformation…</text>
+
+    <rect x="230" y="249" width="170" height="54" rx="8" fill="#FDF3E0" stroke="#B7791F"/>
+    <text x="315" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#6B4D12">Offset</text>
+    <text x="315" y="289" text-anchor="middle" font-size="11" fill="#6B4D12">“control over discourse skills”</text>
+  </g>
+
+  <!-- §2 nodes: review blocks -->
+  <g>
+    <rect x="465" y="93" width="210" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="570" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Survey · inferred opening</text>
+    <text x="570" y="133" text-anchor="middle" font-size="11" fill="#125443">“not whether but how” · p.2</text>
+
+    <rect x="465" y="171" width="210" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="570" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Survey</text>
+    <text x="570" y="211" text-anchor="middle" font-size="11" fill="#125443">“versatile roles”; feedback quality · p.2</text>
+
+    <rect x="465" y="249" width="210" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="570" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Criticism–offset</text>
+    <text x="570" y="289" text-anchor="middle" font-size="11" fill="#7A2E05">feedback engagement gap seed · p.2</text>
+
+    <rect x="465" y="327" width="210" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="570" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Survey → gap</text>
+    <text x="570" y="367" text-anchor="middle" font-size="11" fill="#125443">partial implementation; voice, agency · p.2</text>
+
+    <rect x="465" y="405" width="210" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="570" y="427" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Pivot</text>
+    <text x="570" y="445" text-anchor="middle" font-size="11" fill="#125443">theory → empirical research · p.2–3</text>
+
+    <rect x="465" y="483" width="210" height="54" rx="8" fill="#E6F4F0" stroke="#1F8A70"/>
+    <text x="570" y="505" text-anchor="middle" font-size="12" font-weight="700" fill="#125443">Survey cases · inferred</text>
+    <text x="570" y="523" text-anchor="middle" font-size="11" fill="#125443">ADDIE; 1-week; 2-week cases · p.3</text>
+
+    <rect x="465" y="561" width="210" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="570" y="583" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Gap</text>
+    <text x="570" y="601" text-anchor="middle" font-size="11" fill="#7A2E05">comprehensive, long-term model · p.3</text>
+  </g>
+
+  <!-- Offset node O3 -->
+  <rect x="700" y="171" width="180" height="54" rx="8" fill="#FDF3E0" stroke="#B7791F"/>
+  <text x="790" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#6B4D12">Offset</text>
+  <text x="790" y="211" text-anchor="middle" font-size="11" fill="#6B4D12">Yan &amp; Zhang (2024) · p.2</text>
+
+  <!-- Gap nodes -->
+  <g>
+    <rect x="755" y="249" width="190" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="850" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Gap</text>
+    <text x="850" y="289" text-anchor="middle" font-size="11" fill="#7A2E05">feedback engagement · p.2</text>
+
+    <rect x="755" y="327" width="190" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="850" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Gap</text>
+    <text x="850" y="367" text-anchor="middle" font-size="11" fill="#7A2E05">scaffolding, voice, agency · p.2</text>
+
+    <rect x="755" y="561" width="190" height="54" rx="8" fill="#FDEEE2" stroke="#B54708"/>
+    <text x="850" y="583" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2E05">Gap</text>
+    <text x="850" y="601" text-anchor="middle" font-size="11" fill="#7A2E05">comprehensive model · p.3</text>
+  </g>
+
+  <!-- Milestone -->
+  <rect x="860" y="660" width="320" height="70" rx="10" fill="#F0EAFB" stroke="#6D3FC4" stroke-width="1.6"/>
+  <text x="1020" y="688" text-anchor="middle" font-size="13" font-weight="700" fill="#43247A">Milestone · research question</text>
+  <text x="1020" y="710" text-anchor="middle" font-size="11" fill="#43247A">“How do students engage with the evolving</text>
+  <text x="1020" y="726" text-anchor="middle" font-size="11" fill="#43247A">instructional model …?” · p.3</text>
+
+  <text x="456" y="756" font-size="11" fill="#6B7280">Tally: 9/11 nodes verified, 2 inferred, 0 unverified. Scope: §1–§2 only; Method and results are not mapped.</text>
+</svg>
+</body>
+</html>
