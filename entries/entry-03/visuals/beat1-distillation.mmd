@@ -1,0 +1,26 @@
+%% Beat 1 — Distillation: a human reading turns into a written skill.
+%% Process pipeline for Entry 03, Part 2. Not a static output map.
+%% Inputs: Jwa (2027) demo paper, recording, video script. Output: intro-mapper v1.2.
+flowchart TD
+    subgraph H["Human demonstration (one paper)"]
+        H1["Jwa (2027) PDF · §1 Introduction + §2 review only"]
+        H2["Recording: Simon reads and comments aloud"]
+        H3["Video script / dictation transcript"]
+    end
+
+    subgraph D["AI distillation"]
+        D1["Match each spoken move to the paragraph text; short anchor quote + page"]
+        D2["Check the six spoken claims against the paper; record divergences"]
+        D3["Put the tacit reading into black and white: contract, steps, outputs, refusal"]
+        D4["Revise visibly against later runs: v1 → v1.1 four rules → v1.2 ladder span"]
+    end
+
+    O(["intro-mapper v1.2 · written routine<br/>skill/SKILL.md: inputs · 7 steps · checks · limits · refusal"])
+
+    H1 --> D1
+    H2 --> D1
+    H3 --> D1
+    D1 --> D2
+    D2 --> D3
+    D3 --> D4
+    D4 --> O

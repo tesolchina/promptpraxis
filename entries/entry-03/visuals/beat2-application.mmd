@@ -1,0 +1,34 @@
+%% Beat 2 — Application: the written skill is run on a new paper and returns a checkable map.
+%% Process pipeline for Entry 03, Part 3. Not a static output map.
+%% Inputs: intro-mapper v1.2 + a new PDF. Output: artefact set a second reader can check.
+flowchart TD
+    subgraph I["Inputs"]
+        I1["intro-mapper v1.2 · written skill file"]
+        I2["New paper PDF · Jiang (2026) JEAP 81:101683 · Dong (2026) LingEd 93:101542"]
+    end
+
+    subgraph A["Agent runs the routine, steps 0–7"]
+        A0["0 Contract stated before reading"]
+        A1["1 Boundaries read from the body"]
+        A2["2 Inventory: one move per paragraph + anchor"]
+        A3["3–4 Intro ladder + review landing map"]
+        A5["5 Milestone research question marked"]
+        A6["6 Verify every node and edge; implicit links stay dashed / inferred"]
+        A7["7 Limits stated in sentences"]
+        A0 --> A1 --> A2 --> A3 --> A5 --> A6 --> A7
+    end
+
+    subgraph O["Checkable output"]
+        O1["boundaries.md · inventory.md"]
+        O2["map.mmd / map.svg: anchored nodes; dashed inferred edges"]
+        O3["notes.md: what ran smoothly, where it stuck, deviations"]
+    end
+
+    CAVEAT(["Co-author runs: rhetoric mapped only;<br/>not independent third-party validation"])
+
+    I1 --> A0
+    I2 --> A1
+    A7 --> O1
+    A7 --> O2
+    A7 --> O3
+    O3 --> CAVEAT
