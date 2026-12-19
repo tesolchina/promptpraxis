@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候选转录因子筛选 · 思路流程图（内部讨论稿 · dummy 示例）</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --soft:#5c6f83; --line:#d9e6f2; --bg:#f7fafc;
+    --ieee:#006699; --green:#2f7d5b; --gold:#b35c00; --purple:#5a4f8a;
+    --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+    font-size:16px;line-height:1.65}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+  header.top{border-bottom:3px solid var(--ieee);background:#fff;padding:28px 0 22px;margin-bottom:26px}
+  header.top .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ieee);font-weight:700;margin:0 0 6px}
+  h1{font-size:27px;line-height:1.25;margin:0 0 8px}
+  .sub{color:var(--soft);font-size:15px;margin:0}
+  .tag{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px;margin:.2em 0 .6em}
+  h2{font-size:20px;margin:34px 0 12px;color:#004270}
+  p{margin:.7em 0}
+  .note{background:#f1f6fa;border-left:4px solid var(--ieee);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.95em;margin:1em 0}
+  .warn{border-left-color:var(--gold);background:#fdf7ef}
+  /* ---- flow ---- */
+  .flow{display:grid;grid-template-columns:1fr;gap:14px}
+  .lane{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px}
+  .lane-head{display:flex;align-items:center;gap:.7em;margin-bottom:10px}
+  .lane-badge{font-size:.78rem;font-weight:700;color:#fff;border-radius:4px;padding:.25em .7em;white-space:nowrap}
+  .lane h3{margin:0;font-size:16px}
+  .lane-a .lane-badge{background:var(--ieee)}
+  .lane-b .lane-badge{background:var(--green)}
+  .lane-c .lane-badge{background:var(--purple)}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .step{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbfdff;font-size:.9rem;flex:1 1 150px}
+  .step b{display:block;font-size:.88rem}
+  .step span{color:var(--soft);font-size:.8rem}
+  .arrow{color:var(--soft);font-weight:700}
+  .io{border:1px dashed var(--ieee);background:#eef6fb;border-radius:12px;padding:14px 16px}
+  .io h3{margin:0 0 8px;font-size:15px}
+  .io-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .io-chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:.88rem;flex:1 1 180px}
+  .merge{border:1px solid var(--gold);background:#fdf7ef;border-radius:12px;padding:14px 16px}
+  .merge h3{margin:0 0 6px;font-size:15px}
+  .validate{border:1px solid var(--green);background:#f1f8f4;border-radius:12px;padding:14px 16px}
+  .validate h3{margin:0 0 6px;font-size:15px}
+  /* ---- example ---- */
+  .table-scroll{overflow-x:auto}
+  table{width:100%;min-width:560px;border-collapse:collapse;margin:12px 0;font-size:.92rem;background:#fff}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef6fb;color:#004270;font-weight:700}
+  .pill{display:inline-block;border-radius:3px;padding:.1em .55em;font-size:.78rem;font-weight:700}
+  .pill-ok{background:#e6f3ec;color:var(--green)}
+  .pill-warn{background:#fbeedf;color:var(--gold)}
+  .pill-no{background:#fdecec;color:#a33}
+  details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0}
+  summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:.95rem}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .details-body{padding:4px 16px 14px}
+  ul{margin:.5em 0;padding-left:1.2em}
+  li{margin:.35em 0}
+  code{background:#eef3f8;padding:.1em .35em;border-radius:4px;font-size:.88em}
+  .footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:.82rem}
+  @media (max-width:640px){.steps{flex-direction:column}.step{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Entry 05 · biology remix · internal discussion draft</p>
+    <h1>候选转录因子筛选：思路流程图</h1>
+    <p class="sub">从几组转录组表达矩阵出发，找可能同时调控两条代谢途径的候选 TF，交给湿实验验证。所有基因/编号均为 <b>dummy 示例</b>，不对应真实课题数据。</p>
+    <span class="tag">内部讨论稿 · 非公开条目</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>1. 问题与目标</h2>
+  <div class="note">
+    有几组不同的转录组样本，每组含数万个基因的表达量；植物体内有几百个转录因子（TF）。
+    目标是从几百个 TF 里挑出少数可能 <b>同时关联两条代谢途径</b> 的候选，供后续湿实验检验。
+    计算部分的定位是 <b>筛选候选、生成假设</b>，不是证明调控关系。
+  </div>
+
+  <h2>2. 流程图：三条并行路径，汇合后再验证</h2>
+
+  <div class="flow">
+    <div class="io">
+      <h3>输入</h3>
+      <div class="io-grid">
+        <div class="io-chip">表达矩阵（Excel / 表格）：基因 × 样本，含分组与重复</div>
+        <div class="io-chip">两条目标途径的基因集（P1、P2）</div>
+        <div class="io-chip">物种 TF 注释目录（几百个 TF）</div>
+        <div class="io-chip">（可选）启动子序列，用于 motif 扫描</div>
+      </div>
+    </div>
+
+    <div class="lane lane-a">
+      <div class="lane-head"><span class="lane-badge">路径 A</span><h3>传统开源工具 · 编程调用</h3></div>
+      <div class="steps">
+        <div class="step"><b>差异表达</b><span>DESeq2 / edgeR / limma-voom</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>共表达 / 网络推断</b><span>WGCNA · GENIE3 · ARACNe</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>motif 扫描</b><span>FIMO / MEME · JASPAR 库</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>候选 TF 清单</b><span>共表达 + 结合证据排序</span></div>
+      </div>
+    </div>
+
+    <div class="lane lane-b">
+      <div class="lane-head"><span class="lane-badge">路径 B</span><h3>现成专用 ML 工具</h3></div>
+      <div class="steps">
+        <div class="step"><b>PURE</b><span>植物专用：DEG + 通路基因 → 候选 TF 排序与 SHAP 证据</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>TFBind</b><span>核验 TF 蛋白序列与靶标 DNA 序列是否结合</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>TRAPT（谨慎）</b><span>表观基因组深度学习；背景库以哺乳动物为主，植物适用性需核</span></div>
+      </div>
+    </div>
+
+    <div class="lane lane-c">
+      <div class="lane-head"><span class="lane-badge">路径 C</span><h3>LLM / agent 辅助层</h3></div>
+      <div class="steps">
+        <div class="step"><b>文献核对</b><span>已知 TF–途径关系、既往研究证据</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>脚本与编排</b><span>写分析脚本、串流程、处理文件格式</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>整理输出</b><span>候选表、方法说明、结果文档</span></div>
+      </div>
+      <p class="warn note" style="margin:8px 0 0">LLM 不做统计检验、不定候选名次、不补缺失数据；分析与结论由工具和人负责。</p>
+    </div>
+
+    <div class="merge">
+      <h3>汇合：多路径比对（三角验证）</h3>
+      <p>比较三条路径的候选交集与一致度。多个独立路径同时指向同一个 TF，会提高做实验的信心、缩小试错范围；<b>一致 ≠ 因果</b>，只是候选优先级更高。</p>
+    </div>
+
+    <div class="validate">
+      <h3>湿实验验证（计算之外的最终关）</h3>
+      <div class="steps">
+        <div class="step"><b>表达验证</b><span>qPCR 等确认候选 TF 与靶标表达</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>功能实验</b><span>敲除 / 过表达 / 突变体表型</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>机制研究</b><span>直接结合与调控证据</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Dummy 例子（演示流程，非真实数据）</h2>
+  <details open>
+    <summary>虚构场景：Plant-X，两条途径</summary>
+    <div class="details-body">
+      <ul>
+        <li>虚构物种 <code>Plant-X</code>；6 组样本；基因编号 <code>G-0001 …</code>；TF 目录 <code>TF_01 … TF_200</code>。</li>
+        <li>途径 P1「花青素合成」：<code>P1-G01…G08</code>；途径 P2「干旱响应」：<code>P2-G01…G08</code>。</li>
+      </ul>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>路径</th><th>输出（示例编号）</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>A 传统工具</td><td>TF_07 · TF_23 · TF_58</td><td>共表达 + motif 证据</td></tr>
+          <tr><td>B 专用工具</td><td>TF_07 · TF_23 · TF_91</td><td>PURE 排序；TFBind 核验结合</td></tr>
+          <tr><td>C LLM 文献层</td><td>TF_23</td><td>文献提示与相关途径有既往记录（待回原始文献复核）</td></tr>
+          <tr><td><b>汇合短名单</b></td><td><b>TF_07 · TF_23</b></td><td>两条独立路径同时指向，优先排实验；其余列为备选</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">表中所有编号、数值、结论均为演示用占位，不代表任何真实植物或基因。</p>
+    </div>
+  </details>
+
+  <h2>4. 工具对照表</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>工具</th><th>类别</th><th>输入 → 输出</th><th>可得性</th><th>植物适配</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>DESeq2 / edgeR / limma-voom</b></td><td>传统统计 · 开源</td>
+        <td>计数矩阵 → 差异基因表</td><td>Bioconductor 开源</td><td>通用</td>
+        <td>需要 raw counts；重复样本支撑统计检验</td>
+      </tr>
+      <tr>
+        <td><b>WGCNA / GENIE3 / ARACNe</b></td><td>网络推断 · 开源</td>
+        <td>表达矩阵 → 共表达 / 调控网络</td><td>R / Python 开源</td><td>通用</td>
+        <td>共表达 ≠ 调控；小样本下边不稳</td>
+      </tr>
+      <tr>
+        <td><b>FIMO / MEME + JASPAR</b></td><td>motif 扫描 · 开源</td>
+        <td>启动子序列 + motif 库 → 结合位点预测</td><td>MEME 套件开源；JASPAR 公开库</td><td>通用</td>
+        <td>需要启动子序列；物种 TF 注释需先对齐</td>
+      </tr>
+      <tr>
+        <td><b>PlantTFDB / PlantRegMap</b></td><td>数据库 · 公开</td>
+        <td>物种 → TF 家族与靶标注释</td><td>公开网页/下载</td><td>植物专用</td>
+        <td>用于建立 TF 目录与先验注释</td>
+      </tr>
+      <tr>
+        <td><b>PURE</b><br><span style="color:var(--soft);font-size:.82rem">Plant Unified Regulation Explorer</span></td>
+        <td>专用 ML · 可解释</td>
+        <td>DEG 列表 + 目标通路基因 → 候选 TF 排序、SHAP 证据、调控网络</td>
+        <td><span class="pill pill-ok">GitHub + 网页版</span></td>
+        <td><span class="pill pill-ok">植物专用</span> 11 个预配置物种</td>
+        <td>当前最贴合本课题；整合 ChIP/DAP-seq、开放染色质、motif、共表达。<a href="https://plantencodedb.sjtu.edu.cn/pure/">网页</a> · <a href="https://github.com/tulab-sjtu/PURE">GitHub</a></td>
+      </tr>
+      <tr>
+        <td><b>TFBind</b></td>
+        <td>专用深度学习 · 结合预测</td>
+        <td>TF 蛋白序列 + DNA 序列 → 是否结合</td>
+        <td><span class="pill pill-ok">PyPI 包</span></td>
+        <td><span class="pill pill-warn">水稻/拟南芥/大麦 motif 训练</span></td>
+        <td>只做 TF–DNA 结合核验，不是从转录组筛 TF 的全流程。<a href="https://pypi.org/project/TFBind/">PyPI</a></td>
+      </tr>
+      <tr>
+        <td><b>TRAPT</b></td>
+        <td>专用深度学习 · 表观基因组</td>
+        <td>基因集 + 表观信号 → 候选调控因子</td>
+        <td><span class="pill pill-ok">PyPI 包</span></td>
+        <td><span class="pill pill-no">背景库以哺乳动物为主</span></td>
+        <td>植物迁移适用性未证实，只能作为旁证，不能单独定候选。<a href="https://pypi.org/project/TRAPT/">PyPI</a></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>5. 路线分工：大模型直接处理数据，还是编程调传统工具？</h2>
+  <details open>
+    <summary>结论：分工，不混用角色</summary>
+    <div class="details-body">
+      <ul>
+        <li><b>大模型（LLM）不直接跑组学数据、不出统计结论。</b>它的位置是路径 C：读文献、写脚本、串流程、整理文档、提出待核问题。</li>
+        <li><b>数据分析走两条工具路线：</b>① 编程调用传统开源工具（路径 A）；② 跑现成专用 ML 工具（路径 B）。统计检验、多重校正、候选排序都由这些工具承担。</li>
+        <li><b>多工具一致</b>用来提高候选信心、缩短试错；但每一路输出都要回到原始数据和文献复核。</li>
+        <li>成本比较不能只算算力 vs token：还要算专家时间、可解释性、可复现性。传统工具在结构化统计任务上更便宜、可解释、可复现；LLM 省的是编程和文献整理的人力。</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2>6. 边界与开工前提</h2>
+  <div class="note warn">
+    <ul style="margin-bottom:0">
+      <li><b>证据上限：</b>共表达 ≠ 调控，相关 ≠ 因果；没有 ChIP/敲除/过表达证据，不算直接结合或功能必要。</li>
+      <li><b>开工前提待核：</b>每条件生物学重复；raw counts；稳定基因 ID 与途径注释；物种 TF 目录；（做 motif 扫描时）启动子序列。缺一项，分析能说的话就窄一截。</li>
+      <li><b>公开演示：</b>对外条目只用 dummy 矩阵展示流程；真实课题未发表，不进公开仓库或博客，结果也不在博客里汇报。</li>
+      <li><b>截图检索到的其它条目</b>（药物虚拟筛选、蛋白结构预测）与本课题无关，未纳入。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    内部讨论稿 · 配合 entry-05 advisory 材料使用 · 工具链接与论文信息以发表版本为准；benchmark 与物种覆盖情况在正式条目引用前需回原文核对。
+  </div>
+</div>
+</body>
+</html>
