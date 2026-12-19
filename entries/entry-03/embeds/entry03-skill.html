@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intro-mapper skill — how the routine works · Prompt &amp; Praxis Entry 03</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --soft:#5c6f83; --ieee:#006699; --line:#d9e6f2; --gold:#b35c00;
+    --teal:#1f8a70; --purple:#6d3fc4; --critic:#b54708; --bg:#f7fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+  .tag{display:inline-block;background:var(--ieee);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px}
+  h2{font-size:26px;line-height:1.25;margin:.6em 0 .3em}
+  .standfirst{color:var(--soft);margin:0 0 18px;font-size:17px}
+  a{color:var(--ieee)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--ieee)}
+  .card ul{margin:0;padding-left:1.1em}
+  .card li{margin:.35em 0}
+  /* step picker */
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+  .step-chip{font:inherit;font-size:14px;font-weight:700;color:var(--ieee);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+  .step-chip.active{background:var(--ieee);color:#fff;border-color:var(--ieee)}
+  .step-panel{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+  .step-panel h3{margin:0 0 6px;font-size:17px}
+  .step-panel .step-act{margin:0 0 8px}
+  .step-panel .step-crit{margin:0;padding-left:1.1em;color:var(--soft)}
+  .step-panel .step-crit li{margin:.3em 0}
+  /* details blocks */
+  details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--bg)}
+  summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--ink);list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"\25BE";position:absolute;right:16px;top:13px;color:var(--soft);transition:transform .15s ease}
+  details[open] summary::after{transform:rotate(180deg)}
+  details .body{padding:0 16px 14px}
+  details ul{margin:0;padding-left:1.1em}
+  details li{margin:.35em 0}
+  .rule-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rule{border-left:3px solid var(--ieee);background:#fff;border-radius:0 8px 8px 0;padding:10px 13px;font-size:15px}
+  /* version strip */
+  .versions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .ver{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:13px 15px;background:#fff}
+  .ver .ver-tag{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .ver h4{margin:.3em 0 .5em;font-size:15px}
+  .ver ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--soft)}
+  .cross{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:15px 18px;background:#fff}
+  .cross strong{color:var(--ieee)}
+  .note{font-size:13.5px;color:var(--soft);margin-top:10px}
+  @media (max-width:720px){
+    .cards,.versions{grid-template-columns:1fr}
+    .rule-list{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">Part 2 · The skill in motion</span>
+  <h2>intro-mapper: a written reading routine for academic papers</h2>
+  <p class="standfirst">The skill is a contract, steps, outputs and checks written down before the reading starts — not a smarter model. The agent follows the written route; the expert supplies the relations and anchors them to a page and a quote.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Inputs</h3>
+      <ul>
+        <li>One paper, PDF or text</li>
+        <li>Sections in scope; default: Introduction and literature review, up to the start of Method</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Routine</h3>
+      <ul>
+        <li>Seven steps, 0–7, run in order</li>
+        <li>Every output element carries a page and an anchor quote</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Outputs</h3>
+      <ul>
+        <li>Boundaries, paragraph inventory, section maps, claims table, limits list; divergence table when narration is the input</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin:20px 0 0">The seven steps</h3>
+  <div class="steps" id="steps" role="tablist" aria-label="Skill steps"></div>
+  <div class="step-panel" id="panel" aria-live="polite"></div>
+
+  <details>
+    <summary>Input and output contract (stated before any reading)</summary>
+    <div class="body">
+      <ul>
+        <li><b>Inputs:</b> one paper (PDF or text); the section(s) to map — Introduction and review by default, up to Method.</li>
+        <li><b>Outputs:</b> (1) section boundaries with page numbers and paragraph count; (2) paragraph inventory, one line per paragraph, move label plus a 3–8 word anchor quote; (3) one map per section; (4) claims table: node/edge → page → anchor → verified / inferred / unverified; (5) divergence table, only when a human narration is the input; (6) plain-sentence list of what the map cannot show; (7) the reader's first rep: numbered actions for their own paper.</li>
+        <li><b>Who judges:</b> every element must be checkable against the paper — a page number and a quoted phrase behind it. The map is a claim about structure, not a summary and not an evaluation. On a paywalled paper the map is for personal comprehension; publish the DOI, never the file.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>What the skill refuses to map</summary>
+    <div class="body">
+      <ul>
+        <li>Humanities essay or monograph chapter built around an argument, not moves toward a question</li>
+        <li>Book review, commentary, editorial, or letter</li>
+        <li>Purely theoretical or conceptual piece with no empirical study to land on</li>
+        <li>Annotated bibliography or survey article whose object is the literature itself</li>
+        <li>Non-English text; the move labels and anchor checks are built on English academic prose</li>
+        <li>Paper with no review section and no equivalent block</li>
+        <li>Theme-organised qualitative or phenomenological report; steps 1–2 still work, steps 3–5 degrade, and the degradation is stated, not hidden</li>
+        <li>Mixed-methods paper that states hypotheses, or previews its model in the introduction — map it as two-pass, do not draw a single ladder</li>
+        <li>Request to assess quality, novelty, or contribution; this skill maps rhetoric only</li>
+        <li>Request to publish or redistribute a paywalled source file</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Hard rules</summary>
+    <div class="body">
+      <div class="rule-list">
+        <div class="rule">No node without an anchor; no edge without a relation word you can quote or paraphrase from the text.</div>
+        <div class="rule">Two readers must produce the same node count from the same paper, or the map is too fine-grained.</div>
+        <div class="rule">The map is a claim about structure, not a summary; a node replaceable by "they review the literature" is too coarse.</div>
+        <div class="rule">Failures get reported, not repaired silently; unresolved items stay in the output, labelled.</div>
+      </div>
+    </div>
+  </details>
+
+  <h3 style="margin:22px 0 0">How the skill evolved</h3>
+  <div class="versions">
+    <div class="ver">
+      <div class="ver-tag">v1</div>
+      <h4>Written from the demonstration</h4>
+      <ul>
+        <li>Distilled from the narrated read-through of Jwa (2027): contract, steps, outputs, checks.</li>
+      </ul>
+    </div>
+    <div class="ver">
+      <div class="ver-tag">v1.1 · 3 Dec</div>
+      <h4>Four rules added after the second and third runs</h4>
+      <ul>
+        <li>Layout check and re-attach rule (F-1)</li>
+        <li>Grain default and merge log (F-5)</li>
+        <li>Milestone alternatives: question, hypothesis, aim (F-6)</li>
+        <li>Edge gate: adjacency alone is not a transition (F-7)</li>
+      </ul>
+    </div>
+    <div class="ver">
+      <div class="ver-tag">v1.2 · 8 Dec</div>
+      <h4>The ladder rule is scoped</h4>
+      <ul>
+        <li>Refuses one ladder spanning preview and re-derivation (F-8); a local ladder over its own paragraphs is still drawn, labelled <i>local ladder (¶a–¶b)</i>, bounded by the preview paragraph.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cross">
+    <strong>See the output:</strong> the next panel shows how this skill was run against Jwa (2027) — the paragraph map, the six spoken claims checked against the text, and the baseline arm comparison.
+    <p class="note">Machine-readable skill file: <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-03/skill">github.com/tesolchina/promptpraxis · entries/entry-03/skill</a></p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var steps = [
+    {n:"0", name:"Contract",
+     act:"Read the contract aloud (or write it as the first message). Confirm: which sections are in scope, what will be produced, what will not be produced, and that every output element carries a page and anchor.",
+     crit:["The contract lists outputs 1–7 before the paper is opened.","No output type is added after reading begins."]},
+    {n:"1", name:"Boundaries",
+     act:"Locate the section start and end by reading the body text — not by trusting headings, PDF bookmarks, or the table of contents. Record the page where each section begins and ends; where Method begins is the hard stop.",
+     crit:["Layout check: decide single- or multi-column first; re-attach paragraphs that cross a column or page break; anything still uncertain is marked inferred until re-checked.","Start and end paragraphs are identified by their first sentence, quoted in the inventory.","Page numbers are recorded per boundary, not as a section range."]},
+    {n:"2", name:"Paragraph inventory",
+     act:"Number every paragraph in the mapped section(s) in order. For each: name its rhetorical move (the paper's own vocabulary where possible), and pick an anchor quote of 3–8 words on the recorded page.",
+     crit:["Default: one node per paragraph. Collapse adjacent paragraphs only when they run the same move, neither ends on a distinct point, and the merge has its own anchor; every merge is logged.","Label provenance: a label from the paper's own words is verified; one imported from the template is inferred unless the first sentence does the move out loud.","A node that could be replaced by \"they review the literature\" is too coarse."]},
+    {n:"3", name:"Vertical map (Introduction)",
+     act:"Draw the introduction's ladder. Nodes are moves; edges are the relation between them (narrows, offsets, documents, pivots, declares, and others quoted or paraphrased from the text).",
+     crit:["Every node traces to one inventory line; every edge traces to a relation present in the text.","A counter-move inside a rung (limitations first, then an offset) is its own edge, not flattened into the rung.","If the introduction does not run as a ladder, do not force one; record the actual shape in the limits list."]},
+    {n:"4", name:"Landing map (Literature review)",
+     act:"Draw the review as blocks. Each block points to the node it lands on — often the present study, which may not be named until later.",
+     crit:["If the landing is implicit (the block points at what is missing without naming the study), draw a dashed edge and mark the relation inferred.","Do not convert an implicit pivot into an explicit one; a dashed edge stays dashed.","Record whether each block ends on a gap, a missing line of evidence, or a declaration."]},
+    {n:"5", name:"Milestone",
+     act:"Mark the research question (or its equivalent closing statement) as the milestone node: everything above it exists to produce it. Verify the edges actually point there.",
+     crit:["Milestone alternatives: a hypothesis set or a stated aim can be the milestone; edges reaching it are counted against the block, not one sentence.","If the paper previews its model in the introduction and re-derives it in the review, mark the map two-pass; do not draw a single vertical ladder across the whole passage.","A local ladder over its own paragraphs is still allowed, bounded by the preview paragraph."]},
+    {n:"6", name:"Verification",
+     act:"Walk every node and edge back to a page and an anchor quote. Apply the three-way label: verified, inferred, unverified.",
+     crit:["Edge gate: an edge needs a transition you can point at — a connective, a referring demonstrative, a repeated noun phrase, or a sentence that names the relation. Topic adjacency is not a transition.","Report node ratio and edge ratio separately; a map with all nodes verified and most edges inferred is a diagram of adjacency, and must say so.","Unverified items stay in the table with a one-sentence note; they are not deleted or quietly asserted."]},
+    {n:"7", name:"Limits",
+     act:"Report what the map cannot represent, in plain sentences.",
+     crit:["Expected non-representations: quality of evidence, citation density, sub-field disputes, how much the study actually delivers, tone, and persuasion tactics.","Limits are written as sentences, not implied by silence; the map is not reused to claim any of these dimensions."]}
+  ];
+  var wrap = document.getElementById('steps');
+  var panel = document.getElementById('panel');
+  function show(i){
+    var s = steps[i];
+    panel.innerHTML = "<h3>Step "+s.n+" · "+s.name+"</h3>" +
+      "<p class='step-act'>"+s.act+"</p>" +
+      "<ul class='step-crit'>"+s.crit.map(function(c){return "<li>"+c+"</li>"}).join("")+"</ul>";
+    Array.prototype.forEach.call(wrap.children, function(el,k){
+      el.classList.toggle('active', k===i);
+    });
+  }
+  steps.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.className = "step-chip"; b.type = "button"; b.textContent = s.n+" "+s.name;
+    b.addEventListener('click', function(){show(i);});
+    wrap.appendChild(b);
+  });
+  show(0);
+
+  function report(){
+    var h = document.documentElement.scrollHeight;
+    if(window.parent && window.parent!==window){
+      window.parent.postMessage({type:'pp-height', height:h}, '*');
+    }
+  }
+  window.addEventListener('resize', report);
+  report();
+})();
+</script>
+</body>
+</html>
