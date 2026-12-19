@@ -20,6 +20,22 @@
   a{color:var(--ieee)}
   .tag{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px;margin:.2em 0 .8em}
   .note{background:#f1f6fa;border-left:4px solid var(--ieee);padding:12px 16px;font-size:.95em;margin:1em 0;border-radius:0 8px 8px 0}
+  /* guest authors */
+  .e3-guest{border:1px solid #cfe0f0;border-radius:10px;overflow:hidden;margin:1.2em 0;background:#f7fbfe}
+  .e3-guest-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .9em;padding:.7em 1em;background:#eaf3fa;cursor:pointer;user-select:none}
+  .e3-guest-bar:hover{background:#e0eef8}
+  .e3-guest-tag{background:#006699;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.3em .7em;border-radius:4px;text-transform:uppercase}
+  .e3-guest-names{font-size:.95rem;font-weight:700;color:#1a1a1a}
+  .e3-guest-hint{margin-left:auto;font-size:.8rem;font-style:italic;color:#5b6b7a}
+  .e3-guest-cards{display:flex;flex-wrap:wrap;gap:1em;padding:1em}
+  .e3-gcard{flex:1 1 300px;display:flex;gap:.9em;background:#fff;border:1px solid #d8e3ec;border-radius:8px;padding:.9em 1em}
+  .e3-gcard img{width:104px;height:128px;object-fit:cover;border:1px solid #e3e9f1;border-radius:4px;flex:0 0 auto}
+  .e3-gcard .g-name{margin:.1em 0 .3em;font-weight:700;font-size:1.02rem}
+  .e3-gcard .g-badge{background:#006699;color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.06em;padding:.18em .5em;border-radius:3px;vertical-align:middle;margin-left:.4em}
+  .e3-gcard .g-role{margin:.1em 0 .1em;font-size:.86rem;color:#333}
+  .e3-gcard .g-inst{margin:.1em 0 .6em;font-size:.82rem;color:#6a7a88}
+  .e3-gcard .g-bio{margin:0;font-size:.93rem;line-height:1.55;color:#333}
+  @media (max-width:640px){.e3-guest-cards{flex-direction:column}.e3-guest-hint{display:none}}
   .pending{border-left:4px solid var(--gold);background:#fdf7ef;border-radius:0 8px 8px 0;padding:12px 16px;font-size:.95em;margin:1em 0}
   ol.steps{counter-reset:e3step;list-style:none;padding:0;margin:1em 0}
   ol.steps li{position:relative;padding-left:2.4em;margin:.9em 0}
@@ -83,6 +99,34 @@
     <span class="tag">Draft · password protected</span>
     <h1>Leverage Agentic AI to Read Journal Articles in Scale, with a focus on the Introduction section</h1>
     <p class="standfirst">Picking up step three of Gosztyla&rsquo;s reading routine, this entry shows how agentic AI can help us read more papers efficiently without removing the human from the loop: we distill our own reading route into a written skill, let the agent run it at scale, and check each result against the source text. The approach and resources are transferable to other agentic AI platforms.</p>
+
+    <div class="e3-guest" id="e3guest">
+      <div class="e3-guest-bar" onclick="var c=document.getElementById('e3guest-cards');var h=document.getElementById('e3guest-hint');var hidden=c.style.display==='none';c.style.display=hidden?'flex':'none';h.textContent=hidden?'— click to collapse/expand details':(window.innerWidth>640?'— click to collapse/expand details':'');" role="button" tabindex="0" aria-expanded="true">
+        <span class="e3-guest-tag">Guest Authors</span>
+        <span class="e3-guest-names">Wenyun (Winnie) FU (Journalism, HKBU) &nbsp;&middot;&nbsp; Zian (Andy) Zheng (Computer Science, HKBU)</span>
+        <span class="e3-guest-hint" id="e3guest-hint">&mdash; click to collapse/expand details</span>
+      </div>
+      <div class="e3-guest-cards" id="e3guest-cards">
+        <div class="e3-gcard">
+          <img src="assets/winnie-portrait.jpg" alt="Portrait of Wenyun (Winnie) FU">
+          <div>
+            <p class="g-name">Wenyun (Winnie) FU <span class="g-badge">CO-AUTHOR</span></p>
+            <p class="g-role">Final year student &middot; <b>Department of Journalism</b></p>
+            <p class="g-inst">School of Communication, Hong Kong Baptist University</p>
+            <p class="g-bio">Final-year Journalism undergraduate, HKBU. Human-in-the-loop writing workflows, source verification, literature synthesis.</p>
+          </div>
+        </div>
+        <div class="e3-gcard">
+          <img src="assets/andy-portrait.jpg" alt="Portrait of Zian (Andy) Zheng">
+          <div>
+            <p class="g-name">Zian (Andy) Zheng <span class="g-badge">CO-AUTHOR</span></p>
+            <p class="g-role">Final year student &middot; <b>Department of Computer Science</b></p>
+            <p class="g-inst">Faculty of Science, Hong Kong Baptist University</p>
+            <p class="g-bio">Final-year Computer Science undergraduate, HKBU. Agentic pipelines, prototyping, API orchestration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div id="e3gate">
       <div class="gate">
