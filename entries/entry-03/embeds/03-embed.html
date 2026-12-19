@@ -159,7 +159,7 @@
       </ol>
       <div class="note"><b>Note:</b> screen-recording is not a must; the human researcher could share how they read papers in different formats, e.g. as an annotated research article or a floating note.</div>
 
-      <iframe class="e3-panel" src="entry03-skill.html" title="intro-mapper skill: how the written routine works" loading="lazy" scrolling="no"></iframe>
+      <iframe class="e3-panel" src="entry03-skill.html" title="intro-mapper skill: how the written routine works" scrolling="no"></iframe>
 
       <h2>Part 3 · Applying the skills to a sample paper</h2>
       <p>Here we present step 4 described above in more detail and review the results of the application.</p>
@@ -171,7 +171,7 @@
       </ol>
       <p>It is important to note that a skill can evolve over time as more human users provide feedback to the results of agents applying the skills. As suggested in step 4, we welcome pull requests from our readers&rsquo; community to suggest how the skill of visualizing the structure of Introduction sections of research papers can be improved. In <a href="https://my.feishu.cn/docx/SgHudMPIiovWl1xmmMQc19rRnqf?from=from_copylink">this doc</a>, you can find the detailed demo by Winnie on how a new research paper was analyzed by an AI agent.</p>
 
-      <iframe class="e3-panel" src="entry03-jwa.html" title="Jwa (2027) output explorer: paragraphs and spoken claims checked against the text" loading="lazy" scrolling="no"></iframe>
+      <iframe class="e3-panel" src="entry03-jwa.html" title="Jwa (2027) output explorer: paragraphs and spoken claims checked against the text" scrolling="no"></iframe>
 
       <div class="pending"><b>Pending:</b> Winnie will apply the skill to analyze the Jiang &amp; Hyland (2026) paper, then update the demo doc linked above.</div>
 
@@ -217,17 +217,55 @@
     document.getElementById('e3body').style.display='block';
   }}catch(e){}
 
-  // Resize inner panels to their reported height, then re-report our own height
+  // ---- panel fitting -------------------------------------------------
+  // Children live on the same origin, so measure their documents directly:
+  // the one-shot postMessage they fire on parse can land before this
+  // listener exists (that is why both panels used to stick at 420px).
+  var MIN_PANEL = 420;
+  function panels(){ return document.querySelectorAll('iframe.e3-panel'); }
+  // scrollHeight always reports at least the viewport, so measuring it would
+  // feed the iframe height back into itself. Measure the real content bottom.
+  function contentBottom(doc){
+    if (!doc || !doc.body) return 0;
+    var body = doc.body, max = body.offsetHeight || 0, kids = body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var r = el.getBoundingClientRect();
+      if (r.bottom > max) max = r.bottom;
+    }
+    return Math.round(max);
+  }
+  function fit(f){
+    var hgt = 0;
+    try { hgt = contentBottom(f.contentDocument); } catch (e) { hgt = 0; }
+    if (hgt > 0) {
+      var target = Math.max(MIN_PANEL, hgt + 24);
+      if (Math.abs((parseInt(f.style.height, 10) || 0) - target) > 1) f.style.height = target + 'px';
+    }
+  }
+  function fitAll(){
+    Array.prototype.forEach.call(panels(), fit);
+    report();
+  }
+  function ask(){
+    Array.prototype.forEach.call(panels(), function(f){
+      try { f.contentWindow.postMessage({type:'pp-need-height'}, '*'); } catch (e) {}
+    });
+  }
+
   window.addEventListener('message', function(e){
-    if (!e.data) return;
-    if (e.data.type === 'pp-need-height') { report(); return; }
-    if (e.data.type !== 'pp-height') return;
-    var frames = document.querySelectorAll('iframe.e3-panel');
-    frames.forEach(function(f){
-      if (f.contentWindow === e.source) {
-        f.style.height = (e.data.height + 24) + 'px';
-        report();
-      }
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'pp-need-height') { report(); return; }
+    if (d.type !== 'pp-height') return;
+    Array.prototype.forEach.call(panels(), function(f){
+      try {
+        if (f.contentWindow && f.contentWindow === e.source) {
+          f.style.height = Math.max(MIN_PANEL, (d.height || 0) + 24) + 'px';
+          report();
+        }
+      } catch (err) {}
     });
   });
 
@@ -244,9 +282,31 @@
       window.parent.postMessage({type:'pp-height', height:h}, '*');
     }
   }
-  window.addEventListener('load', function(){ report(); setTimeout(report, 800); setTimeout(report, 2500); });
-  window.addEventListener('resize', report);
-  setTimeout(report, 1200);
+
+  function boot(){
+    Array.prototype.forEach.call(panels(), function(f){
+      fit(f);
+      if (f.getAttribute('data-fit-bound') === '1') return;
+      f.setAttribute('data-fit-bound','1');
+      f.addEventListener('load', function(){ fit(f); ask(); });
+    });
+    ask();
+    fitAll();
+    // fonts, images and lazy panels settle over the first seconds
+    [200,600,1200,2400,4000,6000].forEach(function(t){ setTimeout(fitAll, t); });
+    if (window.ResizeObserver && document.body) {
+      try { new ResizeObserver(function(){ fitAll(); }).observe(document.body); } catch (e) {}
+    }
+    document.addEventListener('toggle', function(){ setTimeout(fitAll, 60); }, true);
+    document.addEventListener('click', function(){ setTimeout(fitAll, 60); }, true);
+  }
+
+  window.addEventListener('load', boot);
+  window.addEventListener('resize', function(){ fitAll(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) fitAll(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(fitAll, 1200);
 })();
 </script>
 </body>
