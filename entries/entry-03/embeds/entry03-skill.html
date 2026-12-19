@@ -214,12 +214,37 @@
   show(0);
 
   function report(){
-    var h = document.documentElement.scrollHeight;
+    // scrollHeight >= viewport height; report the real content bottom instead
+    var body = document.body, h = body.offsetHeight || 0, kids = body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var r = el.getBoundingClientRect();
+      var bottom = r.bottom + (window.scrollY || 0);
+      if (bottom > h) h = bottom;
+    }
+    h = Math.round(h);
     if(window.parent && window.parent!==window){
       window.parent.postMessage({type:'pp-height', height:h}, '*');
     }
   }
+  // keep the host panel in sync with real content height (accordions, chips, images)
+  var pending = null;
+  function schedule(){
+    if (pending) return;
+    pending = setTimeout(function(){ pending = null; report(); }, 80);
+  }
   window.addEventListener('resize', report);
+  window.addEventListener('load', schedule);
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.type === 'pp-need-height') report();
+  });
+  document.addEventListener('toggle', schedule, true);
+  document.addEventListener('click', schedule, true);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(schedule).observe(document.body); } catch (e) {}
+  }
+  [0, 200, 600, 1500, 3000].forEach(function(t){ setTimeout(report, t); });
   report();
 })();
 </script>
