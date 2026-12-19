@@ -173,12 +173,17 @@
     document.getElementById('e3body').style.display='block';
   }}catch(e){}
 
-  // Resize inner panels to their reported height
+  // Resize inner panels to their reported height, then re-report our own height
   window.addEventListener('message', function(e){
-    if (!e.data || e.data.type !== 'pp-height') return;
+    if (!e.data) return;
+    if (e.data.type === 'pp-need-height') { report(); return; }
+    if (e.data.type !== 'pp-height') return;
     var frames = document.querySelectorAll('iframe.e3-panel');
     frames.forEach(function(f){
-      if (f.contentWindow === e.source) { f.style.height = (e.data.height + 24) + 'px'; }
+      if (f.contentWindow === e.source) {
+        f.style.height = (e.data.height + 24) + 'px';
+        report();
+      }
     });
   });
 
