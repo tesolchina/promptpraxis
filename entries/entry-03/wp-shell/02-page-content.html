@@ -1,0 +1,28 @@
+<style>
+.pp-embed-frame{width:100%;border:0;display:block;height:640px;min-height:640px;background:#fff}
+</style>
+<div id="e2body">
+<iframe class="pp-embed-frame" id="pp-entry-frame" src="https://workshops.aitutor.ink/blog-ieee/02-embed.html" title="Entry 2"></iframe>
+</div>
+<script>
+(function(){
+  var f = document.getElementById('pp-entry-frame');
+  if (!f) return;
+  function setH(h){
+    h = parseInt(h, 10);
+    if (!h || h < 200) return;
+    f.style.height = Math.max(640, h + 24) + 'px';
+  }
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'pp-height' && e.source === f.contentWindow) setH(d.height);
+  });
+  function ask(){
+    try { f.contentWindow.postMessage({type:'pp-need-height'}, '*'); } catch (err) {}
+  }
+  f.addEventListener('load', function(){ ask(); setTimeout(ask, 600); setTimeout(ask, 2000); });
+  window.addEventListener('resize', ask);
+  setTimeout(ask, 1200);
+})();
+</script>
