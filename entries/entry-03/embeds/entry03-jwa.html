@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jwa (2027) output explorer · Prompt &amp; Praxis Entry 03</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --soft:#5c6f83; --ieee:#006699; --line:#d9e6f2; --gold:#b35c00;
+    --teal:#1f8a70; --purple:#6d3fc4; --critic:#b54708; --bg:#f7fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+  .tag{display:inline-block;background:var(--ieee);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px}
+  h2{font-size:26px;line-height:1.25;margin:.6em 0 .3em}
+  .standfirst{color:var(--soft);margin:0 0 18px;font-size:17px}
+  a{color:var(--ieee)}
+  .switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+  .switch button{font:inherit;font-size:14px;font-weight:700;color:var(--ieee);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
+  .switch button.active{background:var(--ieee);color:#fff;border-color:var(--ieee)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px;font-size:14px;color:var(--soft)}
+  .filters button{font:inherit;font-size:13px;font-weight:700;color:var(--soft);background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+  .filters button.active{background:var(--bg);color:var(--ieee);border-color:var(--ieee)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .para{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .para-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:12px 14px;cursor:pointer}
+  .para-num{font-weight:800;color:var(--ieee);min-width:2.2em}
+  .para-page{font-size:13px;color:var(--soft)}
+  .para-action{flex:1 1 60%;font-size:14.5px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.25em .7em;border-radius:4px}
+  .badge.verified{background:#e6f4f0;color:var(--teal)}
+  .badge.inferred{background:#fdf3e0;color:var(--gold)}
+  .para-body{display:none;padding:0 14px 13px;border-top:1px solid var(--line)}
+  .para.open .para-body{display:block}
+  .para-body p{margin:.6em 0}
+  .anchor{background:#f4f8fb;border-left:3px solid var(--ieee);padding:8px 12px;font-size:14.5px;border-radius:0 8px 8px 0}
+  .status-note{font-size:13.5px;color:var(--soft)}
+  .tally{font-size:14px;color:var(--soft);margin:10px 0 0}
+  details{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:var(--bg)}
+  summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--ink);list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"\25BE";position:absolute;right:16px;top:13px;color:var(--soft);transition:transform .15s ease}
+  details[open] summary::after{transform:rotate(180deg)}
+  details .body{padding:0 16px 14px}
+  .claim{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+  .claim summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .claim .claim-what{flex:1 1 60%;font-weight:600}
+  .verdict{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.25em .7em;border-radius:4px}
+  .verdict.holds{background:#e6f4f0;color:var(--teal)}
+  .verdict.partly{background:#fdf3e0;color:var(--gold)}
+  .verdict.fail{background:#fdeee2;color:var(--critic)}
+  .claim .body{padding:0 16px 14px}
+  .claim .body p{margin:.6em 0}
+  .label{font-weight:700;color:var(--ink)}
+  .cross{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:15px 18px;background:#fff}
+  .cross strong{color:var(--ieee)}
+  .note{font-size:13.5px;color:var(--soft);margin-top:10px}
+  .hidden{display:none !important}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">Part 3 · The output, checked against the text</span>
+  <h2>Jwa (2027): what the skill produced, paragraph by paragraph</h2>
+  <p class="standfirst">The narrow claim the evidence supports: a competent prompt can find the parts; the reader supplies the relations and anchors them to a page and a quote. Below, every node and edge is traced back to the paragraph text. Scope: §1 Introduction and §2 Literature review only; Method is not mapped.</p>
+
+  <div class="switch" id="switch" role="tablist" aria-label="Section switch"></div>
+  <div class="filters">
+    Filter:
+    <button data-filter="all" class="active">All</button>
+    <button data-filter="verified">Verified</button>
+    <button data-filter="inferred">Inferred</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="tally">Paragraph map: <b>9 / 11 verified</b>, 2 inferred, 0 unverified.</p>
+
+  <h3 style="margin:26px 0 0">Six spoken claims, checked against the paper</h3>
+  <p class="tally">Tally: <b>2 hold</b> (claims 1, 4), <b>4 hold partly</b> (2, 3, 5, 6), 0 fail outright.</p>
+
+  <div id="claims"></div>
+
+  <details>
+    <summary>Baseline arm A: the same passage, one plain instruction</summary>
+    <div class="body">
+      <p>Arm A was given the passage and a single instruction — "visualise the structure of this text" — with no narration and no skill.</p>
+      <ul>
+        <li><b>63 nodes</b> against 13 (arm B) and 11 (arm C); decomposition is finer, and quoted phrases plus sample numbers (44 essays, 12 weeks, 116 students) are kept in the labels — a move map loses those.</li>
+        <li>Only <b>14 of 63</b> nodes can be located from the descriptor alone; <b>10 of 63</b> edges are anchored on the diagram.</li>
+        <li>The introduction is three paragraph boxes joined by topic continuations, not a narrowing ladder; the gap sits at ¶6, ¶7 and ¶10 as separate content nodes.</li>
+      </ul>
+      <p class="status-note">Unregistered probe: a first baseline run was given the four scoring criteria inside its own self-check instruction and closed most of the gap. It was never independently scored; its numbers are self-report and are reported separately, not as a baseline result.</p>
+    </div>
+  </details>
+
+  <div class="cross">
+    <strong>How the skill was built:</strong> the companion panel walks through the written routine — contract, seven steps, refusal list, hard rules, and the v1 → v1.1 → v1.2 evolution.
+    <p class="note">Source paper: Jwa, S. (2027). <i>Enhancing learner autonomy: Action research in a ChatGPT-assisted L2 writing classroom</i>, Journal of Second Language Writing 75, 101387. DOI: 10.1016/j.jslw.2026.101387. On a paywalled paper the map is for personal comprehension; the DOI is what appears in public artefacts.</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var sections = [
+    {id:"intro", label:"§1 Introduction · ¶1–3"},
+    {id:"review", label:"§2 Literature review · ¶4–11"}
+  ];
+  var paras = [
+    {sec:"intro", num:"¶1", page:"p. 1", status:"verified",
+     action:"Territory → narrowing ladder, with a criticism-then-offset counter-move inside it.",
+     anchor:"\"diverse sectors of society\" … \"educational contexts\" … \"especially for L2 writers\"; limitations: \"opaque information processing, misinformation generation, restricted context, and apathetic interactions\"; offset: \"can offset some of these limitations\".",
+     note:"Verified: the move and its anchor phrase are visible in this paragraph."},
+    {sec:"intro", num:"¶2", page:"p. 1 → p. 2", status:"verified",
+     action:"Concern survey; one whole journal volume used as the object reviewed.",
+     anchor:"\"disciplinary dialogues of the Journal of Second Language Writing's 62nd volume (2023)\"; concerns: overreliance could undermine students' sense of agency and identity, and the risk of plagiarism.",
+     note:"Verified."},
+    {sec:"intro", num:"¶3", page:"p. 2", status:"verified",
+     action:"Declaration / niche: present study plus its stated contribution.",
+     anchor:"\"the present study examines a pedagogical model that fully integrates ChatGPT into all stages of the writing process\"; \"The present study's unique contribution lies in developing a pedagogically sound AI-assisted writing classroom model\".",
+     note:"Verified."},
+    {sec:"review", num:"¶4", page:"p. 2", status:"inferred",
+     action:"Survey opening; consensus that the question is \"how\", not \"whether\".",
+     anchor:"\"at the forefront of this discussion now is not whether but how to use GenAI\"; \"a consensus favoring the incorporation of GenAI tools\".",
+     note:"Inferred: the paragraph states the consensus; its forward role as the review's opening block is reconstructed."},
+    {sec:"review", num:"¶5", page:"p. 2", status:"verified",
+     action:"Survey of GenAI roles and of feedback-quality evidence.",
+     anchor:"\"researchers have found it can serve versatile roles\"; \"The quality of GenAI-based written corrective feedback … surpasses corpus-based traditional systems\".",
+     note:"Verified."},
+    {sec:"review", num:"¶6", page:"p. 2", status:"verified",
+     action:"Criticism-then-offset; first gap seed, arrived through feedback.",
+     anchor:"\"this line of evidence alone does not reveal how students actually process or engage with feedback\"; offset: Yan and Zhang's (2024) study on engagement patterns.",
+     note:"Verified."},
+    {sec:"review", num:"¶7", page:"p. 2", status:"verified",
+     action:"Survey → gap: partial implementation, scarce full-integration models, voice / agency, scaffolding.",
+     anchor:"\"Studies that analyze GenAI in writing instruction remain scarce, particularly those that propose pedagogical models for full and effective GenAI tool integration\"; \"more sustained, explicit, and systematic scaffolding seems necessary\".",
+     note:"Verified."},
+    {sec:"review", num:"¶8", page:"p. 2 → p. 3", status:"verified",
+     action:"Survey of theoretical proposals, then an explicit pivot to empirical work.",
+     anchor:"\"Beyond these theoretical discussions, a growing body of empirical research has examined the integration of GenAI tools into L2 writing classrooms\".",
+     note:"Verified — the pivot is explicit in the text."},
+    {sec:"review", num:"¶9", page:"p. 3", status:"inferred",
+     action:"Survey of empirical cases (ADDIE design; one-week practicum; two-week intervention).",
+     anchor:"\"One such study was guided by the ADDIE … instructional design model\"; \"Yan (2023) invited 116 EFL students into a one-week writing practicum\"; \"Strobl et al. (2024) study comprised a two-week classroom-based intervention\".",
+     note:"Inferred: the paragraph closes on case description; any pointing-at-a-missing-end is reconstructed, not stated here."},
+    {sec:"review", num:"¶10", page:"p. 3", status:"verified",
+     action:"Gap declaration in general form: comprehensive, long-term instructional model.",
+     anchor:"\"Relatively little attention has been paid to building a comprehensive GenAI-assisted L2 writing instructional model\"; \"research involving long-term trial and error seems warranted\".",
+     note:"Verified."},
+    {sec:"review", num:"¶11", page:"p. 3", status:"verified",
+     action:"Declaration of the study design; milestone research question.",
+     anchor:"\"Adopting action research methodology, the present study is designed to analyze …\"; \"The research question guiding the present study is as follows: How do students engage with the evolving instructional model …?\"",
+     note:"Verified — milestone node."}
+  ];
+  var claims = [
+    {v:"holds", vlabel:"Holds",
+     what:"¶1 runs a narrowing ladder — society's sectors → educational context → L2 writer → writing skill; inside it a counter-move: limitations first, then offset by control over sophisticated discourse; the paragraph ends on the positive.",
+     paper:"p. 1 ¶1: \"diverse sectors of society\" → \"educational contexts\"; limitations listed as opaque information processing, misinformation generation, restricted context, apathetic interactions; offset: their \"explicit control over sophisticated discourse skills\" can offset some of these limitations; benefits run \"especially for L2 writers\".",
+     diff:"Mostly matches. Two refinements: the limitations list does not include \"over-reliance\" here (that concern appears in ¶2); the fourth rung is a list of abilities, not a separate sentence-level narrowing step. The offset reverse-move and the positive close are both visible."},
+    {v:"partly", vlabel:"Holds partly",
+     what:"¶2 changes grammar to concern; concerns arrive as a cluster — over-reliance, expertise, plagiarism — documented by citation, not data; the paper reviews an entire journal volume as its object; the paragraph closes by declaring the study and its two contributions.",
+     paper:"p. 1 → p. 2 ¶2: concerns are overreliance on GenAI undermining agency and identity, exposure to plagiarism, and warnings about creativity, critical thinking, writing competence. The volume reviewed is the JSLW 62nd volume (2023). The study declaration lands in the next paragraph, ¶3 p. 2.",
+     diff:"Three differences: \"expertise\" is not one of the named concerns; the study is not declared at the close of ¶2 (it is ¶3); the contribution is one \"unique contribution\" with two components, not two separate contributions. The volume-as-device and citation-based concerns are verified."},
+    {v:"partly", vlabel:"Holds partly",
+     what:"Every review paragraph lands on the present study without naming it; each block surveys one line of evidence and ends pointing at what is missing — scaffolding, feedback, voice, agency.",
+     paper:"The present study is not named in §2 until ¶11 p. 3. But endings differ: ¶4 closes on consensus; ¶5 and ¶9 close on evidence and cases; ¶6 closes on the offset engagement study; ¶7 closes on the scaffolding gap; ¶8 closes on the theory→empirical pivot; ¶10 closes on the comprehensive-model gap.",
+     diff:"\"Every review paragraph\" overstates. Only three blocks close on a missing point: ¶6 (feedback engagement), ¶7 (scaffolding, voice, agency), ¶10 (comprehensive long-term model). The unnamed-until-the-end observation is verified; the uniform \"lands on what is missing\" signature is not."},
+    {v:"holds", vlabel:"Holds",
+     what:"The gap arrives late, and through feedback: the feedback-engagement line opens the gap; the final pre-method paragraph repeats the same gap in general form: a comprehensive, long-term instructional model.",
+     paper:"Quote verified at p. 2 ¶6: \"since this line of evidence alone does not reveal how students actually process or engage with feedback, further claims about GenAI's impact on learning to write should be considered provisional\". ¶10 p. 3: little attention to a comprehensive GenAI-assisted L2 writing instructional model; long-term trial and error seems warranted.",
+     diff:"Matches the two-stage description: feedback-specific seed in ¶6, general-form repeat in ¶10. Refinement: the first gap seed appears mid-review (¶6), not only at the end."},
+    {v:"partly", vlabel:"Holds partly",
+     what:"The model is declared early and demanded again in every block; the research question at the end is the milestone — everything above exists to make that one question appear.",
+     paper:"Model first appears in ¶3 p. 2; recurs in ¶7 p. 2 and ¶10 p. 3; appears in the ¶11 design statement. It does not appear in ¶4, ¶5, ¶6, ¶8, or ¶9. Milestone RQ at ¶11 p. 3.",
+     diff:"\"Demanded again in every block\" overstates: the model recurs in three of the seven review blocks plus the ¶11 design statement; five blocks do not re-raise it. The early declaration and the RQ-as-milestone reading are verified."},
+    {v:"partly", vlabel:"Holds partly",
+     what:"Consequence for the map: the ladder is vertical; a set of arrows runs from each review block to one node that only appears at the end; the gap is an edge that arrives late, not a section.",
+     paper:"Blocks do not uniformly point to one terminal node; the gap is distributed — feedback engagement ¶6 p. 2, scaffolding/voice/agency ¶7 p. 2, comprehensive long-term model ¶10 p. 3 — before the ¶11 p. 3 research question.",
+     diff:"The vertical-ladder reading of ¶1 is supported. The \"each block → one end node\" arrow set and the \"single late gap edge\" are stronger than the text supports: edges are drawn only where the paragraph ends on that point; implicit links stay dashed and marked inferred. The gap is a distributed thread across three blocks, not one late edge."}
+  ];
+
+  var grid = document.getElementById('grid');
+  var switchWrap = document.getElementById('switch');
+  var curSec = "intro";
+  var curFilter = "all";
+
+  sections.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = "button"; b.textContent = s.label;
+    b.className = s.id===curSec ? "active" : "";
+    b.addEventListener('click', function(){curSec=s.id; render();});
+    switchWrap.appendChild(b);
+  });
+
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click', function(){
+      curFilter = b.dataset.filter;
+      document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b);});
+      render();
+    });
+  });
+
+  function render(){
+    Array.prototype.forEach.call(switchWrap.children, function(el,k){
+      el.classList.toggle('active', sections[k].id===curSec);
+    });
+    grid.innerHTML = "";
+    paras.forEach(function(p){
+      if(p.sec!==curSec) return;
+      if(curFilter!=="all" && p.status!==curFilter) return;
+      var card = document.createElement('div');
+      card.className = "para";
+      card.innerHTML =
+        '<div class="para-head" role="button" tabindex="0">' +
+          '<span class="para-num">'+p.num+'</span>' +
+          '<span class="para-page">'+p.page+'</span>' +
+          '<span class="para-action">'+p.action+'</span>' +
+          '<span class="badge '+p.status+'">'+p.status+'</span>' +
+        '</div>' +
+        '<div class="para-body">' +
+          '<p class="anchor">'+p.anchor+'</p>' +
+          '<p class="status-note">'+p.note+'</p>' +
+        '</div>';
+      function toggle(){card.classList.toggle('open');}
+      card.querySelector('.para-head').addEventListener('click', toggle);
+      card.querySelector('.para-head').addEventListener('keydown', function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  var claimsWrap = document.getElementById('claims');
+  claims.forEach(function(c){
+    var d = document.createElement('details');
+    d.className = "claim";
+    d.innerHTML =
+      '<summary><span class="claim-what">'+c.what+'</span><span class="verdict '+c.v+'">'+c.vlabel+'</span></summary>' +
+      '<div class="body">' +
+        '<p><span class="label">What the paper says:</span> '+c.paper+'</p>' +
+        '<p><span class="label">Difference:</span> '+c.diff+'</p>' +
+      '</div>';
+    claimsWrap.appendChild(d);
+  });
+
+  function report(){
+    var h = document.documentElement.scrollHeight;
+    if(window.parent && window.parent!==window){
+      window.parent.postMessage({type:'pp-height', height:h}, '*');
+    }
+  }
+  window.addEventListener('resize', report);
+  render();
+  report();
+})();
+</script>
+</body>
+</html>
