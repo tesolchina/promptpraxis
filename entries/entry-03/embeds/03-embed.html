@@ -41,6 +41,12 @@
   ol.steps li{position:relative;padding-left:2.4em;margin:.9em 0}
   ol.steps li::before{counter-increment:e3step;content:counter(e3step);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--ieee);color:#fff;font-size:.82em;font-weight:700;display:flex;align-items:center;justify-content:center}
   .e3-panel{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:420px;margin:1.2em 0;display:block}
+  .e3-panel-toggle{border:1px solid var(--line);border-radius:12px;margin:1.2em 0;background:#fff}
+  .e3-panel-toggle>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#004270;list-style:none;position:relative}
+  .e3-panel-toggle>summary::-webkit-details-marker{display:none}
+  .e3-panel-toggle>summary::after{content:"\25BE";position:absolute;right:16px;top:14px;color:var(--soft);transition:transform .15s ease}
+  .e3-panel-toggle[open]>summary::after{transform:rotate(180deg)}
+  .e3-panel-toggle .e3-panel{margin:0 16px 16px}
   /* TOC */
   .series-toc{border:1px solid #c9def5;background:#f4f9ff;border-radius:4px;padding:14px 22px 12px;margin:0 0 26px;max-width:1140px}
   .series-toc .toc-title{font-size:120%;font-weight:500;text-align:center;margin:0;padding:0 26px 8px 0;color:#333;cursor:pointer;list-style:none;position:relative}
@@ -159,7 +165,10 @@
       </ol>
       <div class="note"><b>Note:</b> screen-recording is not a must; the human researcher could share how they read papers in different formats, e.g. as an annotated research article or a floating note.</div>
 
-      <iframe class="e3-panel" src="entry03-skill.html" title="intro-mapper skill: how the written routine works" scrolling="no"></iframe>
+      <details class="e3-panel-toggle">
+        <summary>Interactive panel · The skill in motion: inputs, seven steps, refusal list, hard rules, and how the routine evolved</summary>
+        <iframe class="e3-panel" src="entry03-skill.html" title="intro-mapper skill: how the written routine works" scrolling="no"></iframe>
+      </details>
 
       <h2>Part 3 · Applying the skills to a sample paper</h2>
       <p>Here we present step 4 described above in more detail and review the results of the application.</p>
@@ -169,14 +178,17 @@
         <li><b>Step 3</b> — Human researchers will review the output and provide feedback for the agent to revise the output and propose changes to the skill package.</li>
         <li><b>Step 4</b> — (Optional) Issue a pull request to propose changes to the skill.</li>
       </ol>
-      <p>It is important to note that a skill can evolve over time as more human users provide feedback to the results of agents applying the skills. As suggested in step 4, we welcome pull requests from our readers&rsquo; community to suggest how the skill of visualizing the structure of Introduction sections of research papers can be improved. In <a href="https://my.feishu.cn/docx/SgHudMPIiovWl1xmmMQc19rRnqf?from=from_copylink">this doc</a>, you can find the detailed demo by Winnie on how a new research paper was analyzed by an AI agent.</p>
+      <p>It is important to note that a skill can evolve over time as more human users provide feedback to the results of agents applying the skills. As suggested in step 4, we welcome pull requests from our readers&rsquo; community to suggest how the skill of visualizing the structure of Introduction sections of research papers can be improved. Winnie has already run the skill on a second paper, Dong, Wang &amp; Li (2026); her full demo &mdash; boundaries, paragraph inventory, visual maps and edge audit &mdash; is recorded in <a href="https://my.feishu.cn/docx/SgHudMPIiovWl1xmmMQc19rRnqf?from=from_copylink">this doc</a>.</p>
 
-      <iframe class="e3-panel" src="entry03-jwa.html" title="Jwa (2027) output explorer: paragraphs and spoken claims checked against the text" scrolling="no"></iframe>
+      <details class="e3-panel-toggle">
+        <summary>Interactive panel · Jwa (2027) output explorer: paragraph map, six spoken claims checked against the text, and the baseline comparison</summary>
+        <iframe class="e3-panel" src="entry03-jwa.html" title="Jwa (2027) output explorer: paragraphs and spoken claims checked against the text" scrolling="no"></iframe>
+      </details>
 
-      <div class="pending"><b>Pending:</b> Winnie will apply the skill to analyze the Jiang &amp; Hyland (2026) paper, then update the demo doc linked above.</div>
+      <div class="pending"><b>Next run:</b> Winnie will apply the skill to the Jiang &amp; Hyland (2026) paper; this run has not yet been added to the demo doc above.</div>
 
       <h2>Part 4 · Over to the readers</h2>
-      <p>To further validate our approach, we invite readers of this blog entry to apply the skill using their AI agents and share the output with us. In <a href="https://my.feishu.cn/drive/folder/Bw21fF556lTl7AdJiqWcjqcWnQg?from=from_copylink">this folder</a>, we present the output shared by our readers. We welcome more readers to share the output by 31 Dec 2026 and will update the folder. If interested, please contact Andy (<a href="mailto:zian.zheng0715@gmail.com">zian.zheng0715@gmail.com</a>) or Winnie (email to be added) by email.</p>
+      <p>To further validate our approach, we invite readers of this blog entry to apply the skill using their AI agents and share the output with us. In <a href="https://my.feishu.cn/drive/folder/Bw21fF556lTl7AdJiqWcjqcWnQg?from=from_copylink">this folder</a>, we present the output shared by our readers. We welcome more readers to share the output by 31 Dec 2026 and will update the folder. If interested, please contact Andy (<a href="mailto:zian.zheng0715@gmail.com">zian.zheng0715@gmail.com</a>) or Winnie (<a href="mailto:winnie.fu.208@gmail.com">winnie.fu.208@gmail.com</a>) by email.</p>
 
       <h2>Part 5 · AI agents as an amplifier of human insights and skills</h2>
       <p>Generally speaking, AI is good at solving problems without the need to understand the users&rsquo; specific needs as the Large Language Models are trained on enormous amounts of textual data from diverse sources. Yet, AI does not understand the needs of individual users. In the case of reading journal articles, different users may approach the texts in their own ways. In this entry, we illustrate how a researcher can teach an AI agent to read a journal article not in a generally intelligent way relying on LLM&rsquo;s training data and users&rsquo; prompts, but to imitate and simulate the researchers&rsquo; approach to reading a research paper. Since users may ask an AI agent to develop skills that reflect their idiosyncratic preferences, the approach illustrated in this entry can be applicable to a wide range of users&rsquo; needs.</p>
