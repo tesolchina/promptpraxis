@@ -57,7 +57,18 @@
   .cross strong{color:var(--ieee)}
   .note{font-size:13.5px;color:var(--soft);margin-top:10px}
   .hidden{display:none !important}
-  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  /* legend */
+  .legend{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 16px;margin:14px 0}
+  .legend h3{margin:0 0 6px;font-size:16px}
+  .legend-intro{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+  .legend-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .legend-col p{margin:.5em 0;font-size:14.5px}
+  .legend-title{font-weight:700;color:var(--ink)}
+  /* maps */
+  .map-fig{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px}
+  .map-fig img{display:block;width:100%;height:auto}
+  .map-fig figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.legend-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -67,7 +78,35 @@
   <h2>Jwa (2027): what the skill produced, paragraph by paragraph</h2>
   <p class="standfirst">The narrow claim the evidence supports: a competent prompt can find the parts; the reader supplies the relations and anchors them to a page and a quote. Below, every node and edge is traced back to the paragraph text. Scope: §1 Introduction and §2 Literature review only; Method is not mapped.</p>
 
+  <div class="legend">
+    <h3>How to read the labels</h3>
+    <p class="legend-intro">The panel checks the skill&rsquo;s output against the paper&rsquo;s own text. It is not questioning the reader&rsquo;s reading: each badge records whether a move or link can be pointed to on the page, and the human reviewer makes the final call.</p>
+    <div class="legend-cols">
+      <div class="legend-col">
+        <p class="legend-title">Paragraph map badges</p>
+        <p><span class="badge verified">Verified</span> — the move and its anchor phrase are visible in this paragraph; you can point to the quoted words on the listed page.</p>
+        <p><span class="badge inferred">Inferred</span> — the role or link is reconstructed from neighbouring paragraphs; the text does not state it out loud. Treat it as a hypothesis to check, not a finding.</p>
+      </div>
+      <div class="legend-col">
+        <p class="legend-title">Claim verdicts</p>
+        <p><span class="verdict holds">Holds</span> — the spoken claim matches what the paper says.</p>
+        <p><span class="verdict partly">Holds partly</span> — part matches; part overstates or shifts the paragraph. The Difference line says which.</p>
+        <p><span class="verdict fail">Fails</span> — the text contradicts the claim (none in this run).</p>
+      </div>
+    </div>
+  </div>
+
+  <figure class="map-fig">
+    <img src="assets/combined.svg" style="aspect-ratio:1173.26/2035" alt="Combined structure map: §1 Introduction feeding §2 Literature review, Jwa (2027)" loading="lazy">
+    <figcaption>Figure 1. Combined map of §1 Introduction and §2 Literature review. Solid arrows follow an explicit connective in the text; dashed arrows are inferred links reconstructed from neighbours.</figcaption>
+  </figure>
+
   <div class="switch" id="switch" role="tablist" aria-label="Section switch"></div>
+
+  <figure class="map-fig" id="secMap">
+    <img id="secMapImg" src="assets/intro-map.svg" style="aspect-ratio:701.14/1142" alt="§1 Introduction narrowing ladder" loading="lazy">
+    <figcaption id="secMapCap"></figcaption>
+  </figure>
   <div class="filters">
     Filter:
     <button data-filter="all" class="active">All</button>
@@ -77,8 +116,8 @@
   <div class="grid" id="grid"></div>
   <p class="tally">Paragraph map: <b>9 / 11 verified</b>, 2 inferred, 0 unverified.</p>
 
-  <h3 style="margin:26px 0 0">Six spoken claims, checked against the paper</h3>
-  <p class="tally">Tally: <b>2 hold</b> (claims 1, 4), <b>4 hold partly</b> (2, 3, 5, 6), 0 fail outright.</p>
+  <h3 style="margin:26px 0 0">Six spoken claims from the screen recording, checked against the paper</h3>
+  <p class="tally">These are the claims the researcher made aloud during the narrated screen recording of the read-through. Each card compares that spoken claim with the paper&rsquo;s own text: it quotes the relevant page and phrases, and states where the reading matches and where it goes further than the text supports. Tally: <b>2 hold</b> (claims 1, 4), <b>4 hold partly</b> (2, 3, 5, 6), 0 fail outright.</p>
 
   <div id="claims"></div>
 
@@ -105,8 +144,10 @@
 <script>
 (function(){
   var sections = [
-    {id:"intro", label:"§1 Introduction · ¶1–3"},
-    {id:"review", label:"§2 Literature review · ¶4–11"}
+    {id:"intro", label:"§1 Introduction · ¶1–3", map:"assets/intro-map.svg", ratio:"701.14/1142", alt:"§1 Introduction narrowing ladder",
+     cap:"Figure 2. §1 Introduction (¶1–3): the narrowing ladder with the criticism-then-offset counter-move, landing on the study declaration."},
+    {id:"review", label:"§2 Literature review · ¶4–11", map:"assets/review-map.svg", ratio:"1206/975", alt:"§2 Literature review landing map",
+     cap:"Figure 3. §2 Literature review (¶4–11): review blocks landing on the three gap threads and the milestone research question."}
   ];
   var paras = [
     {sec:"intro", num:"¶1", page:"p. 1", status:"verified",
@@ -206,6 +247,11 @@
     Array.prototype.forEach.call(switchWrap.children, function(el,k){
       el.classList.toggle('active', sections[k].id===curSec);
     });
+    var sec = sections.find(function(s){return s.id===curSec;});
+    var secImg = document.getElementById('secMapImg');
+    var secCap = document.getElementById('secMapCap');
+    if (sec && secImg) { secImg.src = sec.map; secImg.alt = sec.alt; secImg.style.aspectRatio = sec.ratio; }
+    if (sec && secCap) { secCap.textContent = sec.cap; }
     grid.innerHTML = "";
     paras.forEach(function(p){
       if(p.sec!==curSec) return;
