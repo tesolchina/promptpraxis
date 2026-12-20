@@ -1,5 +1,10 @@
 <style>
-.pp-embed-frame{width:100%;border:0;display:block;height:640px;min-height:640px;background:#fff}
+body.page-id-14120 .pp-embed-frame{width:100%;border:0;display:block;height:640px;min-height:640px;background:#fff}
+body.page-id-14120 .entry-content,
+body.page-id-14120 article,
+body.page-id-14120 .entry-container,
+body.page-id-14120 .col-lg-12{margin-bottom:0 !important;padding-bottom:0 !important}
+body.page-id-14120 #colophon{margin-top:0 !important}
 </style>
 <div id="e3body">
 <iframe class="pp-embed-frame" id="pp-entry-frame" src="https://workshops.aitutor.ink/blog-ieee/03-embed.html?v=3" title="Entry 3"></iframe>
@@ -11,12 +16,14 @@
   function setH(h){
     h = parseInt(h, 10);
     if (!h || h < 200) return;
-    f.style.height = Math.max(640, h + 24) + 'px';
+    f.style.height = Math.max(640, h) + 'px';
   }
   window.addEventListener('message', function(e){
     var d = e.data;
     if (!d || typeof d !== 'object') return;
-    if (d.type === 'pp-height' && e.source === f.contentWindow) setH(d.height);
+    if (d.type !== 'pp-height') return;
+    if (e.source !== f.contentWindow) return;
+    setH(d.height);
   });
   function ask(){
     try { f.contentWindow.postMessage({type:'pp-need-height'}, '*'); } catch (err) {}
