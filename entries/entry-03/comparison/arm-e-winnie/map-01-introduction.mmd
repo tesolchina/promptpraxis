@@ -1,0 +1,12 @@
+%% arm-e-winnie — Map 1: Section 1 Introduction (local narrowing across ¶1–¶3; Pass 1 of global two-pass)
+%% Source: Soomin Jwa (2027), DOI: 10.1016/j.jslw.2026.101387 (pp. 1-2, ¶1-¶3)
+%% Edge styling: Solid (-->) = verified (2/2 in Section 1).
+flowchart TD
+  subgraph INTRO["Section 1: Introduction (pp. 1-2, ¶1-¶3 — local narrowing, Pass 1)"]
+    P1["¶1 Territory + limitation/offset (p. 1)<br/>'can offset some of these limitations'"]
+    P2["¶2 Pivot to concern (p. 1→2)<br/>'hesitant to support its integration'"]
+    P3(["¶3 Declaration: Pass 1 model preview (p. 2)<br/>'the present study examines a pedagogical model'"])
+
+    P1 -->|"E1: 'As such' (verified)"| P2
+    P2 -->|"E2: 'Investigating these concerns' (verified)"| P3
+  end
