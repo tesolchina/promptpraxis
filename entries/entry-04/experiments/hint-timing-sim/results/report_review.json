@@ -1,0 +1,108 @@
+{
+  "note": "Advisory review of REPORT_DRAFT.md; scores are model outputs, not a venue decision.",
+  "draft": "REPORT_DRAFT.md",
+  "reviewer": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": "3",
+        "Decision": "Reject",
+        "Confidence": "4",
+        "Soundness": "2",
+        "Presentation": "4",
+        "Contribution": "2"
+      },
+      "raw": "```json\n{\n  \"Summary\": \"This internal draft report documents a rule-based simulation slice of an AI Scientist pipeline, testing whether a state-aware hinting policy can match completion rates of fixed timing policies while issuing fewer hints or reducing struggle segments. Using a Markov simulator calibrated on observed student behavioral telemetry, five hinting policies were compared under explicit assumptions about hint effectiveness and problem-solving probability. The immediate hint policy achieved the highest success rate, while adaptive policies performed similarly to delayed or no-hint baselines, with one adaptive policy never firing due to the structure of the observed transition data. Sensitivity analysis showed that absolute success rates are heavily driven by the assumed probabi",
+      "error": null,
+      "weaknesses": [
+        "The hint effect is entirely assumption-based (HINT_HELP_MASS), not calibrated from counterfactual data.",
+        "The adaptive_persist policy is non-functional in the calibrated environment, limiting policy comparison.",
+        "Novelty check is shallow (OpenAlex only) and incomplete (Semantic Scholar endpoint failed).",
+        "The simulation is rule-based and fixed-policy, not yet agentic or connected to a real intervention.",
+        "Sample sizes in sensitivity sweep (N=500) may be insufficient for robust dominance claims."
+      ],
+      "limitations": [
+        "No counterfactual hint condition in the source data, making the core treatment effect an assumption.",
+        "The simulation is not a validated pedagogical claim and does not involve real learners.",
+        "The adaptive_persist policy is irrelevant given the observed transition structure.",
+        "Novelty check is incomplete due to Semantic Scholar access issues.",
+        "The pipeline stops well short of a full replication or manuscript submission."
+      ]
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": 3,
+        "Decision": "Reject",
+        "Confidence": 4,
+        "Soundness": 2,
+        "Presentation": 3,
+        "Contribution": 1
+      },
+      "raw": "{\n  \"Summary\": \"This is an internal draft run-report for a rule-based Markov simulator slice testing adaptive state-aware hinting policies against fixed timing policies. It documents the pipeline stages, calibration data, base simulation results, sensitivity sweep, and a review-stage probe. The report is transparent that the hint effect and testing-to-completion probability are explicit assumptions, not measured causal effects, and that the slice is not a finished manuscript or a validated pedagogical study. The base run shows immediate hinting has the highest success rate, while adaptive_transition is close to delayed but well below immediate; adaptive_persist never fires because the calibrated chain has no struggle-state self-transitions. The sensitivity sweep shows the adaptive_transiti",
+      "error": null,
+      "weaknesses": [
+        "The central hint effect is assumed, not measured; the source telemetry has no counterfactual hint condition, so policy comparisons cannot support causal or tutoring-value claims.",
+        "The research question asks whether adaptive hinting can match completion while issuing fewer hints, but the base run shows adaptive_transition (0.239) is far below immediate (0.374); it is close only to delayed (0.237) and issues slightly more hints than delayed.",
+        "adaptive_persist is structurally unable to fire under the calibrated transition matrix, so it is not an informative policy comparison and mostly duplicates none.",
+        "The sensitivity sweep is modest and not robust: adaptive_transition beats delayed at 4 of 5 solved-probability levels and all 5 hint-mass levels, but reverses at P_SOLVED_FROM_TESTING=0.05, and N=500 is acknowledged as insufficient for a dominance claim.",
+        "Absolute success rates are dominated by the assumed P_SOLVED_FROM_TESTING parameter, limiting the interpretability of the reported policy rankings.",
+        "No uncertainty quantification is reported in the draft (e.g., confidence intervals or variability across seeds), despite policy differences being small in several comparisons.",
+        "The novelty check is shallow: one OpenAlex query per idea, all partial, with Semantic Scholar unavailable due to HTTP 403; no literature review is claimed.",
+        "The review probe is not a meaningful manuscript review because no manuscript was produced; reviewer Reject scores are expected for a simulator slice and add little evidence about the research direction.",
+        "The slice validates a fixed-policy simulator loop, not the autonomous AI Scientist agent loop or agentic tree search described as future work.",
+        "The report is an internal engineering record rather than a workshop paper: it lacks a developed related-work section, formal methods, statistical analysis, and a submission-ready contribution."
+      ],
+      "limitations": [
+        "No counterfactual hint condition in the source data; the hint effect is an explicit assumption, not a measured causal effect.",
+        "P_SOLVED_FROM_TESTING is also an assumption and is the dominant driver of absolute success rates.",
+        "Fixed-policy simulator only; not the autonomous AI Scientist agent loop and not agentic tree search.",
+        "No real subjects, no wet-lab work, no LLM-as-student training, and no manuscript submitted to a venue.",
+        "Novelty check is shallow and OpenAlex-only; Semantic Scholar returned HTTP 403.",
+        "Review-stage outputs are advisory model outputs and reviewed the simulator slice, not a manuscript.",
+        "adaptive_persist never fires because the calibrated chain has no struggle-state self-transitions.",
+        "Sensitivity results do not establish robust dominance; the adaptive_transition edge over delayed is modest and reverses at the lowest P_SOLVED_FROM_TESTING.",
+        "No statistical uncertainty quantification is reported in the draft.",
+        "No claim of literature novelty or validated pedagogical value is made beyond the sandbox slice."
+      ]
+    },
+    "claude-opus-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": "2",
+        "Decision": "Reject",
+        "Confidence": "4",
+        "Soundness": "1",
+        "Presentation": "3",
+        "Contribution": "1"
+      },
+      "raw": "```json\n{\n  \"Summary\": \"The draft reports a sandbox slice of an AI-Scientist-style pipeline (ideation, novelty check, debate/selection, prototype, sensitivity sweep, review probe) applied to hint timing in programming tutoring. The simulator is a Markov chain calibrated on public TutorTrace telemetry (371 students, 10,590 segments, five behavioral states). It compares five fixed hinting policies under two explicit assumption parameters (P_SOLVED_FROM_TESTING, HINT_HELP_MASS). In the base run, immediate hinting has the highest success (0.374) but issues about 11.6 hints per student. adaptive_transition (0.239) roughly matches delayed (0.237) with slightly more hints. adaptive_persist never fires because the calibrated chain has no struggle-state self-transitions, so it collapses to none. Un",
+      "error": null,
+      "weaknesses": [
+        "The research question is not answered favorably. No adaptive policy matches immediate's completion; adaptive_transition only ties delayed while using more hints, not fewer, and its struggle-segment count is comparable to delayed and none. The draft should state this conclusion explicitly rather than leave it implicit.",
+        "One of the two adaptive policies is a design defect relative to the calibrated chain: it can never fire. Its inclusion yields no information about state-aware hinting and suggests the policy was not checked against the transition structure before running.",
+        "There is a minor internal inconsistency. \u00a75.1 says adaptive_persist 'never fires' (0.000 hints), but \u00a75.2 says it 'rarely fires'. Under zero self-transitions it should never fire anywhere in the grid unless the sweep alters the chain.",
+        "No uncertainty quantification is reported (no CIs, standard errors, or multiple seeds). Differences such as 0.239 vs 0.237, or adaptive_persist 0.221 vs none 0.226 with identical behavior, are within simulation noise. The latter gap between functionally identical policies itself indicates noise magnitude and should be discussed.",
+        "Results depend heavily on assumed parameters, and the sweep is one-factor-at-a-time, so interaction effects are unexplored.",
+        "Mean hints for immediate equal mean struggle segments exactly (11.565). This is consistent with the definition but means hint cost and struggle are confounded for that policy; how hints alter subsequent transitions is not described.",
+        "The hint mechanism (how HINT_HELP_MASS redistributes transition probability) is not specified in the text, so readers cannot assess whether the simulator mechanically favors frequent hinting.",
+        "The 'success' definition and the 40-step cap are not justified against the data. Success rates around 0.22\u20130.37 may be artifacts of the cap.",
+        "The novelty check is a single OpenAlex query per idea and gives little assurance of originality.",
+        "Selection by LLM debate and LLM review scores are reported as advisory only, but their contribution to the scientific question is unclear."
+      ],
+      "limitations": [
+        "The hint effect is entirely assumed; there is no counterfactual data.",
+        "Absolute success rates are driven by the assumed P_SOLVED_FROM_TESTING.",
+        "The Markov assumption and segment-level granularity remove within-segment persistence, which disables persistence-based policies.",
+        "Only single-seed runs at N=500\u20131000, with no reported uncertainty.",
+        "The sweep is one-factor-at-a-time over two parameters only.",
+        "Novelty checking is OpenAlex-only because Semantic Scholar returned 403.",
+        "No manuscript exists, so the automated review covers only the slice.",
+        "This is a fixed-policy simulator, not an agentic experiment loop."
+      ]
+    }
+  }
+}

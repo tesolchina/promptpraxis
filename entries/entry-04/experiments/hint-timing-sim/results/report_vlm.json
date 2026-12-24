@@ -1,0 +1,45 @@
+{
+  "note": "Advisory VLM figure check; descriptions are model outputs, not a venue decision.",
+  "figures": {
+    "success_and_hints.png": {
+      "claude-opus-5.5": {
+        "ok": true,
+        "raw": "The figure compares five hint policies (immediate, delayed, none, adaptive_transition, and adaptive_persist) across two panels: \"Success rate within max steps\" (left) and \"Mean hints per session (load proxy)\" (right).",
+        "error": null,
+        "retried": true
+      },
+      "claude-sonnet-5.5": {
+        "ok": true,
+        "raw": "",
+        "error": null,
+        "retried": true
+      },
+      "claude-haiku-5.5": {
+        "ok": true,
+        "raw": "Two side-by-side bar charts compare five hint policies (immediate, delayed, none, adaptive_transition, adaptive_persist): the left panel shows \"Success rate within max steps\" (rate, 0\u20131), where immediate is highest (~0.37) and the others cluster around 0.22\u20130.24; the right panel shows \"Mean hints pe",
+        "error": null,
+        "retried": false
+      }
+    },
+    "sensitivity.png": {
+      "claude-opus-5.5": {
+        "ok": true,
+        "raw": "The figure compares five policies (immediate, delayed, none, adaptive_transition, and adaptive_persist) by success rate across two panels: \"P(solved from testing),\" which varies p_solved_from_testing from 0.05 to 0.25, and \"Hint help mass,\" which varies hint_help_mass from 0.2 to 0.75.",
+        "error": null,
+        "retried": true
+      },
+      "claude-sonnet-5.5": {
+        "ok": true,
+        "raw": "",
+        "error": null,
+        "retried": true
+      },
+      "claude-haiku-5.5": {
+        "ok": true,
+        "raw": "The figure has two panels: \"P(solved from testing)\" (success rate vs. p_solved_from_testing, 0.05\u20130.25) and \"Hint help mass\" (success rate vs. hint_help_mass, 0.2\u20130.75), each comparing five policies: immediate, delayed, none, adaptive_transition, and adaptive_persist.\n\nTrends and inconsistencies: In",
+        "error": null,
+        "retried": false
+      }
+    }
+  }
+}

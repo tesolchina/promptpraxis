@@ -32,10 +32,36 @@ is written to the repo. Output: `../results/review_probe.json`.
   manuscript. The reviewer does not rubber-stamp; scores are advisory, not a
   venue decision.
 
+## Draft review (24 Dec 2026)
+
+`review_draft.py` runs the same two review pieces over the committed
+`REPORT_DRAFT.md` and the two main result figures:
+
+```bash
+python3 review_draft.py
+```
+
+Outputs: `../results/report_review.json` (text reviewer scores) and
+`../results/report_vlm.json` (figure descriptions).
+
+- **Text reviewer:** all three models returned parseable JSON and scored the
+  draft `Reject` — deepseek Overall 3 / Soundness 2 / Contribution 2;
+  sonnet Overall 3 / Soundness 2 / Contribution 1; opus Overall 2 /
+  Soundness 1 / Contribution 1.
+- **VLM:** `claude-opus-5.5` and `claude-haiku-5.5` described both figures;
+  `claude-sonnet-5.5` returned an empty content body on both figures across two
+  attempts (no error raised). This is a degraded run for that model's vision
+  path, not a confirmed recognition failure.
+- Recurring reviewer points: no counterfactual hint condition (hint effect
+  assumed), adaptive policies do not beat immediate in this simulator, N=500
+  sensitivity is not a robust dominance claim, novelty check is OpenAlex-only
+  and shallow, and the slice is a fixed-policy simulator rather than the
+  autonomous agent loop.
+
 ## Boundaries
 
-- This probe reviews our existing simulator slice, not a real manuscript; there
-  is no writeup yet to review.
+- The probe reviews the simulator slice; `review_draft.py` reviews the internal
+  `REPORT_DRAFT.md`, which is not a finished manuscript.
 - Hint-help mass and solve-from-testing remain explicit assumptions; the source
   data has no counterfactual hint condition, so no causal claim is made.
 - The reviewer/VLM calls are advisory model outputs, not conference reviewers.
