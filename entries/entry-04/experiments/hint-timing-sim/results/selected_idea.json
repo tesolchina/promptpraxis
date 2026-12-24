@@ -1,0 +1,125 @@
+{
+  "selected": {
+    "Name": "adaptive_state_aware_hinting",
+    "Title": "Adaptive State-Aware Hinting Policies for Simulated Programming Tutoring",
+    "Experiment": "Design and implement adaptive hinting policies that decide to hint based on the student's current behavioral state and the previous state (or a short history of states). For example, a policy might hint when a student enters a struggle state immediately after 'testing' (suggesting a test failure) or when they remain in the same struggle state for consecutive steps. These policies will be added as new options in the simulator. Run simulations with the same number of students and random seeds as the baseline experiments, comparing the adaptive policies against the existing fixed policies ('immediate', 'delayed', 'none'). Collect and analyze the same metrics: completion rate, steps, hints, and struggle segments. The goal is to determine if state-aware adaptation can improve efficiency (e.g., higher success with fewer hints) or reduce struggle compared to fixed timing.",
+    "Interestingness": 7,
+    "Feasibility": 9,
+    "Novelty": 7,
+    "novel": "partial"
+  },
+  "judge": {
+    "model": "claude-opus-5.5",
+    "selected": "adaptive_state_aware_hinting",
+    "runner_up": "hint_quality_timing_interaction",
+    "rejected": [
+      "differential_struggle_state_hinting"
+    ],
+    "rationale": "Adaptive state-aware hinting is the most defensible choice. It is highly feasible because the Markov simulator already tracks current and previous states, so new policies only need history-conditioned triggers added to the hint decision. It also asks a policy question that uses the calibrated transition structure rather than resting mainly on invented parameters: can conditioning on state history (for example, testing followed by debugging, or repeated struggle states) match the completion rates of fixed policies while giving fewer hints or producing fewer struggle segments? By round 2 both advisors ranked it first. Hint quality \u00d7 timing is cheap to implement, but its main effects are largely fixed by the HINT_HELP_MASS and helper values the experimenter chooses, and ANOVA p-values on simulated runs with arbitrary N mostly reflect sample size. It is better used as a sensitivity analysis than as the main study. Differential struggle-state hinting is a narrow special case of the adaptive idea and lists the adaptive policy as one of its baselines, so it is weaker as a standalone experiment.",
+    "sandbox_concern": "The hint-effect model is an assumption, so any advantage of an adaptive policy may only reflect how hint_assisted_row responds to state rather than real tutoring value. To keep comparisons fair, use identical seeds and N across policies, report hints per completion alongside raw completion rate, check that trigger conditions such as testing followed by debugging actually occur often enough in the calibrated chain, and present all results as conditional on the assumed parameters, not as causal findings."
+  },
+  "debater_round1": {
+    "deepseek": {
+      "rank": [
+        "hint_quality_timing_interaction",
+        "adaptive_state_aware_hinting",
+        "differential_struggle_state_hinting"
+      ],
+      "scores": {
+        "hint_quality_timing_interaction": {
+          "feasibility": "9",
+          "insight": "8",
+          "risk": "3"
+        },
+        "adaptive_state_aware_hinting": {
+          "feasibility": "8",
+          "insight": "7",
+          "risk": "5"
+        },
+        "differential_struggle_state_hinting": {
+          "feasibility": "7",
+          "insight": "5",
+          "risk": "6"
+        }
+      },
+      "reason": "The hint_quality_timing_interaction experiment ranks highest because it directly extends existing simulator parameters (HINT_HELP_MASS and helper distribution) in a clean factorial design that yields actionable insights about tutoring system trade-offs with minimal implementation risk. Adaptive_state_aware_hinting is second as it leverages the Markov state transitions meaningfully but requires careful policy design and may produce subtle effects. Differential_struggle_state_hinting ranks last because it essentially creates two specialized versions of existing policies (immediate/delayed) applied to different states, offering limited new insight while adding implementation complexity for tracking separate consecutive-step counters."
+    },
+    "claude": {
+      "rank": [
+        "adaptive_state_aware_hinting",
+        "hint_quality_timing_interaction",
+        "differential_struggle_state_hinting"
+      ],
+      "scores": {
+        "adaptive_state_aware_hinting": {
+          "feasibility": 9,
+          "insight": 6,
+          "risk": 3
+        },
+        "hint_quality_timing_interaction": {
+          "feasibility": 7,
+          "insight": 5,
+          "risk": 5
+        },
+        "differential_struggle_state_hinting": {
+          "feasibility": 6,
+          "insight": 4,
+          "risk": 6
+        }
+      },
+      "reason": "All three can be implemented by editing the simulator, but they differ in how well they fit the constraints and how much they can reveal. Adaptive state-aware hinting is the cleanest. It adds policies that use current and previous state, which the Markov simulator already tracks, and it compares them with the existing fixed policies on the same metrics. Its main weakness is that the hint effect is an assumed parameter, so any gains are artifacts of the model and not evidence about real tutoring. It should be framed as a policy-comparison exercise, not a causal claim. Hint quality by timing interaction is also feasible, but it mostly rests on invented parameters: the HINT_HELP_MASS values and helper distributions are assumptions. Any interaction found is therefore close to built in, and an ANOVA on simulated runs with arbitrary N only measures the simulation's sample size, so p-values are not meaningful. It is also not exactly implementable as written, since quality is not an existing parameter and the 'none' policy needs special handling. Differential debugging versus seekingHelp timing is the narrowest option. It depends on the simulator's transition structure for those two states, and seekingHelp may be rare or may already trigger a hint, so the two policies may barely differ from existing ones. It also references the adaptive policy as a baseline, which creates a dependency. Its insight is low, and the risk is that results are indistinguishable from noise or from the immediate policy."
+    }
+  },
+  "debater_round2": {
+    "deepseek": {
+      "rank": [
+        "adaptive_state_aware_hinting",
+        "differential_struggle_state_hinting",
+        "hint_quality_timing_interaction"
+      ],
+      "scores": {
+        "adaptive_state_aware_hinting": {
+          "feasibility": 9,
+          "insight": 7,
+          "risk": 3
+        },
+        "differential_struggle_state_hinting": {
+          "feasibility": 8,
+          "insight": 5,
+          "risk": 5
+        },
+        "hint_quality_timing_interaction": {
+          "feasibility": 5,
+          "insight": 4,
+          "risk": 7
+        }
+      },
+      "reason": "All ideas are implementable within the sandbox constraints, but they differ significantly in feasibility and potential insight. Adaptive state-aware hinting is the strongest: it leverages the existing Markov state structure directly, requires minimal new assumptions, and explores a meaningful tutoring design question about state-based adaptation. Differential struggle state hinting is also feasible and focuses on a nuanced distinction between debugging and help-seeking behaviors, though its insight is limited by the simulator's calibration and potential state rarity. Hint quality timing interaction is the weakest: while implementable, it introduces arbitrary new parameters (hint quality levels) that are not grounded in the TutorTrace calibration, making any findings artifacts of these invented assumptions rather than insights about tutoring; this creates high risk of generating misleading results with little external validity."
+    },
+    "claude": {
+      "rank": [
+        "adaptive_state_aware_hinting",
+        "hint_quality_timing_interaction",
+        "differential_struggle_state_hinting"
+      ],
+      "scores": {
+        "adaptive_state_aware_hinting": {
+          "feasibility": "8",
+          "insight": "7",
+          "risk": "4"
+        },
+        "hint_quality_timing_interaction": {
+          "feasibility": "8",
+          "insight": "5",
+          "risk": "5"
+        },
+        "differential_struggle_state_hinting": {
+          "feasibility": "7",
+          "insight": "4",
+          "risk": "6"
+        }
+      },
+      "reason": "I partly disagree with the other advisor, who put hint_quality_timing_interaction first. It is easy to implement, since it just changes two parameters in hint_assisted_row(). But the hint-effect parameters are explicit assumptions, not causal estimates, so the factorial result is largely determined by the values we choose. Ordering by quality (high beats low) is built into the design. The 'interaction' finding is an artifact of the assumed HINT_HELP_MASS and helper distributions, and ANOVA on simulated runs with arbitrary N is not meaningful inference. Its insight is therefore lower than claimed, and it risks being read as a causal finding about hint quality. The 'none' baseline also needs care, because it is not crossed with quality. Adaptive_state_aware_hinting is also assumption-dependent, but it exercises the Markov structure (previous-state conditioning, run lengths) and can show whether state-aware triggers cut hint volume at a similar completion rate. That is a more legitimate policy question for this simulator. A caveat is that the chain is calibrated on transitions, so any gain depends on how the hint-effect model responds to state, and it must be reported as conditional on the assumptions. Differential_struggle_state_hinting is feasible, but it is a narrow special case of the adaptive idea, and it also depends on its baseline list including adaptive_state_aware_hinting. That makes it a weaker standalone choice. Ranking: adaptive first, quality interaction second as a sensitivity analysis, differential last."
+    }
+  }
+}

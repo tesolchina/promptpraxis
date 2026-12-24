@@ -40,6 +40,30 @@ Keys are read from `~/.config/pp-keys/keys.env` (`CHEAP_INF_*`, `OPENALEX_*`).
 - The generated ideas are sandbox-scoped; none has been implemented or run as an
   experiment yet.
 
+## Debate selection
+
+`debate_select.py` runs two debaters and a neutral judge over the three generated ideas.
+The Codex CLI was present but not logged in, so orchestration goes through the same
+OpenAI-compatible gateway; no first-party Anthropic/OpenAI key is used.
+
+- Debater 1: `deepseek-v3.2`; Debater 2: `claude-sonnet-5.5`; Judge: `claude-opus-5.5`.
+- Flow: independent ranking -> one rebuttal round each -> judge selects one.
+- Outputs: `../results/debate_transcript.json`, `../results/selected_idea.json`.
+
+```bash
+python3 debate_select.py
+```
+
+Selection record (temperature 0.2):
+- Judge selected `adaptive_state_aware_hinting`; runner-up `hint_quality_timing_interaction`.
+- Round 2 both debaters converged on the adaptive idea; round 1 split (DeepSeek favoured
+  the factorial idea, Claude the adaptive idea).
+- Stability caveat: an earlier exploratory run at temperature 0.7 returned a different
+  winner (`differential_struggle_state_hinting`), so the verdict is not deterministic.
+  Treat the judge's choice as a recommendation; final sign-off is a human call.
+- All judge/debater outcomes remain advisory: ideas still need sensitivity sweeps,
+  matched seeds, and per-idea metrics before any claim is made.
+
 ## Next
 
 - Review the three generated ideas against the sandbox constraints and pick one to
