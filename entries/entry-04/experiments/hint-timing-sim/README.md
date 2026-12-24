@@ -61,8 +61,23 @@ python3 simulate.py
   step is to connect the ideation/experiment stage to the agent once dataset and
   model access are confirmed.
 
+## Sensitivity check
+
+`sensitivity.py` varies the two assumption parameters one factor at a time around
+the base values. Output: `results/sensitivity.csv`, `results/sensitivity.png`.
+
+Observations (this model only, not a pedagogical claim):
+
+- Immediate hinting ranks first across the whole tested grid.
+- Absolute success rate moves mainly with `P_SOLVED_FROM_TESTING`; that assumption
+  is the dominant driver of the absolute numbers.
+- The delayed policy does not beat the none policy for completion in this model.
+- `HINT_HELP_MASS` only moves the hinted policies; the none policy is flat by
+  construction.
+
 ## Next steps
 
-- Sensitivity check on `HINT_HELP_MASS` and `P_SOLVED_FROM_TESTING`.
 - Calibrate any hint effect against a real intervention condition if obtainable.
-- Connect one AI Scientist v2 stage (ideation or experiment) to this sandbox.
+- Connect the real AI Scientist ideation module (`generate_ideas.py`) and log its
+  ideas, novelty scores and reviewer scores.
+- Connect one AI Scientist v2 experiment stage to this sandbox.
