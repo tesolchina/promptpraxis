@@ -89,6 +89,27 @@ candidate nodes, and passes/fails completion judgments; failures are capped
 and discarded. The original human-in-the-loop position is outside the run:
 proposing the subfield, reading the final manuscript and review.
 
+## GPU: system requirement vs experiment requirement
+
+The GPU is consumed by the specific experiment, not by the orchestrating
+system.
+
+- The end-to-end system itself (ideation, orchestration, code edit, run,
+  write-up, review) runs on CPU and API calls. LLM calls go through the
+  gateway; the Journal, evaluators and write-up are plain Python control flow.
+- v2 detects GPUs with `get_gpu_count()`; at zero GPUs it prints "falling back
+  to CPU-only mode" and sets `gpu_manager = None`
+  (`parallel_agent.py` ~line 1171–1176). Device selection in generated code
+  is `cuda if torch.cuda.is_available() else cpu`.
+- GPUs are allocated only to experiment worker subprocesses. Upstream templates
+  that train neural networks (nanoGPT, 2d_diffusion, grokking, MACE,
+  mobilenetV3, ...) are what actually use the GPU.
+- Implication: a CPU-computable study (rule-based simulation, statistics,
+  small rule model) has no GPU blocker. The local CPU limit bites on experiment
+  scale, multi-dataset training, and trainable neural models — not on the
+  end-to-end pipeline itself. Our sandbox slice (Markov simulation + stats +
+  matplotlib) is CPU-computable.
+
 ## Why our current slice keeps pausing
 
 Our orchestration is a cron + human-gated handoff: each wake reads the minimum
