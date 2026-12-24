@@ -110,6 +110,25 @@ system.
   end-to-end pipeline itself. Our sandbox slice (Markov simulation + stats +
   matplotlib) is CPU-computable.
 
+## Build fork: A fixed pipeline vs B tree-search manager
+
+- **A — fixed pipeline (scripted control flow).** One command chains the existing
+  deterministic scripts: simulator → sensitivity → report draft → text review +
+  VLM review. Policy, metric and stage order are fixed up front; any completion
+  check is a rule or one structured model call. No autonomous generation of new
+  experiments. Reuses what we already have; fast and verifiable on CPU.
+- **B — v2-style agentic tree-search manager.** Wrap a manager like upstream
+  `AgentManager`: stages 1→4, parallel candidate nodes per stage, an LLM
+  evaluator picks the best leaf, the LLM proposes the next sub-stage goal,
+  hyperparameter/ablation ideas are generated inside the loop. Heavier: many
+  more model calls, retries, Journal/agent infrastructure.
+- Relation: B is not the same work as A repeated. A produces the end-to-end
+  shape on a CPU-computable study; B later adds the autonomous search layer on
+  top. Practical order is A first, B optional later.
+- No idea re-pick for GPU reasons: the selected idea (`adaptive_state_aware_hinting`)
+  is a Markov simulation + statistics, CPU-computable. Only studies that train a
+  neural model would need a GPU.
+
 ## Why our current slice keeps pausing
 
 Our orchestration is a cron + human-gated handoff: each wake reads the minimum
