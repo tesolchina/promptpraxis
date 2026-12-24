@@ -7,9 +7,11 @@ the hint-effect parameters are explicit assumptions, NOT measured causal effects
 the dataset has no counterfactual hint condition.
 
 Policies:
-  immediate  : hint every time a struggle state is entered
-  delayed    : hint only after two consecutive struggle segments
-  none       : no hint, final feedback only
+  immediate           : hint every time a struggle state is entered
+  delayed             : hint only after two consecutive struggle segments
+  none                : no hint, final feedback only
+  adaptive_transition : hint when a struggle state follows a testing segment
+  adaptive_persist    : hint after two steps in the same struggle state
 
 Outputs: results/summary.csv and results/*.png
 """
@@ -51,6 +53,8 @@ def hint_assisted_row(P, state):
 
 def simulate_one(P, policy, rng):
     state = "thinking"
+    prev = None
+    dwell = 1
     steps = 0
     hints = 0
     struggle = 0
@@ -69,6 +73,12 @@ def simulate_one(P, policy, rng):
                 need_hint = True
             elif policy == "delayed" and consecutive_struggle >= 2:
                 need_hint = True
+            elif policy == "adaptive_transition" and prev == "testing":
+                # test failure just led into a struggle state: hint now.
+                need_hint = True
+            elif policy == "adaptive_persist" and dwell >= 2:
+                # same struggle state held for two consecutive steps: hint now.
+                need_hint = True
         else:
             consecutive_struggle = 0
 
@@ -77,7 +87,10 @@ def simulate_one(P, policy, rng):
             row = hint_assisted_row(P, state)
         else:
             row = P.loc[state].reindex(STATES).fillna(0.0).values
-        state = rng.choice(STATES, p=row)
+        new_state = rng.choice(STATES, p=row)
+        dwell = dwell + 1 if new_state == state else 1
+        prev = state
+        state = new_state
         trace.append(state)
         steps += 1
     return {"solved": solved, "steps": steps, "hints": hints,
@@ -94,7 +107,9 @@ def main():
     rng = np.random.default_rng(args.seed)
     rows = []
     traces = {}
-    for policy in ["immediate", "delayed", "none"]:
+    policies = ["immediate", "delayed", "none",
+                "adaptive_transition", "adaptive_persist"]
+    for policy in policies:
         for i in range(args.n):
             r = simulate_one(P, policy, rng)
             rows.append({"policy": policy, **{k: v for k, v in r.items() if k != "trace"}})
@@ -113,22 +128,26 @@ def main():
     print(summary)
 
     # Figure 1: success rate + mean hints side by side
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
-    order = ["immediate", "delayed", "none"]
-    ax[0].bar(order, summary.loc[order, "success_rate"], color=["#4C78A8", "#72B7B2", "#B279A2"])
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
+    order = policies
+    colors = ["#4C78A8", "#72B7B2", "#B279A2", "#F58518", "#54A24B"]
+    ax[0].bar(order, summary.loc[order, "success_rate"], color=colors)
     ax[0].set_title("Success rate within max steps")
     ax[0].set_ylim(0, 1); ax[0].set_ylabel("rate")
-    ax[1].bar(order, summary.loc[order, "mean_hints"], color=["#4C78A8", "#72B7B2", "#B279A2"])
+    ax[1].bar(order, summary.loc[order, "mean_hints"], color=colors)
     ax[1].set_title("Mean hints per session (load proxy)")
     ax[1].set_ylabel("hints")
+    for a in ax:
+        a.tick_params(axis="x", rotation=20)
     plt.tight_layout(); plt.savefig(os.path.join(HERE, "results/success_and_hints.png"), dpi=140)
     plt.close()
 
     # Figure 2: steps to solution, solved sessions only
     solved = df[df.solved]
-    fig, ax = plt.subplots(figsize=(7, 3.6))
+    fig, ax = plt.subplots(figsize=(8, 3.6))
     data = [solved[solved.policy == p]["steps"].values for p in order]
     ax.boxplot(data, tick_labels=order, showmeans=True)
+    ax.tick_params(axis="x", rotation=20)
     ax.set_title("Steps to solution (solved sessions)")
     ax.set_ylabel("steps")
     plt.tight_layout(); plt.savefig(os.path.join(HERE, "results/steps_box.png"), dpi=140)
