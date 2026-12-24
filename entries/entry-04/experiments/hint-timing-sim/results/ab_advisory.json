@@ -1,0 +1,81 @@
+{
+  "note": "Advisory A/B fork recommendation; model outputs are advisory, the build decision stays with Simon.",
+  "context": "CPU-only sandbox; rule-based Markov tutor simulator already built; pilot reproduces the end-to-end shape, not a submission paper.",
+  "advisors": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "A",
+        "rationale": [
+          "CPU-only sandbox supports deterministic scripts efficiently without GPU acceleration",
+          "Existing five-policy simulator and analysis scripts are already built and committed",
+          "Fixed pipeline matches pilot goal of 'walking the end-to-end shape' without reproducing full upstream pipeline",
+          "Minimal model calls reduce gateway dependency and cost for internal demonstration",
+          "Rule-based completion decision fits CPU-only environment without complex agent infrastructure"
+        ],
+        "risks": [
+          "Limited autonomy demonstration compared to upstream paper's vision",
+          "May not fully showcase 'end-to-end automation' concept beyond script chaining",
+          "Fixed policy order reduces exploration of adaptive rule variations"
+        ],
+        "minimal_steps": [
+          "Chain existing simulator -> sensitivity -> report draft scripts",
+          "Add structured model call for completion decision (single gateway call)",
+          "Integrate existing text review + VLM figure check",
+          "Implement rule-based loop control without human interruption"
+        ],
+        "confidence": "4",
+        "caveats": [
+          "This is a simplified slice showing pipeline shape, not full autonomous research",
+          "Review Reject outcome is expected and acceptable for pilot purposes",
+          "No new experiment generation means limited demonstration of iterative improvement",
+          "CPU-only constraint makes tree-search manager impractical for pilot timeline"
+        ]
+      },
+      "raw": "```json\n{\n    \"recommendation\": \"A\",\n    \"rationale\": [\n        \"CPU-only sandbox supports deterministic scripts efficiently without GPU acceleration\",\n        \"Existing five-policy simulator and analysis scripts are already built and committed\",\n        \"Fixed pipeline matches pilot goal of 'walking the end-to-end shape' without reproducing full upstream pipeline\",\n        \"Minimal model calls reduce gateway dependency and cost for internal demonstration\",\n        \"Rule-based completion decision fits CPU-only environment without complex agent infrastructure\"\n    ],\n    \"risks\": [\n        \"Limited autonomy demonstration compared to upstream paper's vision\",\n        \"May not fully showcase 'end-to-end automation' concept beyond script chaining\",\n        \"Fixed policy order reduces exploration of adaptive rule variations\"\n    ],\n    \"minimal_steps\": [\n        \"Chain existing simulator -> sensitivity -> report draft scripts\",\n        \"Add structured model call for completion decision (single gateway call)\",\n        \"Integrate existing text review + VLM figure check\",\n        \"Implement rule-based loop control without human interruption\"\n    ],\n    \"confidence\": \"4\",\n    \"caveats\": [\n ",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "A",
+        "rationale": [
+          "CPU feasibility: Fork A reuses the existing deterministic simulator, sensitivity sweep, report draft, and review scripts, all of which are CPU-computable; Fork B adds agent infrastructure, retries, and many model calls without adding CPU-side scientific capability.",
+          "Already-built assets: the five-policy simulator, one-factor sensitivity sweep, internal report draft, text review, and VLM figure check are already committed; Fork A chains them directly, while Fork B would require rebuilding orchestration around them.",
+          "Call and infrastructure cost: Fork A needs only a small number of structured gateway calls for completion/review, whereas Fork B requires parallel candidate nodes, an LLM evaluator, goal proposal, and generated ablations, increasing cost and failure surface on a single gateway.",
+          "Pilot purpose: the goal is to walk the end-to-end automated-research shape inside the sandbox, not to reproduce the full upstream tree-search pipeline; Fork A demonstrates the end-to-end shape with verifiable artifacts.",
+          "Autonomy requirement: Fork A can satisfy no-human-in-the-loop autonomy by fixing policy, metrics, and stage order in a pre-run config and using a rule or one structured model call to decide completion; the human only configures before and reviews after.",
+          "Review expectation: the slice is already expected to be Reject because it is a fixed-policy simulator with explicit assumptions; Fork B's extra agentic search would not change that evidentiary status and would add complexity without a matching causal or submission claim."
+        ],
+        "risks": [
+          "Fork A may be perceived as scripted automation rather than autonomous research, because it does not generate new experiments inside the loop.",
+          "A fixed pipeline can hide brittle assumptions in the config; if the completion rule or structured model call is poorly specified, the run may terminate incorrectly.",
+          "Gateway-only model access introduces external-call failure modes, rate limits, and nondeterminism in review stages.",
+          "The VLM figure check and text review depend on the gateway and may produce inconsistent or non-reproducible judgments.",
+          "The pilot's outputs remain simulation-based and assumption-driven, so they cannot support causal claims or submission-ready conclusions.",
+          "Fork A's simplicity may understate the coordination and failure-recovery work needed for a true agentic manager later."
+        ],
+        "minimal_steps": [
+          "Freeze a single pre-run config specifying the five policies, metrics, sensitivity factor, stage order, completion rule, and review prompts.",
+          "Wrap the existing deterministic scripts behind one command that runs simulator -> sensitivity -> report draft -> text review + VLM review without human interruption.",
+          "Implement completion as a deterministic rule or one structured gateway call, with explicit success/failure criteria and logged outputs.",
+          "Persist all intermediate artifacts, model-call logs, and final review outputs in a run directory for post-run inspection.",
+          "Run the pipeline once end-to-end on CPU and verify that no stage requires GPU, human input, or extra infrastructure.",
+          "Document the pilot as a fixed-pipeline replication of the end-to-end shape, including explicit limitations and the expected Reject status."
+        ],
+        "confidence": 4,
+        "caveats": [
+          "Fork A does not reproduce the upstream AgentManager or its tree-search behavior; it only demonstrates the end-to-end automated-research shape.",
+          "Autonomy here is procedural: the loop does not ask a human to continue, but it also does not autonomously invent new experiments.",
+          "No GPU, real subjects, wet-lab data, or trained neural model is assumed or required.",
+          "Model calls are limited to the single OpenAI-compatible gateway; no additional infrastructure should be assumed.",
+          "The recommendation is advisory for this CPU-only pilot and is not a venue or publication decision."
+        ]
+      },
+      "raw": "{\n  \"recommendation\": \"A\",\n  \"rationale\": [\n    \"CPU feasibility: Fork A reuses the existing deterministic simulator, sensitivity sweep, report draft, and review scripts, all of which are CPU-computable; Fork B adds agent infrastructure, retries, and many model calls without adding CPU-side scientific capability.\",\n    \"Already-built assets: the five-policy simulator, one-factor sensitivity sweep, internal report draft, text review, and VLM figure check are already committed; Fork A chains them directly, while Fork B would require rebuilding orchestration around them.\",\n    \"Call and infrastructure cost: Fork A needs only a small number of structured gateway calls for completion/review, whereas Fork B requires parallel candidate nodes, an LLM evaluator, goal proposal, and generated ablations, increasing cost and failure surface on a single gateway.\",\n    \"Pilot purpose: the goal is to walk the end-to-end automated-research shape inside the sandbox, not to reproduce the full upstream tree-search pipeline; Fork A demonstrates the end-to-end shape with verifiable artifacts.\",\n    \"Autonomy requirement: Fork A can satisfy no-human-in-the-loop autonomy by fixing policy, metrics, and sta",
+      "error": null
+    }
+  }
+}
