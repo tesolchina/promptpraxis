@@ -1,0 +1,4 @@
+policy,n,success_rate,median_steps,mean_steps,mean_hints,mean_struggle
+delayed,1000,0.237,40.0,35.133,0.616,14.027
+immediate,1000,0.374,40.0,32.054,11.565,11.565
+none,1000,0.226,40.0,35.495,0.0,14.259

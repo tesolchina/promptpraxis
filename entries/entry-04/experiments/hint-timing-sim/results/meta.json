@@ -1,0 +1,8 @@
+{
+  "n": 1000,
+  "seed": 42,
+  "max_steps": 40,
+  "p_solved_from_testing": 0.15,
+  "hint_help_mass": 0.45,
+  "note": "Hint effect is an explicit assumption; no causal estimate in the source data."
+}
