@@ -17,12 +17,15 @@ real learners are involved; no wet-lab or human-subject data is collected.
 
 ## Files
 
+- `SELECTION_LOG.md` — transparent record of the candidate ideas, evidence and
+  the recorded decision; states what the real ideation module has not run yet.
 - `extract_transitions.py` — derive transition counts, dwell times and state mix
   from the TutorTrace segment CSVs.
+- `eda_figure.py` — descriptive EDA overview figure.
 - `simulate.py` — Markov-chain simulated student, three policies, metrics and figures.
 - `derived/state_transition_counts.csv`, `state_dwell.csv`, `state_mix.csv`
 - `results/summary.csv`, `results/success_and_hints.png`, `results/steps_box.png`,
-  `results/example_traces.json`, `results/meta.json`
+  `results/eda_overview.png`, `results/example_traces.json`, `results/meta.json`
 
 ## Reproduce
 
