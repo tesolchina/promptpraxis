@@ -77,8 +77,9 @@ verdict `results/selected_idea.json`.
 - Stability caveat: an exploratory run at temperature 0.7 returned a different
   winner (`differential_struggle_state_hinting`). The verdict is advisory and
   non-deterministic, not a settled decision.
-- **Status: awaiting Simon's authorization before experiment stage 1.** No idea
-  has been implemented in the simulator yet; the judge's pick is not final.
+- **Status: authorized by Simon on 24 Dec 2026 to proceed with
+  `adaptive_state_aware_hinting`** into experiment stage 1. The judge's pick was
+  advisory; Simon confirmed the choice. The other two ideas are not implemented.
 
 ## Open assumptions to surface in any write-up
 
