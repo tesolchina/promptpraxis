@@ -1,0 +1,68 @@
+{
+  "note": "Capability probe on the existing sandbox slice; reviewer scores are advisory, not a venue decision.",
+  "vlm_image_url": "success_and_hints.png",
+  "vlm": {
+    "claude-opus-5.5": {
+      "ok": true,
+      "recognized": true,
+      "raw": "This two-panel bar chart compares the **immediate**, **delayed**, and **none** groups, with the left panel (\"Success rate within max steps\") showing immediate high",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "recognized": true,
+      "raw": "This two-panel bar chart compares the groups \"immediate,\" \"delayed,\" and \"none\" on the x-axis, with the left panel showing \"Success rate within max steps\" (highest for immediate at about 0.37, versus roughly 0.24 for delayed and 0.23 for none) and the right panel showing \"Mean hints per session (loa",
+      "error": null
+    },
+    "claude-haiku-5.5": {
+      "ok": true,
+      "recognized": true,
+      "raw": "The figure has two side-by-side bar chart panels, \"Success rate within max steps\" and \"Mean hints per session (load proxy),\" each showing three x-axis groups: immediate, delayed, and none.",
+      "error": null
+    }
+  },
+  "reviewer": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": "3",
+        "Decision": "Reject",
+        "Confidence": "3",
+        "Soundness": "2",
+        "Presentation": "3",
+        "Contribution": "2"
+      },
+      "raw": "```json\n{\n    \"Summary\": \"This manuscript presents a rule-based Markov simulator for evaluating hint-timing policies in programming tutoring systems, using publicly available TutorTrace data from 371 students across 10,590 segments. The method simulates student behavior across five states (thinking, implementing, testing, debugging, seekingHelp) under three fixed hint policies (immediate, delayed, none), with results showing that immediate hints yield higher success rates (0.374) but also significantly more hints (11.565) compared to delayed (0.237 success, 0.616 hints) and no-hint policies (0",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": "3",
+        "Decision": "Reject",
+        "Confidence": "4",
+        "Soundness": "2",
+        "Presentation": "3",
+        "Contribution": "1"
+      },
+      "raw": "{\"Summary\": \"The manuscript presents a rule-based Markov-chain simulator of a student working through a programming task. It has five states (thinking, implementing, testing, debugging, seekingHelp). The transition matrix is calibrated on observed segments from the public TutorTrace dataset (371 students, 10,590 segments). Three fixed hint-timing policies (immediate, delayed, none) are compared over 1000 simulated students with seed 42 and a maximum of 40 steps. Reported success rates are 0.374 (immediate), 0.237 (delayed) and 0.226 (none). Mean hints delivered are 11.565, 0.616 and 0.0. The a",
+      "error": null
+    },
+    "claude-opus-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "Overall": "2",
+        "Decision": "Reject",
+        "Confidence": "4",
+        "Soundness": "1",
+        "Presentation": "2",
+        "Contribution": "1"
+      },
+      "raw": "```json\n{\n  \"Summary\": \"The manuscript describes a rule-based Markov-chain simulator of a student working on programming tasks. The student moves among five states: thinking, implementing, testing, debugging and seekingHelp. The transition matrix is calibrated on observed segments from the public TutorTrace dataset (371 students, 10,590 segments). Three fixed hint-timing policies (immediate, delayed, none) are compared over 1,000 simulated students with seed 42 and a 40-step cap. Reported success rates are 0.374 (immediate), 0.237 (delayed) and 0.226 (none). Mean hints per student are 11.565, ",
+      "error": null
+    }
+  }
+}
