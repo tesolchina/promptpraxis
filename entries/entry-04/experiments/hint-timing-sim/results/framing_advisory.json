@@ -1,0 +1,86 @@
+{
+  "note": "Advisory venue-framing recommendation; model outputs are advisory, the venue/framing decision stays with Simon.",
+  "context": "CPU-only sandbox; rule-based Markov tutor simulator; adaptive policies do not beat immediate; N=500 sensitivity not robust; draft review all Reject.",
+  "advisors": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "NEITHER_YET",
+        "best_venue": "None",
+        "rationale": [
+          "The current evidence is explicitly not submission-ready according to the advisory review: all three text reviewers returned Reject.",
+          "The study lacks a counterfactual hint control, which is a fundamental requirement for causal claims in educational intervention research.",
+          "The adaptive policies do not outperform immediate hinting, undermining the core premise of adaptive hint timing.",
+          "The sensitivity analysis with N=500 per policy shows non-robust advantages, with reversals at key parameter tiers.",
+          "The slice is a fixed-policy simulator without an autonomous agent loop, limiting fit with ML/agent venues.",
+          "The CPU-only sandbox constraints prevent scaling to the verifiable reward/rollout scale expected by ICLR SEA.",
+          "The novelty check is limited to OpenAlex-only, insufficient for competitive venues."
+        ],
+        "evidence_gaps_to_close": [
+          "Add a counterfactual hint condition or reframe as a methodological simulation study without causal claims.",
+          "Demonstrate a clear, robust advantage of adaptive policies over baseline immediate hinting across parameter sweeps.",
+          "Increase sample size in sensitivity analyses to establish statistical robustness of observed effects.",
+          "Extend beyond fixed-policy simulation to include an autonomous agent loop for ML/agent venues.",
+          "Conduct a more comprehensive literature review beyond OpenAlex to establish novelty.",
+          "Address the adaptive_persist policy failure (never firing) with chain re-calibration or explanation."
+        ],
+        "risks": [
+          "Submitting prematurely could waste submission slots and damage credibility with venues.",
+          "The education track (AIED) expects real or realistic educational data; synthetic data may be viewed as insufficient.",
+          "The ML/agent track expects autonomous agent components absent in the current slice.",
+          "The CPU-only constraint limits scalability demonstrations needed for ML/agent workshops.",
+          "The non-causal, assumption-driven simulation may be criticized as a 'toy model' without empirical grounding."
+        ],
+        "confidence": 4,
+        "caveats": [
+          "This advice is advisory only and does not represent any venue decision.",
+          "The recommendation assumes the current slice cannot be substantially expanded before submission deadlines.",
+          "If the human lead can close key gaps (e.g., add counterfactual analysis, demonstrate robust advantage), a late-breaking or workshop submission might become feasible.",
+          "The 'blog-facing pilot' framing may be more appropriate for a preprint or technical report than a conference submission."
+        ]
+      },
+      "raw": "```json\n{\n  \"recommendation\": \"NEITHER_YET\",\n  \"best_venue\": \"None\",\n  \"rationale\": [\n    \"The current evidence is explicitly not submission-ready according to the advisory review: all three text reviewers returned Reject.\",\n    \"The study lacks a counterfactual hint control, which is a fundamental requirement for causal claims in educational intervention research.\",\n    \"The adaptive policies do not outperform immediate hinting, undermining the core premise of adaptive hint timing.\",\n    \"The sensitivity analysis with N=500 per policy shows non-robust advantages, with reversals at key parameter tiers.\",\n    \"The slice is a fixed-policy simulator without an autonomous agent loop, limiting fit with ML/agent venues.\",\n    \"The CPU-only sandbox constraints prevent scaling to the verifiable reward/rollout scale expected by ICLR SEA.\",\n    \"The novelty check is limited to OpenAlex-only, insufficient for competitive venues.\"\n  ],\n  \"evidence_gaps_to_close\": [\n    \"Add a counterfactual hint condition or reframe as a methodological simulation study without causal claims.\",\n    \"Demonstrate a clear, robust advantage of adaptive policies over baseline immediate hinting across parameter sweep",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "NEITHER_YET",
+        "best_venue": "AIED 2027 (closest-fit target, but not submission-ready)",
+        "rationale": [
+          "Topical fit favors EDUCATION: the slice is a tutoring/hint-timing simulator calibrated on TutorTrace, which is closer to AIED learner-modelling and hint-policy work than to ICLR SEA or AAMAS workshop themes.",
+          "ML_AGENT fit is weak: the current slice is a fixed-policy Markov simulator, not an autonomous LLM-agent closed loop, and it has no verifiable-reward or rollout-scale environment contribution.",
+          "Education evidence is not yet sufficient: there is no counterfactual hint control, adaptive policies do not beat immediate hinting, adaptive_persist never fires, and the N=500 sensitivity advantage is small and reverses at the lowest P_SOLVED_FROM_TESTING tier.",
+          "All three parsed text reviewers returned Reject, with recurring concerns about causal claims, adaptive-policy results, sensitivity robustness, OpenAlex-only novelty checking, and the fixed-policy simulator framing.",
+          "The CPU-only sandbox can support a simulator study, but it cannot by itself close the ML-agent gaps; the realistic path is to strengthen the education-facing simulation evidence rather than pivot to an agent venue."
+        ],
+        "evidence_gaps_to_close": [
+          "Add or clearly frame a counterfactual hint-policy comparison so hint effectiveness and completion rates are not presented as causal estimates.",
+          "Repair or justify the adaptive policies: adaptive_persist must fire under the calibrated chain, and adaptive_transition must be compared against immediate hinting, not only delayed/none.",
+          "Increase sensitivity-sweep sample size and report uncertainty/robustness; the current N=500 margins are too small and reverse at P_SOLVED_FROM_TESTING=0.05.",
+          "Make the assumption audit explicit: P_SOLVED_FROM_TESTING, HINT_HELP_MASS, MAX_STEPS, N_STUDENTS, and SEED should be tied to a clear simulation-validity argument.",
+          "Broaden novelty checking beyond OpenAlex and position the contribution as education-facing simulation/EDA rather than an autonomous agent or causal tutoring intervention.",
+          "If targeting ML_AGENT instead, the slice would need an actual LLM-agent closed loop, verifiable rewards, and rollout-scale evaluation, which are outside the current sandbox scope."
+        ],
+        "risks": [
+          "Submitting now would likely repeat the reviewers' Reject concerns and overclaim causal or adaptive-policy superiority.",
+          "AIED main-track standards appear unmet by the current evidence, even though AIED is the closest topical venue.",
+          "ICLR SEA and AAMAS workshop fit is low; a workshop submission could be rejected as off-theme or as a non-agent simulator.",
+          "Deadlines are near and carried over from a comparison note; venue dates and workshop CfPs may change.",
+          "CPU-only limits and absence of real subjects constrain what can be added before submission; the pilot should not promise a submission-ready paper."
+        ],
+        "confidence": 4,
+        "caveats": [
+          "This is advisory programme-committee-style advice, not a venue decision.",
+          "The current evidence is not submission-ready.",
+          "No GPUs, real human subjects, wet-lab data, trained neural model, or extra infrastructure are assumed.",
+          "Venue dates and workshop details are as given and may be tentative."
+        ]
+      },
+      "raw": "{\"recommendation\":\"NEITHER_YET\",\"best_venue\":\"AIED 2027 (closest-fit target, but not submission-ready)\",\"rationale\":[\"Topical fit favors EDUCATION: the slice is a tutoring/hint-timing simulator calibrated on TutorTrace, which is closer to AIED learner-modelling and hint-policy work than to ICLR SEA or AAMAS workshop themes.\",\"ML_AGENT fit is weak: the current slice is a fixed-policy Markov simulator, not an autonomous LLM-agent closed loop, and it has no verifiable-reward or rollout-scale environment contribution.\",\"Education evidence is not yet sufficient: there is no counterfactual hint control, adaptive policies do not beat immediate hinting, adaptive_persist never fires, and the N=500 sensitivity advantage is small and reverses at the lowest P_SOLVED_FROM_TESTING tier.\",\"All three parsed text reviewers returned Reject, with recurring concerns about causal claims, adaptive-policy results, sensitivity robustness, OpenAlex-only novelty checking, and the fixed-policy simulator framing.\",\"The CPU-only sandbox can support a simulator study, but it cannot by itself close the ML-agent gaps; the realistic path is to strengthen the education-facing simulation evidence rather than pivot t",
+      "error": null
+    }
+  }
+}
