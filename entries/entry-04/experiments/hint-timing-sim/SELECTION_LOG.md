@@ -51,6 +51,16 @@ its inputs, evidence and assumptions so a human can audit it.
 - Derived tables: `derived/state_mix.csv`, `state_transition_counts.csv`,
   `state_dwell.csv`.
 
+## Real ideation module run (24 Dec 2026)
+
+The upstream idea-generation flow was wired to the gateway and run once
+(`ais-ideation/run_ideation.py`). Three sandbox-scoped ideas were generated with
+one refinement round each; novelty was checked with one OpenAlex query per idea
+(top five hits). All three came back `partial` — loosely related hits only, no
+confirmed overlap. This is a shallow check, not a literature review; S2 was
+unavailable (403). Ideas and verdicts: `results/ais_ideas.json`,
+`results/ais_novelty.json`.
+
 ## Open assumptions to surface in any write-up
 
 - Transition sequences are observed sequences; no counterfactual hint condition

@@ -1,0 +1,137 @@
+[
+  {
+    "Name": "adaptive_state_aware_hinting",
+    "Title": "Adaptive State-Aware Hinting Policies for Simulated Programming Tutoring",
+    "verdict": "partial",
+    "reason": "No comprehensive literature check could be performed as the provided results lack relevant tutoring system papers with state-aware hint timing.",
+    "closest_overlap": "none",
+    "openalex_count": 1985,
+    "openalex_hits": [
+      {
+        "year": 2025,
+        "title": "STAP: A Socratic Tutor for Adaptive Programming with Pedagogical Scaffolding",
+        "venue": "International Symposium on Artificial Intelligence for Education (ISAIE)",
+        "cited": 11,
+        "doi": "https://doi.org/10.1145/3775073.3775165"
+      },
+      {
+        "year": 2025,
+        "title": "Leveraging RAG with ACP & MCP for Adaptive Intelligent Tutoring",
+        "venue": "Applied Sciences",
+        "cited": 14,
+        "doi": "https://doi.org/10.3390/app152111443"
+      },
+      {
+        "year": 2016,
+        "title": "Stupid Tutoring Systems, Intelligent Humans",
+        "venue": "International Journal of Artificial Intelligence in Education",
+        "cited": 657,
+        "doi": "https://doi.org/10.1007/s40593-016-0105-0"
+      },
+      {
+        "year": 2026,
+        "title": "Guiding, Not Solving: Agentic Scaffolding for LLM Programming Tutors",
+        "venue": "CEUR Workshop Proceedings",
+        "cited": 0,
+        "doi": null
+      },
+      {
+        "year": 2025,
+        "title": "Whose visions for what learning? Perspectives, policies and practices in private supplementary tutoring",
+        "venue": "UNESCO eBooks",
+        "cited": 33,
+        "doi": "https://doi.org/10.54675/xtaz4435"
+      }
+    ]
+  },
+  {
+    "Name": "differential_struggle_state_hinting",
+    "Title": "Differential Hint Timing for Distinct Struggle States in Programming Tutoring",
+    "verdict": "partial",
+    "reason": "No literature check could be performed as OpenAlex returned no relevant results on differential hint timing for distinct struggle states in programming tutoring.",
+    "closest_overlap": "none",
+    "openalex_count": 568,
+    "openalex_hits": [
+      {
+        "year": 2018,
+        "title": "ElectronixTutor: an intelligent tutoring system with multiple learning resources for electronics",
+        "venue": "International Journal of STEM Education",
+        "cited": 131,
+        "doi": "https://doi.org/10.1186/s40594-018-0110-y"
+      },
+      {
+        "year": 2023,
+        "title": "Flow with an intelligent tutor: A latent variable modeling approach to tracking flow during artificial tutoring",
+        "venue": "Behavior Research Methods",
+        "cited": 8,
+        "doi": "https://doi.org/10.3758/s13428-022-02041-w"
+      },
+      {
+        "year": 2007,
+        "title": "Online Tutoring in the Calculus: Beyond the limit of the limit",
+        "venue": "\u00c9ducation & didactique",
+        "cited": 20,
+        "doi": "https://doi.org/10.4000/educationdidactique.695"
+      },
+      {
+        "year": 2002,
+        "title": "Intelligent tutoring systems: The practical implementation of constraint-based modelling",
+        "venue": "UC Research Repository  (University of Canterbury)",
+        "cited": 27,
+        "doi": "https://doi.org/10.26021/3022"
+      },
+      {
+        "year": 2026,
+        "title": "Exploring Visual Access and Proactive AI Tutoring for Handwritten Mathematics",
+        "venue": "arXiv",
+        "cited": 0,
+        "doi": "https://doi.org/10.48550/arxiv.2610.26411"
+      }
+    ]
+  },
+  {
+    "Name": "hint_quality_timing_interaction",
+    "Title": "Interaction Between Hint Timing and Hint Quality in Simulated Programming Tutoring",
+    "verdict": "partial",
+    "reason": "No literature check could be performed as the search returned unrelated papers that do not address hint timing-quality interactions in simulated tutoring systems.",
+    "closest_overlap": "none",
+    "openalex_count": 1195,
+    "openalex_hits": [
+      {
+        "year": 2025,
+        "title": "HINT-Sec: Hardware-in-the-loop nuclear power plant testbed for cyber security",
+        "venue": "Progress in Nuclear Energy",
+        "cited": 16,
+        "doi": "https://doi.org/10.1016/j.pnucene.2024.105600"
+      },
+      {
+        "year": 2015,
+        "title": "Authoring Effective Embedded Tutors: An Overview of the Extensible Problem Specific Tutor (xPST) System",
+        "venue": "International Journal of Artificial Intelligence in Education",
+        "cited": 25,
+        "doi": "https://doi.org/10.1007/s40593-015-0045-0"
+      },
+      {
+        "year": 2020,
+        "title": "A Systematic Literature Review of Intelligent Tutoring Systems With Dialogue in Natural Language",
+        "venue": "IEEE Access",
+        "cited": 202,
+        "doi": "https://doi.org/10.1109/access.2020.3021383"
+      },
+      {
+        "year": 2026,
+        "title": "A Virtual Tutoring System with Gamification, LLM-Guided NPCs, and Online Tutor Support",
+        "venue": "Applied Sciences",
+        "cited": 7,
+        "doi": "https://doi.org/10.3390/app16020899"
+      },
+      {
+        "year": 2014,
+        "title": "Tutors' Assessments of a Tutee's Understanding in One-on-One Tutoring",
+        "venue": "eDiss (Georg-August-Universit\u00e4t G\u00f6ttingen)",
+        "cited": 0,
+        "doi": "https://doi.org/10.53846/goediss-4413"
+      }
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "system": "You are an ambitious AI researcher who is looking to publish a paper that will contribute significantly to the field.",
+  "task_description": "You are given a sandbox simulator for a programming-tutoring hint-timing experiment. The simulator models a rule-based student as a Markov chain over five behavioral states (thinking, implementing, testing, debugging, seekingHelp) calibrated on the public TutorTrace dataset. The tutoring agent chooses when to give a hint: immediately on struggle, after two consecutive struggle segments, or never. Metrics are completion rate, steps to completion, hint volume, and number of struggle segments. No new datasets and no real learners are available; every proposed idea must be feasible inside this sandbox using the code provided. Keep ideas relevant to technology-enhanced learning and tutoring, and avoid methods that require training a new LLM or collecting human participants."
+}

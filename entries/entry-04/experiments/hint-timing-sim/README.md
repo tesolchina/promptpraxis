@@ -61,6 +61,13 @@ python3 simulate.py
   step is to connect the ideation/experiment stage to the agent once dataset and
   model access are confirmed.
 
+## AI Scientist ideation slice (A stage)
+
+`ais-ideation/` wires the upstream idea-generation flow to this sandbox:
+gateway-generated ideas with ratings, plus a shallow OpenAlex novelty verdict.
+See `ais-ideation/README.md` for provenance and limits; outputs are
+`results/ais_ideas.json` and `results/ais_novelty.json`.
+
 ## Sensitivity check
 
 `sensitivity.py` varies the two assumption parameters one factor at a time around

@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "validation_template_run",
+    "Title": "Validation-first run on an existing AI Scientist template",
+    "Experiment": "Extend an existing v1 template (Grokking / NanoGPT / 2D Diffusion) to confirm the pipeline. This is a pipeline and configuration test, not a research contribution.",
+    "Interestingness": 3,
+    "Feasibility": 8,
+    "Novelty": 2
+  },
+  {
+    "Name": "agent_reflection_loop_compare",
+    "Title": "Compare agent planning/reflection loops on a public agent benchmark",
+    "Experiment": "Compare reflection-loop variants on a public agent benchmark. The area is crowded; a standard-benchmark comparison is likely incremental and compute-intensive.",
+    "Interestingness": 5,
+    "Feasibility": 4,
+    "Novelty": 3
+  },
+  {
+    "Name": "hint_timing_sandbox",
+    "Title": "Hint-timing policies for a simulated programming-tutoring student",
+    "Experiment": "Run immediate / delayed / none hint-timing policies against the rule-based simulated student; measure completion, steps, hint volume and struggle segments on public TutorTrace-derived transitions.",
+    "Interestingness": 7,
+    "Feasibility": 8,
+    "Novelty": 6
+  }
+]
