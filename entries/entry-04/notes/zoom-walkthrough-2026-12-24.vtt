@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:01.280 --> 00:00:10.340
+Simon Wang: Okay, so, I am going to talk a little bit more about, this entry number 4, that we plan to
+
+2
+00:00:10.640 --> 00:00:14.480
+Simon Wang: published in probably the first week of January.
+
+3
+00:00:14.660 --> 00:00:22.240
+Simon Wang: So… but of course, I mean, we should get it ready for review, in the first week of January, and
+
+4
+00:00:22.470 --> 00:00:29.770
+Simon Wang: Hopefully… you know, Tracy will maybe have something to say.
+
+5
+00:00:30.030 --> 00:00:34.420
+Simon Wang: But… Let me first go through this paper here.
+
+6
+00:00:34.570 --> 00:00:43.750
+Simon Wang: Because the main goal of this entry is just to introduce this paper to the… to all readers.
+
+7
+00:00:43.960 --> 00:00:58.499
+Simon Wang: And our readers may not have some background in computer science, in AI, but this paper is talking about how we can use AI to do AI research end-to-end and fully automate it.
+
+8
+00:00:58.920 --> 00:01:01.590
+Simon Wang: And, that's a very exciting idea.
+
+9
+00:01:02.380 --> 00:01:15.769
+Simon Wang: But, I guess our ultimate goal is to explore how this idea of using AI to automate the research can be transferred to other disciplines, not just in the area of computer science and AI.
+
+10
+00:01:16.180 --> 00:01:19.450
+Simon Wang: So, that's going to be…
+
+11
+00:01:19.700 --> 00:01:27.290
+Simon Wang: What we will talk about in entry number 5, because right now we're working on entry number 4, but we need to keep that in mind.
+
+12
+00:01:28.020 --> 00:01:37.410
+Simon Wang: So… you know, this paper is published in Nature, which is the top journal, so the structure is…
+
+13
+00:01:38.240 --> 00:01:49.990
+Simon Wang: a little bit different from, like, a typical journal article. There's an abstract, and then there's the main section, which, basically already described the whole
+
+14
+00:01:50.500 --> 00:01:51.440
+Simon Wang: thing.
+
+15
+00:01:51.630 --> 00:01:58.159
+Simon Wang: And, as you can see, this, this… This diagram is actually very…
+
+16
+00:01:59.690 --> 00:02:12.609
+Simon Wang: revealing and very instructive, because you can see there's three modules. One is ideation, the second is experimentation, and the third is, write-up.
+
+17
+00:02:12.830 --> 00:02:18.539
+Simon Wang: Okay? So… what, I think, I think…
+
+18
+00:02:18.810 --> 00:02:31.900
+Simon Wang: we should replicate this… I mean, we should probably redraw this diagram. We can't use this diagram directly in our blog, because it's copyrighted, but we can kind of…
+
+19
+00:02:32.070 --> 00:02:40.560
+Simon Wang: We draw a different figure, a different diagram, but showing the three modules, right?
+
+20
+00:02:40.840 --> 00:02:48.360
+Simon Wang: And, so that's… that's obviously… obviously something we should do.
+
+21
+00:02:49.160 --> 00:02:58.099
+Simon Wang: And also, we need to… We need to recontextualize this whole entry,
+
+22
+00:02:58.270 --> 00:03:02.529
+Simon Wang: To connect it with our blog, because our blog is…
+
+23
+00:03:02.780 --> 00:03:12.760
+Simon Wang: It's about, experiment with AI, and how… we… would,
+
+24
+00:03:13.620 --> 00:03:16.839
+Simon Wang: sort of leverage AI to… to…
+
+25
+00:03:17.270 --> 00:03:27.869
+Simon Wang: help us with many different tasks and get things done. And obviously, to help with research is something quite, promising.
+
+26
+00:03:28.260 --> 00:03:34.949
+Simon Wang: Okay, so… Let's… let's very quickly go through this part. It says.
+
+27
+00:03:36.140 --> 00:03:51.830
+Simon Wang: AI has long been used to aid scientific discovery and vision with deep roots in the history of the field, but the rise of… before the rise of the LM, AI was limited to helping with specific narrow tasks, blah blah blah.
+
+28
+00:03:52.010 --> 00:03:57.289
+Simon Wang: And, just other systems focused on analyzing pre-connected datasets.
+
+29
+00:03:57.840 --> 00:04:15.050
+Simon Wang: However, with recent events of powerful and general foundation models, the role of AI has expanded to include assisting with wider array of research activities. For example, LLMs now help with generating new hypotheses, writing literature reviews, and coding experiments.
+
+30
+00:04:15.240 --> 00:04:28.210
+Simon Wang: Despite these advances in automating individual components of the system that autonomously navigates the entire research lifecycle from conception to publications remain out of reach until now.
+
+31
+00:04:29.210 --> 00:04:38.740
+Simon Wang: So I, I suppose… The contribution of this paper is to Piece together different parts
+
+32
+00:04:39.120 --> 00:04:50.879
+Simon Wang: That has already been available to sort of automate the specific parts or stages of the research, but now we want to have a fully autonomous system.
+
+33
+00:04:51.580 --> 00:05:01.790
+Simon Wang: And so you can see this paper introduced the AI scientists, the pipeline that achieves the vision of a full end-to-end automation of the scientific process.
+
+34
+00:05:01.790 --> 00:05:15.179
+Simon Wang: The AI scientists use this existing foundation model to perform ideation, literature search, experiment planning and implementation, results analysis, and manuscript writing and peer review to produce complete new papers.
+
+35
+00:05:15.220 --> 00:05:22.909
+Simon Wang: We focus on machine learning science, as experiments typically occur entirely on the computer. So this is actually,
+
+36
+00:05:22.990 --> 00:05:32.509
+Simon Wang: a key limitation here. So, for people who are not working in areas where experiments
+
+37
+00:05:32.680 --> 00:05:36.139
+Simon Wang: can happen on the computer, then
+
+38
+00:05:36.420 --> 00:05:45.759
+Simon Wang: then the module on the experiments won't be useful, right? But still, the module on…
+
+39
+00:05:46.700 --> 00:05:51.979
+Simon Wang: Ediation and write-up can still be relevant for everybody.
+
+40
+00:05:52.710 --> 00:05:56.400
+Simon Wang: And I think this is where I can actually…
+
+41
+00:06:02.980 --> 00:06:04.270
+Simon Wang: I could.
+
+42
+00:06:07.830 --> 00:06:11.930
+Simon Wang: So maybe I should also, mention this to…
+
+43
+00:06:15.010 --> 00:06:24.489
+Simon Wang: Okay, so, yeah, just a quick note. As you can see, this paper reports a fully autonomous system.
+
+44
+00:06:24.830 --> 00:06:31.760
+Simon Wang: that, can… generate ideas.
+
+45
+00:06:33.180 --> 00:06:37.419
+Simon Wang: Plan the essay, plan the paper, plan the research.
+
+46
+00:06:38.020 --> 00:06:41.469
+Simon Wang: And then conduct all the experiments.
+
+47
+00:06:42.150 --> 00:06:43.679
+Simon Wang: In the computer.
+
+48
+00:06:44.930 --> 00:06:48.890
+Simon Wang: And then, once the data is available, analyze the data.
+
+49
+00:06:49.750 --> 00:06:56.200
+Simon Wang: And then write up the entire paper. So, this is a end-to-end automation.
+
+50
+00:06:56.650 --> 00:06:59.160
+Simon Wang: Of course, the limitation is that,
+
+51
+00:06:59.380 --> 00:07:02.880
+Simon Wang: The research has to be done on a computer.
+
+52
+00:07:03.130 --> 00:07:07.410
+Simon Wang: So there won't be any lab work to be done by AI.
+
+53
+00:07:07.940 --> 00:07:13.439
+Simon Wang: But… Even that, most research students in this
+
+54
+00:07:13.870 --> 00:07:18.500
+Simon Wang: team in this group, WeChat group, from Department of Computer Science.
+
+55
+00:07:18.780 --> 00:07:25.220
+Simon Wang: So, I'm thinking… We can probably… explore how…
+
+56
+00:07:25.570 --> 00:07:27.969
+Simon Wang: This whole process can be applied.
+
+57
+00:07:28.200 --> 00:07:32.130
+Simon Wang: To, whatever research that you've been working on.
+
+58
+00:07:33.190 --> 00:07:39.120
+Simon Wang: But I suppose this is probably nothing new for you, and this is already a little bit old.
+
+59
+00:07:39.430 --> 00:07:44.490
+Simon Wang: That's why I'm thinking if we can look into it, and
+
+60
+00:07:44.630 --> 00:07:47.110
+Simon Wang: Yeah, just… just to explore a bit more.
+
+61
+00:07:55.950 --> 00:08:04.950
+Simon Wang: Alright, anyway, so, going back to… This paper, we can probably… Read a little bit more.
+
+62
+00:08:10.010 --> 00:08:28.529
+Simon Wang: And here it says, the central challenges in developing such a system is automatically evaluating the quality of its scientific output at scale. To address this, we created an automated reviewer and first evaluated its performance against the real human-generated papers.
+
+63
+00:08:28.650 --> 00:08:31.809
+Simon Wang: The automated reviewer can accurately predict
+
+64
+00:08:32.559 --> 00:08:37.460
+Simon Wang: Conference acceptance decisions performing on par with human reviewers.
+
+65
+00:08:38.179 --> 00:08:54.639
+Simon Wang: We then, use the automated reviewer to compare various configuration of the AI scientists by assessing how performance changes with the scale of the test time compute and the quality of underlying foundation model. We find that the AI scientist performs better
+
+66
+00:08:54.810 --> 00:08:56.510
+Simon Wang: was,
+
+67
+00:08:57.680 --> 00:09:11.859
+Simon Wang: more compute resources. Furthermore, the automated reviewer shows that improvement to the base model significantly improved the quality of the generated papers, a finding that strongly implies that future version of our system
+
+68
+00:09:11.880 --> 00:09:18.529
+Simon Wang: We'll be substantially more capable as models continue to improve.
+
+69
+00:09:19.360 --> 00:09:29.089
+Simon Wang: Okay, so, actually, they did a little bit, sort of, experiment… And,
+
+70
+00:09:29.330 --> 00:09:37.510
+Simon Wang: They… they, introduce some variables, like test time compute, and also the quality of the foundation model.
+
+71
+00:09:37.800 --> 00:09:43.979
+Simon Wang: And, and the finding here is almost…
+
+72
+00:09:45.020 --> 00:09:48.330
+Simon Wang: Nothing, it's not surprising, right?
+
+73
+00:09:48.900 --> 00:09:58.320
+Simon Wang: But… But the expectation is that it will continue To, improve the performance.
+
+74
+00:09:58.670 --> 00:10:08.479
+Simon Wang: In a way, that's not the main concern or focus of our block entry, right? I think for us, we're more interested in how the whole thing would work.
+
+75
+00:10:13.560 --> 00:10:23.169
+Simon Wang: And then, to assess the AI scientists in the same setting in which human-authored papers are evaluated, we conducted an experiment where we submitted generative paper to a workshop.
+
+76
+00:10:23.230 --> 00:10:33.870
+Simon Wang: blah, blah. So, again, there's a little bit like a… like a real, test, right? So there's actually human reviewers involved.
+
+77
+00:10:35.430 --> 00:10:51.080
+Simon Wang: In community design, such top-tier conferences are the primary and most prestigious venues for archival and rigorously peer-reviewed publication. They also have workshops with a substantially lower, but still non-trivial bar for peer-reviewed acceptance.
+
+78
+00:10:51.230 --> 00:10:55.619
+Simon Wang: One of the AI scientists mentioned achieved high enough scores to exceed
+
+79
+00:10:56.010 --> 00:11:05.540
+Simon Wang: The average human acceptance threshold at a workshop, providing an example of a fully AI-generated paper, successfully navigating a peer review process LB…
+
+80
+00:11:07.610 --> 00:11:20.570
+Simon Wang: one with a lower bar, okay? So, again, this is something worth, mentioning, and, also, in the context of what we call, AI slop, right?
+
+81
+00:11:20.720 --> 00:11:24.410
+Simon Wang: So there's another article about AI slop.
+
+82
+00:11:25.370 --> 00:11:26.910
+Simon Wang: Which…
+
+83
+00:11:31.630 --> 00:11:35.049
+Simon Wang: Which, let me see if I can find this.
+
+84
+00:11:35.480 --> 00:11:37.620
+Simon Wang: So I was, like, overwhelmed.
+
+85
+00:11:40.510 --> 00:11:44.979
+Simon Wang: Right, so… so this, this is, this is another paper that we should cite.
+
+86
+00:11:45.440 --> 00:11:52.840
+Simon Wang: Actually, this paper is slightly earlier Then, the one…
+
+87
+00:11:53.300 --> 00:11:58.440
+Simon Wang: On the end-to-end system, because this is the news, right?
+
+88
+00:11:58.600 --> 00:12:03.649
+Simon Wang: So… I think… So we should cite.
+
+89
+00:12:04.300 --> 00:12:06.800
+Simon Wang: this news article.
+
+90
+00:12:10.950 --> 00:12:13.670
+Simon Wang: Alright.
+
+91
+00:12:13.830 --> 00:12:14.970
+Simon Wang: Let me see…
+
+92
+00:12:24.090 --> 00:12:26.069
+Simon Wang: Okay, what else?
+
+93
+00:12:38.740 --> 00:12:43.930
+Simon Wang: Right, so, so it's… well, actually, we need to, I think I should download this
+
+94
+00:12:44.450 --> 00:12:47.250
+Simon Wang: as well, I will, I will share this.
+
+95
+00:12:47.870 --> 00:12:50.660
+Simon Wang: a little bit later. But anyway,
+
+96
+00:12:52.160 --> 00:13:01.939
+Simon Wang: And then here, you talk about generating manuscripts, so there's 4 main phases.
+
+97
+00:13:02.240 --> 00:13:05.710
+Simon Wang: the AI scientist, the AI scientist prompted to iterate
+
+98
+00:13:06.170 --> 00:13:14.809
+Simon Wang: Iteratively grow an archive of high-level research directions and hypotheses so that it can explore within
+
+99
+00:13:15.290 --> 00:13:21.060
+Simon Wang: A user-specified machine learning research subfield,
+
+100
+00:13:23.020 --> 00:13:27.410
+Simon Wang: An example progression is visualize… visualizing a supplementary
+
+101
+00:13:27.560 --> 00:13:39.230
+Simon Wang: Section C4. For each direction, it generates a descriptive title, its reasoning for what the idea is, and why it would be interesting to pursue, and the proposed experimental plan.
+
+102
+00:13:40.370 --> 00:13:42.840
+Simon Wang: Blah blah blah…
+
+103
+00:13:45.690 --> 00:13:55.090
+Simon Wang: Filters idea by connect the language model to the Semantic Scholar application. So they use the semantic scholar API, alright?
+
+104
+00:13:55.610 --> 00:14:00.960
+Simon Wang: I think I have Semantic Scholar API as well, but I will double check.
+
+105
+00:14:02.230 --> 00:14:06.280
+Simon Wang: I think we can use, probably, OpenLix.
+
+106
+00:14:07.530 --> 00:14:14.450
+Simon Wang: Hmm… Any idea that too closely resembles a work in existing literature.
+
+107
+00:14:14.560 --> 00:14:22.470
+Simon Wang: The second phase of ASN executes the proposed experiments and then visualize the results for the downstream write-up.
+
+108
+00:14:23.810 --> 00:14:24.900
+Simon Wang: Okay?
+
+109
+00:14:25.370 --> 00:14:35.979
+Simon Wang: The third phase of AI scientists produces a concise write-up of its research in the style of
+
+110
+00:14:36.160 --> 00:14:39.600
+Simon Wang: A standard machine learning conference paper.
+
+111
+00:14:40.470 --> 00:14:46.859
+Simon Wang: Right. And finally, the paper generated by AI scientists undergoes a review.
+
+112
+00:14:52.010 --> 00:14:53.080
+Simon Wang: Okay.
+
+113
+00:14:53.600 --> 00:15:00.650
+Simon Wang: And, there's also a little bit on the automated evaluation of the generated paper.
+
+114
+00:15:00.660 --> 00:15:16.880
+Simon Wang: the human evaluation results and everything, and limitations. So, basically, and then there's the method section. So, as you can see, this paper is just to tell people what they have done and the results, but,
+
+115
+00:15:17.730 --> 00:15:27.359
+Simon Wang: It's not really… Intended for people who want to leverage this system to do research.
+
+116
+00:15:27.520 --> 00:15:33.340
+Simon Wang: Right? Because the audience may not be the researchers in the AI field.
+
+117
+00:15:34.000 --> 00:15:38.500
+Simon Wang: So, the orientation would be a little bit different.
+
+118
+00:15:39.820 --> 00:15:41.750
+Simon Wang: But the good news is that
+
+119
+00:15:42.620 --> 00:15:50.480
+Simon Wang: The codes are actually available, so… what I'm suggesting here is We need to…
+
+120
+00:15:51.110 --> 00:15:54.300
+Simon Wang: We need to actually try this codes.
+
+121
+00:15:54.880 --> 00:15:55.730
+Simon Wang: Right?
+
+122
+00:15:56.500 --> 00:16:05.579
+Simon Wang: So we have these codes here, so we need to clone this code.
+
+123
+00:16:05.850 --> 00:16:10.329
+Simon Wang: And, try to figure out what is the expected input
+
+124
+00:16:10.930 --> 00:16:19.680
+Simon Wang: And, and try to run the whole process by ourselves.
+
+125
+00:16:20.510 --> 00:16:24.519
+Simon Wang: and see… and to illustrate, right? To illustrate how…
+
+126
+00:16:24.920 --> 00:16:28.930
+Simon Wang: how, how things go. Because our focus
+
+127
+00:16:29.080 --> 00:16:32.590
+Simon Wang: It's not to tell the audience
+
+128
+00:16:34.440 --> 00:16:37.169
+Simon Wang: About this… this whole approach, because…
+
+129
+00:16:37.770 --> 00:16:44.119
+Simon Wang: we already have a Nature article talking about it, and the Nature article is very well written, it's… it's,
+
+130
+00:16:44.880 --> 00:16:48.320
+Simon Wang: You know, organized, very well organized.
+
+131
+00:16:49.290 --> 00:16:54.870
+Simon Wang: So, instead, what we need is… to look at
+
+132
+00:16:55.250 --> 00:17:01.889
+Simon Wang: The details, look at the operational side, Operational level of the work.
+
+133
+00:17:02.860 --> 00:17:10.920
+Simon Wang: Yeah, I think… I think that's… that's our goal. I hope… I hope, this clarifies things a bit. Now.
+
+134
+00:17:11.579 --> 00:17:14.960
+Simon Wang: One challenge, it's still… about…
+
+135
+00:17:15.560 --> 00:17:25.369
+Simon Wang: you know, if we want to run the whole thing, what is… what is the starting point? So I'm thinking, can we, use that…
+
+136
+00:17:25.670 --> 00:17:27.649
+Simon Wang: This open review thing.
+
+137
+00:17:27.950 --> 00:17:32.899
+Simon Wang: And can we pick a upcoming conference?
+
+138
+00:17:33.380 --> 00:17:35.720
+Simon Wang: And maybe propose something.
+
+139
+00:17:36.390 --> 00:17:40.699
+Simon Wang: And then come up with some ideas.
+
+140
+00:17:41.010 --> 00:17:46.979
+Simon Wang: That might be… so, you know, just open for submission.
+
+141
+00:17:48.000 --> 00:17:59.519
+Simon Wang: So how about, say, let's say… Because there's one pa… one… conference, that is.
+
+142
+00:17:59.780 --> 00:18:04.370
+Simon Wang: do… December 30th.
+
+143
+00:18:11.900 --> 00:18:14.759
+Simon Wang: Okay, well, actually, that's not.
+
+144
+00:18:14.950 --> 00:18:20.590
+Simon Wang: So… Maybe we can simply…
+
+145
+00:18:29.720 --> 00:18:37.630
+Simon Wang: pick a… well, actually, I think the agent can help us to pick a conference And then to submit
+
+146
+00:18:37.980 --> 00:18:39.490
+Simon Wang: the, the paper.
+
+147
+00:18:39.610 --> 00:18:41.759
+Simon Wang: to that conference, you see what I mean?
+
+148
+00:18:42.020 --> 00:18:47.310
+Simon Wang: Yeah, so… so then that would be, like, a full replication.
+
