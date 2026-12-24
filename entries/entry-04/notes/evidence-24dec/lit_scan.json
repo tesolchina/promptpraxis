@@ -1,0 +1,320 @@
+{
+  "B_agent_reflection": {
+    "query": "LLM agent planning reflection loop benchmark",
+    "openalex": {
+      "count": 15345,
+      "top": [
+        {
+          "year": 2026,
+          "title": "A Survey of Large Language Models",
+          "cited": 9656,
+          "venue": "Frontiers of Computer Science",
+          "doi": "https://doi.org/10.1007/s11704-026-60308-3"
+        },
+        {
+          "year": 2025,
+          "title": "Qwen3-VL Technical Report",
+          "cited": 7433,
+          "venue": "arXiv",
+          "doi": "https://doi.org/10.48550/arxiv.2511.21631"
+        },
+        {
+          "year": 2024,
+          "title": "A Survey on Evaluation of Large Language Models",
+          "cited": 6750,
+          "venue": "ACM Transactions on Intelligent Systems and Technology",
+          "doi": "https://doi.org/10.1145/3641289"
+        },
+        {
+          "year": 2024,
+          "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+          "cited": 5138,
+          "venue": "International Conference on Learning Representations",
+          "doi": "https://doi.org/10.48550/arxiv.2308.00352"
+        },
+        {
+          "year": 2024,
+          "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+          "cited": 5074,
+          "venue": "Transactions on machine learning research",
+          "doi": "https://doi.org/10.48550/arxiv.2305.16291"
+        },
+        {
+          "year": 2025,
+          "title": "The rise and potential of large language model based agents: a survey",
+          "cited": 3758,
+          "venue": "Science China Information Sciences",
+          "doi": "https://doi.org/10.1007/s11432-024-4222-0"
+        },
+        {
+          "year": 2025,
+          "title": "A Comprehensive Overview of Large Language Models",
+          "cited": 3642,
+          "venue": "ACM Transactions on Intelligent Systems and Technology",
+          "doi": "https://doi.org/10.1145/3744746"
+        },
+        {
+          "year": 2024,
+          "title": "AgentBench: Evaluating LLMs as Agents",
+          "cited": 3625,
+          "venue": "International Conference on Learning Representations",
+          "doi": "https://doi.org/10.48550/arxiv.2308.03688"
+        }
+      ]
+    },
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "arxiv": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+        "arxiv": "http://arxiv.org/abs/2612.39768v1"
+      },
+      {
+        "year": "2026",
+        "title": "SolarWM-Lite: Less Is More for Interactive World Models",
+        "arxiv": "http://arxiv.org/abs/2612.39765v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "arxiv": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "arxiv": "http://arxiv.org/abs/2612.39754v1"
+      },
+      {
+        "year": "2026",
+        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+        "arxiv": "http://arxiv.org/abs/2612.39749v1"
+      },
+      {
+        "year": "2026",
+        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+        "arxiv": "http://arxiv.org/abs/2612.39744v1"
+      },
+      {
+        "year": "2026",
+        "title": "The Harness: One Agent Harness for Anything that Acts",
+        "arxiv": "http://arxiv.org/abs/2612.39739v1"
+      }
+    ]
+  },
+  "C_ai_tutoring": {
+    "query": "LLM agent tutoring dialogue knowledge tracing education",
+    "openalex": {
+      "count": 1226,
+      "top": [
+        {
+          "year": 2024,
+          "title": "The promise and challenges of generative AI in education",
+          "cited": 1184,
+          "venue": "Behaviour and Information Technology",
+          "doi": "https://doi.org/10.1080/0144929x.2024.2394886"
+        },
+        {
+          "year": 2024,
+          "title": "Explainable Artificial Intelligence (XAI) 2.0: A manifesto of open challenges and interdisciplinary research directions",
+          "cited": 1084,
+          "venue": "Information Fusion",
+          "doi": "https://doi.org/10.1016/j.inffus.2024.102301"
+        },
+        {
+          "year": 2024,
+          "title": "AI literacy and its implications for prompt engineering strategies",
+          "cited": 890,
+          "venue": "Computers and Education: Artificial Intelligence",
+          "doi": "https://doi.org/10.1016/j.caeai.2024.100225"
+        },
+        {
+          "year": 2024,
+          "title": "The Metacognitive Demands and Opportunities of Generative AI",
+          "cited": 771,
+          "venue": "CHI Conference on Human Factors in Computing Systems",
+          "doi": "https://doi.org/10.1145/3613904.3642902"
+        },
+        {
+          "year": 2025,
+          "title": "Large Language Models for Education: A survey and outlook",
+          "cited": 628,
+          "venue": "IEEE Signal Processing Magazine",
+          "doi": "https://doi.org/10.1109/msp.2025.3594309"
+        },
+        {
+          "year": 2024,
+          "title": "A systematic review of literature reviews on artificial intelligence in education (AIED): a roadmap to a future research agenda",
+          "cited": 601,
+          "venue": "Smart Learning Environments",
+          "doi": "https://doi.org/10.1186/s40561-024-00350-5"
+        },
+        {
+          "year": 2025,
+          "title": "Large Language Model Agent: A Survey on Methodology, Applications and Challenges",
+          "cited": 567,
+          "venue": "arXiv",
+          "doi": "https://doi.org/10.48550/arxiv.2503.21460"
+        },
+        {
+          "year": 2024,
+          "title": "Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization",
+          "cited": 490,
+          "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+          "doi": "https://doi.org/10.18653/v1/2024.findings-emnlp.969"
+        }
+      ]
+    },
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "arxiv": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "The non-Abelian D-brane effective action from the Drinfeld associator",
+        "arxiv": "http://arxiv.org/abs/2612.39767v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "arxiv": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "arxiv": "http://arxiv.org/abs/2612.39754v1"
+      },
+      {
+        "year": "2026",
+        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+        "arxiv": "http://arxiv.org/abs/2612.39749v1"
+      },
+      {
+        "year": "2026",
+        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+        "arxiv": "http://arxiv.org/abs/2612.39744v1"
+      },
+      {
+        "year": "2026",
+        "title": "The Harness: One Agent Harness for Anything that Acts",
+        "arxiv": "http://arxiv.org/abs/2612.39739v1"
+      },
+      {
+        "year": "2026",
+        "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+        "arxiv": "http://arxiv.org/abs/2612.39734v1"
+      }
+    ]
+  },
+  "A_aiscientist": {
+    "query": "fully automated scientific discovery AI scientist agent",
+    "openalex": {
+      "count": 17055,
+      "top": [
+        {
+          "year": 2024,
+          "title": "A Survey on Evaluation of Large Language Models",
+          "cited": 6750,
+          "venue": "ACM Transactions on Intelligent Systems and Technology",
+          "doi": "https://doi.org/10.1145/3641289"
+        },
+        {
+          "year": 2024,
+          "title": "A survey on large language model based autonomous agents",
+          "cited": 6545,
+          "venue": "Frontiers of Computer Science",
+          "doi": "https://doi.org/10.1007/s11704-024-40231-1"
+        },
+        {
+          "year": 2026,
+          "title": "OpenAI GPT-5 System Card",
+          "cited": 3312,
+          "venue": "arXiv",
+          "doi": "https://doi.org/10.48550/arxiv.2601.03267"
+        },
+        {
+          "year": 2024,
+          "title": "GPTs are GPTs: Labor market impact potential of LLMs",
+          "cited": 3145,
+          "venue": "Science",
+          "doi": "https://doi.org/10.1126/science.adj0998"
+        },
+        {
+          "year": 2025,
+          "title": "🧜Siren’s Song in the AI Ocean: A Survey on Hallucination in Large Language Models",
+          "cited": 2539,
+          "venue": "Computational Linguistics",
+          "doi": "https://doi.org/10.1162/coli.a.16"
+        },
+        {
+          "year": 2024,
+          "title": "A meta systematic review of artificial intelligence in higher education: a call for increased ethics, collaboration, and rigour",
+          "cited": 2468,
+          "venue": "International Journal of Educational Technology in Higher Education",
+          "doi": "https://doi.org/10.1186/s41239-023-00436-z"
+        },
+        {
+          "year": 2024,
+          "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+          "cited": 2462,
+          "venue": "arXiv",
+          "doi": "https://doi.org/10.48550/arxiv.2408.06292"
+        },
+        {
+          "year": 2025,
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "cited": 1681,
+          "venue": "neural information processing systems",
+          "doi": "https://doi.org/10.52202/085713-4082"
+        }
+      ]
+    },
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "arxiv": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "arxiv": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "Which Observations Should AI Label? Optimal Query Strategy for Optimal Statistical Inference",
+        "arxiv": "http://arxiv.org/abs/2612.39758v1"
+      },
+      {
+        "year": "2026",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "arxiv": "http://arxiv.org/abs/2612.39754v1"
+      },
+      {
+        "year": "2026",
+        "title": "The Strong Littlewood Conjecture for Every N and a Simpler Inverse Theorem",
+        "arxiv": "http://arxiv.org/abs/2612.39753v1"
+      },
+      {
+        "year": "2026",
+        "title": "Tight examples for the Szemerédi--Trotter theorem",
+        "arxiv": "http://arxiv.org/abs/2612.39750v1"
+      },
+      {
+        "year": "2026",
+        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+        "arxiv": "http://arxiv.org/abs/2612.39749v1"
+      },
+      {
+        "year": "2026",
+        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+        "arxiv": "http://arxiv.org/abs/2612.39744v1"
+      }
+    ]
+  }
+}

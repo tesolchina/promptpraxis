@@ -1,0 +1,154 @@
+{
+  "B_agent_reflection": {
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "Memento 3: Model-Based Recursive Self-Improvement through Reflective Rulebooks",
+        "id": "http://arxiv.org/abs/2610.11794v1"
+      },
+      {
+        "year": "2026",
+        "title": "REFLECT: Intervention-Supported Error Attribution for Silent Failures in LLM Agent Traces",
+        "id": "http://arxiv.org/abs/2606.09071v2"
+      },
+      {
+        "year": "2025",
+        "title": "SPIRAL: Symbolic LLM Planning via Grounded and Reflective Search",
+        "id": "http://arxiv.org/abs/2512.23167v1"
+      },
+      {
+        "year": "2025",
+        "title": "Reflecting with Two Voices: A Co-Adaptive Dual-Strategy Framework for LLM-Based Agent Decision Making",
+        "id": "http://arxiv.org/abs/2512.08366v2"
+      },
+      {
+        "year": "2025",
+        "title": "SAMULE: Self-Learning Agents Enhanced by Multi-level Reflection",
+        "id": "http://arxiv.org/abs/2509.20562v1"
+      },
+      {
+        "year": "2025",
+        "title": "ReflAct: World-Grounded Decision Making in LLM Agents via Goal-State Reflection",
+        "id": "http://arxiv.org/abs/2505.15182v2"
+      },
+      {
+        "year": "2024",
+        "title": "Perceive, Reflect, and Plan: Designing LLM Agent for Goal-Directed City Navigation without Instructions",
+        "id": "http://arxiv.org/abs/2408.04168v3"
+      },
+      {
+        "year": "2024",
+        "title": "Devil's Advocate: Anticipatory Reflection for LLM Agents",
+        "id": "http://arxiv.org/abs/2405.16334v4"
+      }
+    ]
+  },
+  "C_ai_tutoring": {
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+        "id": "http://arxiv.org/abs/2612.04686v1"
+      },
+      {
+        "year": "2026",
+        "title": "REAT: A Reflective Experience-Augmented Tutoring Framework for Multi-turn Mathematical Instruction",
+        "id": "http://arxiv.org/abs/2609.29804v2"
+      },
+      {
+        "year": "2026",
+        "title": "CoLearn: An Agentic Tutor that Learns its Learner in a Human--AI Co-Learning Loop",
+        "id": "http://arxiv.org/abs/2609.21154v1"
+      },
+      {
+        "year": "2026",
+        "title": "Teaching a Large Language Model Tutor to Withhold the Answer: A Supervisor Architecture and an Evidence-Driven Method for Tuning Socratic Behavior",
+        "id": "http://arxiv.org/abs/2608.12292v1"
+      },
+      {
+        "year": "2026",
+        "title": "Methodologies for Improving the Quality of AI Tutoring in K-12 Education",
+        "id": "http://arxiv.org/abs/2608.11259v1"
+      },
+      {
+        "year": "2026",
+        "title": "EvalConvoLearn: An Open-Source Framework for Evaluating Grounded Learner Simulations in Tutoring Conversations",
+        "id": "http://arxiv.org/abs/2608.07497v1"
+      },
+      {
+        "year": "2026",
+        "title": "Identifying High-Confidence Social Biases in LLMs for Trustworthy Conversational Tutoring Agents",
+        "id": "http://arxiv.org/abs/2606.01584v1"
+      },
+      {
+        "year": "2026",
+        "title": "PEARL: Training Socratic Tutors with Pedagogically Aligned Reinforcement Learning",
+        "id": "http://arxiv.org/abs/2605.29582v2"
+      },
+      {
+        "year": "2026",
+        "title": "ITAS: A Multi-Agent Architecture for LLM-Based Intelligent Tutoring",
+        "id": "http://arxiv.org/abs/2604.24808v1"
+      },
+      {
+        "year": "2026",
+        "title": "Evaluating Answer Leakage Robustness of LLM Tutors against Adversarial Student Attacks",
+        "id": "http://arxiv.org/abs/2604.18660v1"
+      }
+    ]
+  },
+  "A_aiscientist_replication": {
+    "arxiv": [
+      {
+        "year": "2026",
+        "title": "QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science",
+        "id": "http://arxiv.org/abs/2612.38572v1"
+      },
+      {
+        "year": "2026",
+        "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
+        "id": "http://arxiv.org/abs/2612.37726v1"
+      },
+      {
+        "year": "2026",
+        "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+        "id": "http://arxiv.org/abs/2612.37602v1"
+      },
+      {
+        "year": "2026",
+        "title": "Use, but Verify: The Promise and Limits of AI in Psychological Research",
+        "id": "http://arxiv.org/abs/2612.36309v1"
+      },
+      {
+        "year": "2026",
+        "title": "Measuring progress in embodied AI for autonomous scientific experimentation",
+        "id": "http://arxiv.org/abs/2612.35038v1"
+      },
+      {
+        "year": "2026",
+        "title": "Emergent Effective Physics Inside Frozen Neural World Models",
+        "id": "http://arxiv.org/abs/2612.25794v2"
+      },
+      {
+        "year": "2026",
+        "title": "An AI scientist for verifiable wireless communications research",
+        "id": "http://arxiv.org/abs/2612.23943v1"
+      },
+      {
+        "year": "2026",
+        "title": "How Humans Search the Scientific Landscape: Exploration, Impact, and Lessons for Autonomous AI Scientists",
+        "id": "http://arxiv.org/abs/2612.17801v1"
+      },
+      {
+        "year": "2026",
+        "title": "ResearchWorld: Evaluating and Improving AI Research Agents",
+        "id": "http://arxiv.org/abs/2612.09905v4"
+      },
+      {
+        "year": "2026",
+        "title": "AI Scientists' Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery",
+        "id": "http://arxiv.org/abs/2612.09490v2"
+      }
+    ]
+  }
+}

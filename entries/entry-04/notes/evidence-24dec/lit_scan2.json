@@ -1,0 +1,183 @@
+{
+  "B_agent_reflection": {
+    "title_count_2025plus": 0,
+    "top": [],
+    "arxiv_recent": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "id": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+        "id": "http://arxiv.org/abs/2612.39768v1"
+      },
+      {
+        "year": "2026",
+        "title": "SolarWM-Lite: Less Is More for Interactive World Models",
+        "id": "http://arxiv.org/abs/2612.39765v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "id": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "id": "http://arxiv.org/abs/2612.39754v1"
+      },
+      {
+        "year": "2026",
+        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+        "id": "http://arxiv.org/abs/2612.39749v1"
+      },
+      {
+        "year": "2026",
+        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+        "id": "http://arxiv.org/abs/2612.39744v1"
+      },
+      {
+        "year": "2026",
+        "title": "The Harness: One Agent Harness for Anything that Acts",
+        "id": "http://arxiv.org/abs/2612.39739v1"
+      },
+      {
+        "year": "2026",
+        "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+        "id": "http://arxiv.org/abs/2612.39734v1"
+      },
+      {
+        "year": "2026",
+        "title": "Physics-based Simulation and Patient-specific Modeling for Assessment of Candidacy and Device Selection in Transcatheter Closure of Sinus Venosus Defects",
+        "id": "http://arxiv.org/abs/2612.39731v1"
+      }
+    ]
+  },
+  "C_ai_tutoring": {
+    "title_count_2025plus": 2,
+    "top": [
+      {
+        "year": 2025,
+        "title": "Training Turn-by-Turn Verifiers for Dialogue Tutoring Agents: The Curious Case of LLMs as Your Coding Tutors",
+        "cited": 34,
+        "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)"
+      },
+      {
+        "year": 2026,
+        "title": "Behavioral Retrieval-Augmented Tutoring: Grounding a Multi-Agent LLM Math Tutor in Annotated Tutor–Student Dialogue",
+        "cited": 0,
+        "venue": null
+      }
+    ],
+    "arxiv_recent": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "id": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+        "id": "http://arxiv.org/abs/2612.39768v1"
+      },
+      {
+        "year": "2026",
+        "title": "The non-Abelian D-brane effective action from the Drinfeld associator",
+        "id": "http://arxiv.org/abs/2612.39767v1"
+      },
+      {
+        "year": "2026",
+        "title": "SolarWM-Lite: Less Is More for Interactive World Models",
+        "id": "http://arxiv.org/abs/2612.39765v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "id": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "Bond disorder and vacancies on hyperbolic lattices",
+        "id": "http://arxiv.org/abs/2612.39763v1"
+      },
+      {
+        "year": "2026",
+        "title": "A Tight Cell-Probe Lower Bound for Dynamic 2D Range Parity",
+        "id": "http://arxiv.org/abs/2612.39761v1"
+      },
+      {
+        "year": "2026",
+        "title": "JWST weak-lensing analysis pipeline (JEWELS) and its application to seven galaxy clusters imaged for the PEARLS and UNCOVER surveys",
+        "id": "http://arxiv.org/abs/2612.39760v1"
+      },
+      {
+        "year": "2026",
+        "title": "Explicit logarithmic-depth block encodings of the Fermi-Hubbard model",
+        "id": "http://arxiv.org/abs/2612.39759v1"
+      },
+      {
+        "year": "2026",
+        "title": "Which Observations Should AI Label? Optimal Query Strategy for Optimal Statistical Inference",
+        "id": "http://arxiv.org/abs/2612.39758v1"
+      }
+    ]
+  },
+  "A_aiscientist_replication": {
+    "title_count_2025plus": 0,
+    "top": [],
+    "arxiv_recent": [
+      {
+        "year": "2026",
+        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+        "id": "http://arxiv.org/abs/2612.39769v1"
+      },
+      {
+        "year": "2026",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "id": "http://arxiv.org/abs/2612.39766v1"
+      },
+      {
+        "year": "2026",
+        "title": "JWST weak-lensing analysis pipeline (JEWELS) and its application to seven galaxy clusters imaged for the PEARLS and UNCOVER surveys",
+        "id": "http://arxiv.org/abs/2612.39760v1"
+      },
+      {
+        "year": "2026",
+        "title": "Explicit logarithmic-depth block encodings of the Fermi-Hubbard model",
+        "id": "http://arxiv.org/abs/2612.39759v1"
+      },
+      {
+        "year": "2026",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "id": "http://arxiv.org/abs/2612.39754v1"
+      },
+      {
+        "year": "2026",
+        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+        "id": "http://arxiv.org/abs/2612.39749v1"
+      },
+      {
+        "year": "2026",
+        "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+        "id": "http://arxiv.org/abs/2612.39747v1"
+      },
+      {
+        "year": "2026",
+        "title": "Gravitational Collapse at the Boundary",
+        "id": "http://arxiv.org/abs/2612.39745v1"
+      },
+      {
+        "year": "2026",
+        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+        "id": "http://arxiv.org/abs/2612.39744v1"
+      },
+      {
+        "year": "2026",
+        "title": "The Harness: One Agent Harness for Anything that Acts",
+        "id": "http://arxiv.org/abs/2612.39739v1"
+      }
+    ]
+  }
+}
