@@ -28,7 +28,8 @@ BASE_MASS = 0.45
 
 SOLVED_GRID = [0.05, 0.10, 0.15, 0.20, 0.25]
 MASS_GRID = [0.20, 0.35, 0.45, 0.60, 0.75]
-POLICIES = ["immediate", "delayed", "none"]
+POLICIES = ["immediate", "delayed", "none",
+            "adaptive_transition", "adaptive_persist"]
 
 
 def load_transitions():
@@ -51,6 +52,8 @@ def run(P, solved, mass, rng):
         solved_n = 0
         for _ in range(N_STUDENTS):
             state = "thinking"
+            prev = None
+            dwell = 1
             steps = 0
             consecutive = 0
             solved_flag = False
@@ -65,13 +68,20 @@ def run(P, solved, mass, rng):
                         need_hint = True
                     elif policy == "delayed" and consecutive >= 2:
                         need_hint = True
+                    elif policy == "adaptive_transition" and prev == "testing":
+                        need_hint = True
+                    elif policy == "adaptive_persist" and dwell >= 2:
+                        need_hint = True
                 else:
                     consecutive = 0
                 if need_hint:
                     row = assisted_row(P, state, mass)
                 else:
                     row = P.loc[state].reindex(STATES).fillna(0.0).values
-                state = rng.choice(STATES, p=row)
+                new_state = rng.choice(STATES, p=row)
+                dwell = dwell + 1 if new_state == state else 1
+                prev = state
+                state = new_state
                 steps += 1
             solved_n += int(solved_flag)
         out[policy] = solved_n / N_STUDENTS
@@ -100,7 +110,8 @@ def main():
     df.to_csv(os.path.join(HERE, "results/sensitivity.csv"), index=False)
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
-    colors = {"immediate": "#4C78A8", "delayed": "#72B7B2", "none": "#B279A2"}
+    colors = {"immediate": "#4C78A8", "delayed": "#72B7B2", "none": "#B279A2",
+              "adaptive_transition": "#F58518", "adaptive_persist": "#54A24B"}
     for ax_i, (varied, grid, title) in enumerate([
         ("p_solved_from_testing", SOLVED_GRID, "P(solved from testing)"),
         ("hint_help_mass", MASS_GRID, "Hint help mass"),

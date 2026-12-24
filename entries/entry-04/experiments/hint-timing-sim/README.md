@@ -88,7 +88,7 @@ See `ais-ideation/README.md` for provenance and limits; outputs are
 `sensitivity.py` varies the two assumption parameters one factor at a time around
 the base values. Output: `results/sensitivity.csv`, `results/sensitivity.png`.
 
-Observations (this model only, not a pedagogical claim):
+Observations (this model only, not a pedagogical claim; N=500/policy, seed 42):
 
 - Immediate hinting ranks first across the whole tested grid.
 - Absolute success rate moves mainly with `P_SOLVED_FROM_TESTING`; that assumption
@@ -96,6 +96,11 @@ Observations (this model only, not a pedagogical claim):
 - The delayed policy does not beat the none policy for completion in this model.
 - `HINT_HELP_MASS` only moves the hinted policies; the none policy is flat by
   construction.
+- `adaptive_transition` beats `delayed` at 4 of 5 solved-probability levels and at
+  all 5 mass levels, but the edge is modest and reverses at the lowest
+  `P_SOLVED_FROM_TESTING=0.05`; with N=500 this is not a robust dominance claim.
+- `adaptive_persist` tracks `none` across the grid: it rarely fires because the
+  calibrated chain has no struggle-state self-transitions.
 
 ## Next steps
 
