@@ -1,0 +1,22 @@
+{
+  "title": "blog entry 4 - shared screen with speaker view",
+  "recordedAt": "2026-12-24T11:39:16+08:00",
+  "speaker": "Simon Wang",
+  "durationSec": 1139,
+  "video": {
+    "codec": "h264",
+    "resolution": "1920x1080",
+    "fps": 25,
+    "audio": "aac 48kHz",
+    "bytes": 49833580,
+    "sha256": "717fa98b2898994c572a832090698ecda95178f69c255c6230452bf4f6f3dcdf"
+  },
+  "transcript": {
+    "bytes": 18799,
+    "sha256": "99eea6e521cf7fe97d41670ad65cdc888f1da26c72647c1473d341506643735c",
+    "canonicalPath": "../notes/zoom-walkthrough-2026-12-24.vtt"
+  },
+  "source": "https://hkbu.zoom.us/rec/share/OC6zDZJ6FdYU2_Wgzck5TuQJ_a7IWPuGFaaMsUwFJb2NkxWVIubSEriyKmgMrya7.EjmZs8GcBBntQJ8E",
+  "recipe": "vibecodingskills zoom-download: share HTML -> play/share-info -> play HTML -> play/info -> viewMp4Url/transcriptUrl; download inside the same session cookie jar",
+  "deposit": "MP4 and full play-info.json kept local-only (47.5 MiB; signed URL expires ~8 days). Push as GitHub release asset only if a public copy is required."
+}
