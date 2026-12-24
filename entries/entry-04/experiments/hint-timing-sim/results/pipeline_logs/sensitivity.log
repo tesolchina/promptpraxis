@@ -1,0 +1,55 @@
+                   varied  value               policy  success_rate
+0   p_solved_from_testing   0.05            immediate         0.142
+1   p_solved_from_testing   0.05              delayed         0.074
+2   p_solved_from_testing   0.05                 none         0.096
+3   p_solved_from_testing   0.05  adaptive_transition         0.058
+4   p_solved_from_testing   0.05     adaptive_persist         0.088
+5   p_solved_from_testing   0.10            immediate         0.254
+6   p_solved_from_testing   0.10              delayed         0.132
+7   p_solved_from_testing   0.10                 none         0.154
+8   p_solved_from_testing   0.10  adaptive_transition         0.150
+9   p_solved_from_testing   0.10     adaptive_persist         0.170
+10  p_solved_from_testing   0.15            immediate         0.352
+11  p_solved_from_testing   0.15              delayed         0.176
+12  p_solved_from_testing   0.15                 none         0.222
+13  p_solved_from_testing   0.15  adaptive_transition         0.230
+14  p_solved_from_testing   0.15     adaptive_persist         0.224
+15  p_solved_from_testing   0.20            immediate         0.462
+16  p_solved_from_testing   0.20              delayed         0.254
+17  p_solved_from_testing   0.20                 none         0.278
+18  p_solved_from_testing   0.20  adaptive_transition         0.292
+19  p_solved_from_testing   0.20     adaptive_persist         0.260
+20  p_solved_from_testing   0.25            immediate         0.534
+21  p_solved_from_testing   0.25              delayed         0.306
+22  p_solved_from_testing   0.25                 none         0.338
+23  p_solved_from_testing   0.25  adaptive_transition         0.368
+24  p_solved_from_testing   0.25     adaptive_persist         0.302
+25         hint_help_mass   0.20            immediate         0.264
+26         hint_help_mass   0.20              delayed         0.176
+27         hint_help_mass   0.20                 none         0.218
+28         hint_help_mass   0.20  adaptive_transition         0.232
+29         hint_help_mass   0.20     adaptive_persist         0.222
+30         hint_help_mass   0.35            immediate         0.312
+31         hint_help_mass   0.35              delayed         0.180
+32         hint_help_mass   0.35                 none         0.216
+33         hint_help_mass   0.35  adaptive_transition         0.226
+34         hint_help_mass   0.35     adaptive_persist         0.220
+35         hint_help_mass   0.45            immediate         0.352
+36         hint_help_mass   0.45              delayed         0.176
+37         hint_help_mass   0.45                 none         0.222
+38         hint_help_mass   0.45  adaptive_transition         0.230
+39         hint_help_mass   0.45     adaptive_persist         0.224
+40         hint_help_mass   0.60            immediate         0.410
+41         hint_help_mass   0.60              delayed         0.190
+42         hint_help_mass   0.60                 none         0.220
+43         hint_help_mass   0.60  adaptive_transition         0.236
+44         hint_help_mass   0.60     adaptive_persist         0.230
+45         hint_help_mass   0.75            immediate         0.490
+46         hint_help_mass   0.75              delayed         0.190
+47         hint_help_mass   0.75                 none         0.226
+48         hint_help_mass   0.75  adaptive_transition         0.240
+49         hint_help_mass   0.75     adaptive_persist         0.218
+
+wrote results/sensitivity.csv and results/sensitivity.png
+
+--- stderr ---

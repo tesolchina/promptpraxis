@@ -1,0 +1,144 @@
+{
+  "note": "Fixed-pipeline pilot run. Hint effect and completion rate are explicit assumptions, not causal estimates; review scores are advisory, not a venue decision.",
+  "config": {
+    "seed": 42,
+    "n_students_simulate": 1000,
+    "n_students_sensitivity": 500,
+    "max_steps": 40,
+    "p_solved_from_testing": 0.15,
+    "hint_help_mass": 0.45,
+    "stages": [
+      "simulate",
+      "sensitivity",
+      "draft",
+      "review"
+    ],
+    "review_models_text": [
+      "deepseek-v3.2",
+      "claude-sonnet-5.5",
+      "claude-opus-5.5"
+    ],
+    "review_models_vlm": [
+      "claude-opus-5.5",
+      "claude-sonnet-5.5",
+      "claude-haiku-5.5"
+    ]
+  },
+  "started_at": "2026-12-25T03:21:12+0800",
+  "finished_at": "2026-12-25T03:25:16+0800",
+  "stages": [
+    {
+      "name": "simulate",
+      "cmd": [
+        "python3",
+        "simulate.py"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 21.12,
+      "artifacts": [
+        {
+          "path": "results/summary.csv",
+          "exists": true,
+          "bytes": 307
+        },
+        {
+          "path": "results/success_and_hints.png",
+          "exists": true,
+          "bytes": 56828
+        },
+        {
+          "path": "results/steps_box.png",
+          "exists": true,
+          "bytes": 33231
+        },
+        {
+          "path": "results/example_traces.json",
+          "exists": true,
+          "bytes": 3301
+        },
+        {
+          "path": "results/meta.json",
+          "exists": true,
+          "bytes": 198
+        }
+      ],
+      "missing": [],
+      "log_tail": "                        n  success_rate  ...  mean_hints  mean_struggle\npolicy                                   ...                           \nadaptive_persist     1000         0.221  ...       0.000         14.133\nadaptive_transition  1000         0.239  ...       0.820         13.843\ndelayed              1000         0.237  ...       0.616         14.027\nimmediate            1000         0.374  ...      11.565         11.565\nnone                 1000         0.226  ...       0.000         14.259\n\n[5 rows x 6 columns]\n\nwrote results/\n",
+      "error": null
+    },
+    {
+      "name": "sensitivity",
+      "cmd": [
+        "python3",
+        "sensitivity.py"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 95.47,
+      "artifacts": [
+        {
+          "path": "results/sensitivity.csv",
+          "exists": true,
+          "bytes": 2074
+        },
+        {
+          "path": "results/sensitivity.png",
+          "exists": true,
+          "bytes": 105952
+        }
+      ],
+      "missing": [],
+      "log_tail": "    hint_help_mass   0.45     adaptive_persist         0.224\n40         hint_help_mass   0.60            immediate         0.410\n41         hint_help_mass   0.60              delayed         0.190\n42         hint_help_mass   0.60                 none         0.220\n43         hint_help_mass   0.60  adaptive_transition         0.236\n44         hint_help_mass   0.60     adaptive_persist         0.230\n45         hint_help_mass   0.75            immediate         0.490\n46         hint_help_mass   0.75              delayed         0.190\n47         hint_help_mass   0.75                 none         0.226\n48         hint_help_mass   0.75  adaptive_transition         0.240\n49         hint_help_mass   0.75     adaptive_persist         0.218\n\nwrote results/sensitivity.csv and results/sensitivity.png\n",
+      "error": null
+    },
+    {
+      "name": "draft",
+      "cmd": null,
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "artifacts": [
+        {
+          "path": "REPORT_DRAFT.md",
+          "exists": true,
+          "bytes": 9211
+        }
+      ],
+      "missing": [],
+      "log_tail": "",
+      "error": null
+    },
+    {
+      "name": "review",
+      "cmd": [
+        "python3",
+        "ais-review/review_draft.py"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 127.57,
+      "artifacts": [
+        {
+          "path": "results/report_review.json",
+          "exists": true,
+          "bytes": 6226
+        },
+        {
+          "path": "results/report_vlm.json",
+          "exists": true,
+          "bytes": 1995
+        }
+      ],
+      "missing": [],
+      "log_tail": "ce\": \"4\",\n        \"Soundness\": \"2\",\n        \"Presentation\": \"4\",\n        \"Contribution\": \"2\"\n      }\n    },\n    \"claude-sonnet-5.5\": {\n      \"ok\": true,\n      \"parsed\": true,\n      \"verdict\": {\n        \"Overall\": 3,\n        \"Decision\": \"Reject\",\n        \"Confidence\": 4,\n        \"Soundness\": 2,\n        \"Presentation\": 3,\n        \"Contribution\": 1\n      }\n    },\n    \"claude-opus-5.5\": {\n      \"ok\": true,\n      \"parsed\": false,\n      \"verdict\": null\n    }\n  },\n  \"vlm\": {\n    \"success_and_hints.png\": {\n      \"claude-opus-5.5\": true,\n      \"claude-sonnet-5.5\": true,\n      \"claude-haiku-5.5\": true\n    },\n    \"sensitivity.png\": {\n      \"claude-opus-5.5\": true,\n      \"claude-sonnet-5.5\": true,\n      \"claude-haiku-5.5\": true\n    }\n  }\n}\n\nwrote results/report_review.json and results/report_vlm.json\n",
+      "error": null
+    }
+  ],
+  "overall": {
+    "ok": true,
+    "failed_stages": [],
+    "missing_artifacts": [],
+    "reason": "all stages exit 0 and required artifacts are present"
+  }
+}

@@ -1,0 +1,13 @@
+                        n  success_rate  ...  mean_hints  mean_struggle
+policy                                   ...                           
+adaptive_persist     1000         0.221  ...       0.000         14.133
+adaptive_transition  1000         0.239  ...       0.820         13.843
+delayed              1000         0.237  ...       0.616         14.027
+immediate            1000         0.374  ...      11.565         11.565
+none                 1000         0.226  ...       0.000         14.259
+
+[5 rows x 6 columns]
+
+wrote results/
+
+--- stderr ---

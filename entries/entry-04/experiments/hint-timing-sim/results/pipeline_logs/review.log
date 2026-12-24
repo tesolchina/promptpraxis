@@ -1,0 +1,49 @@
+{
+  "reviewer": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "parsed": true,
+      "verdict": {
+        "Overall": "3",
+        "Decision": "Reject",
+        "Confidence": "4",
+        "Soundness": "2",
+        "Presentation": "4",
+        "Contribution": "2"
+      }
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "parsed": true,
+      "verdict": {
+        "Overall": 3,
+        "Decision": "Reject",
+        "Confidence": 4,
+        "Soundness": 2,
+        "Presentation": 3,
+        "Contribution": 1
+      }
+    },
+    "claude-opus-5.5": {
+      "ok": true,
+      "parsed": false,
+      "verdict": null
+    }
+  },
+  "vlm": {
+    "success_and_hints.png": {
+      "claude-opus-5.5": true,
+      "claude-sonnet-5.5": true,
+      "claude-haiku-5.5": true
+    },
+    "sensitivity.png": {
+      "claude-opus-5.5": true,
+      "claude-sonnet-5.5": true,
+      "claude-haiku-5.5": true
+    }
+  }
+}
+
+wrote results/report_review.json and results/report_vlm.json
+
+--- stderr ---
