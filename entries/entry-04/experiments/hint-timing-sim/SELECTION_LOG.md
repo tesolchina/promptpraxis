@@ -61,6 +61,25 @@ confirmed overlap. This is a shallow check, not a literature review; S2 was
 unavailable (403). Ideas and verdicts: `results/ais_ideas.json`,
 `results/ais_novelty.json`.
 
+## Dual-model debate selection (24 Dec 2026)
+
+Two debaters plus a neutral judge were called through the OpenAI-compatible
+gateway (the Codex CLI was present but not logged in). Debater 1 `deepseek-v3.2`,
+Debater 2 `claude-sonnet-5.5`, Judge `claude-opus-5.5`. Flow: independent
+ranking, one rebuttal round each, then the judge picks one. Script
+`ais-ideation/debate_select.py`; transcript `results/debate_transcript.json`;
+verdict `results/selected_idea.json`.
+
+- Judge verdict (temperature 0.2): selected `adaptive_state_aware_hinting`;
+  runner-up `hint_quality_timing_interaction`; rejected
+  `differential_struggle_state_hinting`. Round 2 both debaters converged on the
+  adaptive idea; round 1 split.
+- Stability caveat: an exploratory run at temperature 0.7 returned a different
+  winner (`differential_struggle_state_hinting`). The verdict is advisory and
+  non-deterministic, not a settled decision.
+- **Status: awaiting Simon's authorization before experiment stage 1.** No idea
+  has been implemented in the simulator yet; the judge's pick is not final.
+
 ## Open assumptions to surface in any write-up
 
 - Transition sequences are observed sequences; no counterfactual hint condition
