@@ -38,6 +38,7 @@
   th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
   th{background:var(--bg);font-weight:700}
   .note{font-size:13.5px;color:var(--soft);margin-top:10px}
+  .tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;color:var(--ink)}
   .flag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15em .6em;border-radius:3px;margin-right:6px}
   .flag.human{background:#fde7e5;color:var(--human)}
   .flag.adv{background:#fdf3d7;color:#8a6d00}
@@ -184,6 +185,34 @@
     </div>
   </div>
 
+  <h2>Our slice in the repo · 仓库里能看到什么</h2>
+  <p class="zh">每一环对应的脚本和结果都在公开仓库里，可点开核对；页面数字与产物文件一一对应。</p>
+  <div class="pipe">
+    <div class="step">
+      <h3>1 · Idea &amp; selection</h3>
+      <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ideation scripts</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/selected_idea.json" target="_blank" rel="noopener">chosen idea</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/debate_transcript.json" target="_blank" rel="noopener">debate transcript</a></div>
+    </div>
+    <div class="step">
+      <h3>2 · Experiments</h3>
+      <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/simulate.py" target="_blank" rel="noopener">simulate.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/sensitivity.py" target="_blank" rel="noopener">sensitivity.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a></div>
+    </div>
+    <div class="step">
+      <h3>3 · Draft &amp; review</h3>
+      <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">report draft</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_review.json" target="_blank" rel="noopener">text review</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_vlm.json" target="_blank" rel="noopener">VLM check</a></div>
+    </div>
+  </div>
+  <p class="note">Fixed pipeline: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/pipeline/run_pipeline.py" target="_blank" rel="noopener">run_pipeline.py</a> · run record <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/pipeline_run.json" target="_blank" rel="noopener">pipeline_run.json</a> · full <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">repository folder</a>.</p>
+
+  <div class="tree">
+    <div><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">hint-timing-sim/</a> &nbsp;· our reproducible slice</div>
+    <div>├─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/README.md" target="_blank" rel="noopener">README.md</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/SELECTION_LOG.md" target="_blank" rel="noopener">SELECTION_LOG.md</a> — setup and decision log</div>
+    <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ais-ideation/</a> — idea generation, debate, judge pick</div>
+    <div>├─ simulate.py · sensitivity.py · eda_figure.py — simulation, sensitivity sweep, figures</div>
+    <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/results" target="_blank" rel="noopener">results/</a> — CSVs, figures, review/advisory JSON</div>
+    <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/pipeline" target="_blank" rel="noopener">pipeline/</a> — fixed orchestration script</div>
+    <div>└─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">REPORT_DRAFT.md</a> — internal draft, not for submission</div>
+  </div>
+
   <!-- ===== Module 1 ===== -->
   <h2>Module 1 · Looking at the data (<a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">EDA</a>) and finding an idea</h2>
   <p class="zh">EDA 就是先把数据翻一遍、看清里面有什么，再据此想研究问题。先读懂上游怎么选选题，再看我们怎么在公开数据上校准、生成并筛选想法。</p>
@@ -201,7 +230,7 @@
         <li><strong>EDA in plain words:</strong> before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
         <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
         <li>Three sandbox-scoped ideas generated; one <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> novelty query each — all <em>partial</em> (<a href="https://www.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar</a> returned 403, so the check is OpenAlex-only).</li>
-        <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
+        <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code> (<a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/selected_idea.json" target="_blank" rel="noopener">record</a>). The human then confirmed the choice before any prototype was built.</li>
       </ul>
     </div>
   </div>
@@ -242,15 +271,15 @@
 
   <div class="fig">
     <img src="assets/success_and_hints.png" alt="Success rate and per-student hint volume by policy">
-    <div class="cap">Success rate and per-student hint volume by policy.</div>
+    <div class="cap">Success rate and per-student hint volume by policy. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
   </div>
   <div class="fig">
     <img src="assets/steps_box.png" alt="Steps-to-completion box plot for completed sessions">
-    <div class="cap">Steps-to-completion box plot for completed sessions.</div>
+    <div class="cap">Steps-to-completion box plot for completed sessions. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
   </div>
   <div class="fig">
     <img src="assets/sensitivity.png" alt="Success rate across the two assumption grids">
-    <div class="cap">Success rate across the two assumption grids (P(solved from testing) and hint-help mass).</div>
+    <div class="cap">Success rate across the two assumption grids (P(solved from testing) and hint-help mass). Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a>.</div>
   </div>
 
   <!-- ===== Module 3 ===== -->
@@ -267,7 +296,7 @@
     <div class="panel">
       <div class="lbl">How we ran it</div>
       <ul>
-        <li>Internal report draft (marked not for submission); every number traced to committed CSVs.</li>
+        <li><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">Internal report draft</a> (marked not for submission); every number traced to committed CSVs.</li>
         <li>Text review: deepseek-v3.2 and sonnet-5.5 scored Reject; opus-5.5 returned content but its JSON did not parse, so it was not scored.</li>
         <li><a href="https://en.wikipedia.org/wiki/Vision-language_model" target="_blank" rel="noopener">VLM</a> check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
       </ul>
@@ -327,6 +356,7 @@
   <div class="footer">
     Reference: Lu, C. et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener"><em>Towards end-to-end automation of AI research</em></a>, Nature 651, 914–919.
     Upstream code: <a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">AI-Scientist v1</a> · <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">AI-Scientist v2</a>.
+    Our slice: <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">promptpraxis · Entry 04 folder</a>.
     This outline is a working draft for review by collaborators; figures and numbers come from the committed Entry 04 slice in the repository.
   </div>
 

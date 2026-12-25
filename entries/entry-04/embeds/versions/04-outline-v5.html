@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry 04 — Running an AI Scientist pipeline once: a human-in-the-loop walkthrough</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --soft:#5c6f83; --ieee:#006699; --line:#d9e6f2; --gold:#b35c00;
+    --teal:#1f8a70; --purple:#6d3fc4; --critic:#b54708; --bg:#f7fafc; --red:#b54708;
+    --auto:#4C78A8; --advisory:#F2CF5B; --human:#E45756;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,'PingFang SC','Noto Sans SC',sans-serif;font-size:16px;line-height:1.55}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 18px 48px}
+  .tag{display:inline-block;background:var(--ieee);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px}
+  h1{font-size:30px;line-height:1.25;margin:.5em 0 .3em}
+  h2{font-size:23px;line-height:1.25;margin:1.4em 0 .4em}
+  h3{font-size:16px;margin:0 0 8px}
+  .standfirst{color:var(--soft);margin:0 0 8px;font-size:17px}
+  .zh{color:var(--soft);font-size:14px;margin:0 0 18px}
+  a{color:var(--ieee)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+  .card h3{color:var(--ieee)}
+  .card ul{margin:0;padding-left:1.1em}
+  .card li{margin:.35em 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:#fff}
+  .panel.paper{background:#f3f8fc}
+  .panel .lbl{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ieee);margin-bottom:6px}
+  .panel ul{margin:0;padding-left:1.1em}
+  .panel li{margin:.4em 0}
+  .fig{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+  .fig img{width:100%;height:auto;display:block;border-radius:6px}
+  .fig .cap{font-size:13px;color:var(--soft);margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  th{background:var(--bg);font-weight:700}
+  .note{font-size:13.5px;color:var(--soft);margin-top:10px}
+  .flag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15em .6em;border-radius:3px;margin-right:6px}
+  .flag.human{background:#fde7e5;color:var(--human)}
+  .flag.adv{background:#fdf3d7;color:#8a6d00}
+  .flag.auto{background:#e6eff8;color:var(--auto)}
+  /* big-picture story */
+  .bigpic{margin:22px 0;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:linear-gradient(180deg,#f3f8fc,#fff)}
+  .bigpic h2{margin-top:0}
+  .bigpic .lead{font-size:16px;margin:0 0 6px}
+  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .story .s{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff}
+  .story .num{font-size:.72rem;font-weight:700;color:var(--ieee);letter-spacing:.08em;text-transform:uppercase}
+  .story h3{margin:4px 0 6px;font-size:15px}
+  .story p{margin:0;font-size:14px;color:var(--soft)}
+  /* pipeline bar */
+  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .pipe .step{border:1px solid var(--line);border-top:3px solid var(--ieee);border-radius:10px;padding:13px 15px;background:#fff}
+  .pipe .step h3{margin:0 0 4px}
+  .pipe .step .sub{font-size:13px;color:var(--soft)}
+  /* swimlane */
+  .lane{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+  .lane .lane-head{padding:11px 15px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
+  .lane .lane-head.ours{background:#fde7e5}
+  .lane .nodes{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px}
+  .node{border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.5px;background:#fff;min-width:120px;flex:1}
+  .node .n-lbl{font-weight:700;margin-bottom:2px}
+  .node .n-txt{color:var(--soft);font-size:12.5px}
+  .node.gate{border-left:3px solid var(--human)}
+  .node.adv{border-left:3px solid var(--advisory)}
+  .node.auto{border-left:3px solid var(--auto)}
+  details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--bg)}
+  summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"\25BE";position:absolute;right:16px;top:13px;color:var(--soft);transition:transform .15s ease}
+  details[open] summary::after{transform:rotate(180deg)}
+  details .body{padding:0 16px 14px}
+  details ul{margin:0;padding-left:1.1em}
+  details li{margin:.35em 0}
+  .cross{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:15px 18px;background:#fff}
+  .cross strong{color:var(--ieee)}
+  .footer{margin-top:28px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:760px){
+    .cards,.two,.pipe,.story{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">Prompt &amp; Praxis · Entry 04</span>
+  <h1>Running an AI Scientist pipeline once: a human-in-the-loop walkthrough</h1>
+  <p class="standfirst">A hands-on pass at the end-to-end automated research pipeline described in <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a>, run on a CPU sandbox and recorded as a transparent walkthrough — not a submission-ready paper.</p>
+  <p class="zh">本篇记录我们在沙箱里把「AI 自动研究」流程实跑了一遍；重点不是得出可投稿的结论，而是看清每一环跑了什么、人该留在哪些节点。</p>
+
+  <section class="bigpic">
+    <h2>Before we dive in · 从头讲起</h2>
+    <p class="lead">You do not need to have read the Nature paper to follow this entry. Here is the story up to our own run.</p>
+    <div class="story">
+      <div class="s">
+        <div class="num">Step 1 · 前情</div>
+        <h3>From reading to writing</h3>
+        <p>Earlier entries handed an <a href="https://en.wikipedia.org/wiki/AI_agent" target="_blank" rel="noopener">agent</a> — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
+      </div>
+      <div class="s">
+        <div class="num">Step 2 · 这篇文章想做什么</div>
+        <h3>An end-to-end automatic pipeline</h3>
+        <p><a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a> set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages. A notable breakthrough for a fully automatic route.</p>
+      </div>
+      <div class="s">
+        <div class="num">Step 3 · 我们这一遍</div>
+        <h3>We run a minimal pass ourselves</h3>
+        <p><a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">The code is public</a>. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
+      </div>
+    </div>
+    <p class="note">The pipeline splits into three modules we walk through below: <strong>choose the idea</strong> · <strong>run the experiments</strong> · <strong>write and review the paper</strong>.</p>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <h3>What this is</h3>
+      <ul>
+        <li>A rule-based simulator slice calibrated on the public TutorTrace dataset.</li>
+        <li>The full shape: idea → novelty check → prototype → sensitivity → draft → review.</li>
+        <li>Every number comes from committed, reproducible files.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it is not</h3>
+      <ul>
+        <li>Not a causal study of real learners; no human subjects.</li>
+        <li>Not a submission manuscript; no venue has been approached.</li>
+        <li>Not a full replication of the upstream compute setup.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The core question</h3>
+      <ul>
+        <li>The upstream system runs end-to-end, automatically — a real breakthrough.</li>
+        <li>In practice, a paper cannot responsibly be produced with no human involvement at all.</li>
+        <li>Where should a person stay in the loop, and how does that improve the result?</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Inside the upstream system · 上游代码长什么样</h2>
+  <p class="zh">原文没展开的细节，我们对着公开代码补上：代码怎么串起来、用什么数据、最后跑出了什么论文。</p>
+  <div class="two">
+    <div class="panel">
+      <div class="lbl">Code flow · 代码流程</div>
+      <ul>
+        <li><strong>v1 (template-based):</strong> generate ideas → novelty check → experiment loop (edit code, run, feed results back) → writeup → review. Scripts in <code>ai_scientist/</code>, entry <code>launch_scientist.py</code>.</li>
+        <li><strong>v2 (template-free):</strong> a topic Markdown → ideation → an AgentManager best-first tree search across four stages → plotting → writeup → text review + VLM figure review. Built on the <a href="https://github.com/WecoAI/aideml" target="_blank" rel="noopener">AIDE</a> project.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl">Data and EDA · 数据与探查</div>
+      <ul>
+        <li>Neither version has a separate front-loaded EDA step; data inspection happens inside experiment nodes (run code, plot, critique), not as a standalone look-at-the-data stage.</li>
+        <li>v1 works inside a human-authored scaffold with small character-level text sets prepared by the template. v2 takes a broad topic description plus an optional dataset reference.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="lbl">What it produced · 跑出的论文</div>
+    <ul>
+      <li><strong>v1 sample papers:</strong> ten generated manuscripts ship in the repo, all ML / neural-network directions — diffusion generative models, grokking, transformer training, character-level language models.</li>
+      <li><strong>v2 peer-reviewed outcome:</strong> three fully autonomous manuscripts went to the ICLR 2025 workshop <em>I Can't Believe It's Not Better (ICBINB)</em>; one passed — <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>, a negative result, average reviewer score 6.33, above the acceptance threshold. <a href="https://sakana.ai/ai-scientist-first-publication/" target="_blank" rel="noopener">Announcement</a> · <a href="https://arxiv.org/abs/2504.08066" target="_blank" rel="noopener">v2 technical report</a>.</li>
+    </ul>
+  </div>
+
+  <h2>Pipeline at a glance · 三个模块</h2>
+  <p class="zh">按代码库组织成三块：先找想法，再做实验，最后写稿与评审。</p>
+  <div class="pipe">
+    <div class="step">
+      <h3>1 · Look at the data, then pick an idea</h3>
+      <div class="sub"><a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">EDA (exploratory data analysis)</a>: inspect what the data shows, then generate, check and select an idea.</div>
+    </div>
+    <div class="step">
+      <h3>2 · Running the experiments</h3>
+      <div class="sub">Five hint-timing policies, base run, one-factor sensitivity sweep, fixed pipeline.</div>
+    </div>
+    <div class="step">
+      <h3>3 · Writing &amp; reviewing</h3>
+      <div class="sub">Internal report draft, automated text review, VLM figure check, advisory traces.</div>
+    </div>
+  </div>
+
+  <!-- ===== Module 1 ===== -->
+  <h2>Module 1 · Looking at the data (<a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">EDA</a>) and finding an idea</h2>
+  <p class="zh">EDA 就是先把数据翻一遍、看清里面有什么，再据此想研究问题。先读懂上游怎么选选题，再看我们怎么在公开数据上校准、生成并筛选想法。</p>
+  <div class="two">
+    <div class="panel paper">
+      <div class="lbl">What the paper says</div>
+      <ul>
+        <li>Phase 1: generate research ideas with reasoning, motivation and a proposed plan, then filter against the literature.</li>
+        <li>The paper has no separate "look at the data first" step (what we call EDA); data inspection happens inside experiment nodes.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl">How we ran it</div>
+      <ul>
+        <li><strong>EDA in plain words:</strong> before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
+        <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
+        <li>Three sandbox-scoped ideas generated; one <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> novelty query each — all <em>partial</em> (<a href="https://www.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar</a> returned 403, so the check is OpenAlex-only).</li>
+        <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fig">
+    <img src="assets/eda_overview.png" alt="Data overview: state share, transition probabilities, dwell time">
+    <div class="cap">State share, row-normalized transition probabilities, and dwell-time median/IQR, derived from the TutorTrace sequences. Raw 213&nbsp;MB telemetry is not committed.</div>
+  </div>
+
+  <!-- ===== Module 2 ===== -->
+  <h2>Module 2 · Running the experiments</h2>
+  <p class="zh">把选题落成五个提示时机策略，跑基础对比与敏感性扫描，再用固定管道串起。</p>
+  <div class="two">
+    <div class="panel paper">
+      <div class="lbl">What the paper says</div>
+      <ul>
+        <li>Phase 2: a tree-based experimentation manager runs four stages — prototype, tuning, main agenda, ablation — with an <a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener">LLM</a> evaluator picking the best leaf to seed the next stage.</li>
+        <li>Our slice reaches only the Stage-1 prototype plus a one-factor sensitivity sweep; tuning, ablation and tree search are not started.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl">How we ran it</div>
+      <ul>
+        <li>Five policies: immediate, delayed, none, adaptive_transition, adaptive_persist. Config: N=1000/policy, seed 42, 40-step cap, explicit assumption parameters.</li>
+        <li>Fixed pipeline chains simulate → sensitivity → draft check → review; completion is decided by rules (exit code + required artifacts present), not by a model call.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Policy</th><th>Success rate</th><th>Mean steps</th><th>Mean hints</th><th>Mean struggle segments</th></tr>
+    <tr><td>immediate</td><td>0.374</td><td>32.054</td><td>11.565</td><td>11.565</td></tr>
+    <tr><td>adaptive_transition</td><td>0.239</td><td>34.923</td><td>0.820</td><td>13.843</td></tr>
+    <tr><td>delayed</td><td>0.237</td><td>35.133</td><td>0.616</td><td>14.027</td></tr>
+    <tr><td>adaptive_persist</td><td>0.221</td><td>35.321</td><td>0.000</td><td>14.133</td></tr>
+    <tr><td>none</td><td>0.226</td><td>35.495</td><td>0.000</td><td>14.259</td></tr>
+  </table>
+  <p class="note">This model only, not a pedagogical claim. <code>adaptive_persist</code> never fires: the calibrated chain has no same-state self-transition, so it collapses to <code>none</code>. The sensitivity sweep shows immediate ranks first across the whole grid; <code>adaptive_transition</code> edges delayed on most settings but reverses at the lowest solved-probability level, and the N=500 margin is not a robust dominance claim.</p>
+
+  <div class="fig">
+    <img src="assets/success_and_hints.png" alt="Success rate and per-student hint volume by policy">
+    <div class="cap">Success rate and per-student hint volume by policy.</div>
+  </div>
+  <div class="fig">
+    <img src="assets/steps_box.png" alt="Steps-to-completion box plot for completed sessions">
+    <div class="cap">Steps-to-completion box plot for completed sessions.</div>
+  </div>
+  <div class="fig">
+    <img src="assets/sensitivity.png" alt="Success rate across the two assumption grids">
+    <div class="cap">Success rate across the two assumption grids (P(solved from testing) and hint-help mass).</div>
+  </div>
+
+  <!-- ===== Module 3 ===== -->
+  <h2>Module 3 · Writing and reviewing</h2>
+  <p class="zh">写一份内部报告草稿，再跑自动文本评审与看图评审；模型意见只作参考。</p>
+  <div class="two">
+    <div class="panel paper">
+      <div class="lbl">What the paper says</div>
+      <ul>
+        <li>Phase 3: aggregate results and figures, produce a conference-style draft with reflection cycles, linter and <a href="https://en.wikipedia.org/wiki/Vision-language_model" target="_blank" rel="noopener">VLM</a> figure review.</li>
+        <li>Phase 4: an automated reviewer scores soundness, presentation and contribution and returns accept/reject.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl">How we ran it</div>
+      <ul>
+        <li>Internal report draft (marked not for submission); every number traced to committed CSVs.</li>
+        <li>Text review: deepseek-v3.2 and sonnet-5.5 scored Reject; opus-5.5 returned content but its JSON did not parse, so it was not scored.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Vision-language_model" target="_blank" rel="noopener">VLM</a> check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Reviewer scores are advisory model outputs, not a venue decision. No real manuscript was reviewed; the draft is an internal report, not a submission manuscript.</p>
+
+  <!-- ===== HITL comparison ===== -->
+  <h2>Where the person stays in the loop · 人留在哪些节点</h2>
+  <p class="zh">上游把人放在开跑前和跑完后；我们在选题确认与分叉拍板两个节点保留人工把关，环内仍交给固定管道。</p>
+
+  <div class="lane">
+    <div class="lane-head">Upstream (Nature): end-to-end automatic</div>
+    <div class="nodes">
+      <div class="node gate"><div class="n-lbl">Setup, before the run</div><div class="n-txt">Human picks subfield/scaffold, model, idea, metric, stage order.</div></div>
+      <div class="node auto"><div class="n-lbl">Ideation → experiment</div><div class="n-txt">Fixed control flow; auto-confirming IO; structured evaluators advance the loop.</div></div>
+      <div class="node auto"><div class="n-lbl">Write-up → review</div><div class="n-txt">Draft, linter, VLM review run automatically; hard caps replace questions.</div></div>
+      <div class="node gate"><div class="n-lbl">After the run</div><div class="n-txt">Human reads the final manuscript and review.</div></div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="lane-head ours">Our slice: human-in-the-loop version</div>
+    <div class="nodes">
+      <div class="node gate"><div class="n-lbl">Direction &amp; selection</div><div class="n-txt">Model debate + judge advise; human confirms the chosen idea before prototyping.</div></div>
+      <div class="node adv"><div class="n-lbl">Model advisories</div><div class="n-txt">A/B fork, framing and decision calls solicit model advice; the human keeps the final call.</div></div>
+      <div class="node auto"><div class="n-lbl">Inside the loop</div><div class="n-txt">Fixed pipeline runs simulation, sensitivity, draft check, review; completion by rule.</div></div>
+      <div class="node gate"><div class="n-lbl">Forks &amp; read-out</div><div class="n-txt">Draft gaps, venue, experiment depth, Fork B or a fresh idea return to the human.</div></div>
+    </div>
+  </div>
+
+  <p class="note">
+    <span class="flag human">human gate</span> decision confirmed by a person
+    <span class="flag adv">model advisory</span> model recommends, human decides
+    <span class="flag auto">automatic</span> handled by the fixed pipeline
+  </p>
+
+  <details>
+    <summary>Limits and boundaries · 局限与边界</summary>
+    <div class="body">
+      <ul>
+        <li>Rule-based simulator with explicit assumption parameters; hint effect and completion are assumptions, not causal estimates.</li>
+        <li>No real subjects, no wet-lab work, no trained neural model; CPU-only sandbox.</li>
+        <li>No Fork B autonomous agent loop or tree search; this is a fixed-policy slice.</li>
+        <li>Novelty check is <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>-only (S2 key returns 403).</li>
+        <li>The pipeline draft stage checks that an existing draft exists; it does not yet generate a draft from results.</li>
+        <li>Reviewer parse failures and the sonnet VLM empty-body path are recorded degradations, not hidden.</li>
+        <li>No submission or contact with any organiser has been made; any venue step needs explicit human authorisation first.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="cross">
+    <strong>For the next entry · 为下一篇铺垫：</strong> which nodes can safely stay automatic, which must keep a human gate, and what form that human involvement should take (confirm, calibrate, decide, review) to make the pipeline produce better work — that is the open question this walkthrough sets up.
+  </div>
+
+  <div class="footer">
+    Reference: Lu, C. et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener"><em>Towards end-to-end automation of AI research</em></a>, Nature 651, 914–919.
+    Upstream code: <a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">AI-Scientist v1</a> · <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">AI-Scientist v2</a>.
+    This outline is a working draft for review by collaborators; figures and numbers come from the committed Entry 04 slice in the repository.
+  </div>
+
+</div>
+</body>
+</html>
