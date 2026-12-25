@@ -83,3 +83,22 @@ training, character-level LM).
   the orchestrating system itself is CPU + API calls. Our slice is a CPU-computable
   simulation and does not replicate upstream results.
 - Output-paper titles and scores above are upstream outcomes, not claims about our slice.
+
+## Third-party Gemini-generated v2 explorer (read 25 Dec 2026)
+
+- Shared conversation: "AI Scientist Explorer", https://share.gemini.google/NMIZOF7TeIP5 (redirects to
+  gemini.google.com/share/3eaefb93f346a4c6a620545331082872). Created 24 Dec 2026, published 25 Dec 2026.
+- Prompt asked Gemini to review the public SakanaAI/AI-Scientist-v2 repo and produce a single-file
+  interactive HTML that visualizes module structure and how the modules work together.
+- What the explorer reportedly contains (per the Gemini chat body, not independently audited):
+  - horizontal cyclical architecture flow with animated data-packet pulses;
+  - a four-stage Best-First Tree Search (BFTS) simulator with play/step/reset/speed controls;
+  - a live node inspector drawer; a repository map with file paths; Code/Preview tabs.
+  - A second round fixed simulation controls and text overlap (1260x560 SVG viewBox, pill edge labels).
+- Boundary: this is a third-party generated aid. Its module labels and flow are NOT part of our own
+  audit. The verified upstream facts in this note come from the cloned code, the upstream README and
+  official announcements. The explorer link is attached to the blog outline only as an external
+  visual aid; do not cite its labels as verified upstream facts.
+- Note: the share page loads in the built-in browser without an account; from the VM the direct
+  gemini.google.com connection timed out (network reachability), so content was read from the
+  built-in browser session, not the VM HTTP fetch.
