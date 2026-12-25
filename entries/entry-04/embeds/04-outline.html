@@ -88,7 +88,7 @@
 
   <span class="tag">Prompt &amp; Praxis · Entry 04</span>
   <h1>Running an AI Scientist pipeline once: a human-in-the-loop walkthrough</h1>
-  <p class="standfirst">A hands-on pass at the end-to-end automated research pipeline described in Lu et al. (2026), run on a CPU sandbox and recorded as a transparent walkthrough — not a submission-ready paper.</p>
+  <p class="standfirst">A hands-on pass at the end-to-end automated research pipeline described in <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a>, run on a CPU sandbox and recorded as a transparent walkthrough — not a submission-ready paper.</p>
   <p class="zh">本篇记录我们在沙箱里把「AI 自动研究」流程实跑了一遍；重点不是得出可投稿的结论，而是看清每一环跑了什么、人该留在哪些节点。</p>
 
   <section class="bigpic">
@@ -98,17 +98,17 @@
       <div class="s">
         <div class="num">Step 1 · 前情</div>
         <h3>From reading to writing</h3>
-        <p>Earlier entries handed an agent — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
+        <p>Earlier entries handed an <a href="https://en.wikipedia.org/wiki/AI_agent" target="_blank" rel="noopener">agent</a> — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
       </div>
       <div class="s">
         <div class="num">Step 2 · 这篇文章想做什么</div>
         <h3>An end-to-end automatic pipeline</h3>
-        <p>Lu et al. (2026) set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages. A notable breakthrough for a fully automatic route.</p>
+        <p><a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a> set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages. A notable breakthrough for a fully automatic route.</p>
       </div>
       <div class="s">
         <div class="num">Step 3 · 我们这一遍</div>
         <h3>We run a minimal pass ourselves</h3>
-        <p>The code is public. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
+        <p><a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">The code is public</a>. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
       </div>
     </div>
     <p class="note">The pipeline splits into three modules we walk through below: <strong>choose the idea</strong> · <strong>run the experiments</strong> · <strong>write and review the paper</strong>.</p>
@@ -146,7 +146,7 @@
   <div class="pipe">
     <div class="step">
       <h3>1 · Look at the data, then pick an idea</h3>
-      <div class="sub">EDA (exploratory data analysis): inspect what the data shows, then generate, check and select an idea.</div>
+      <div class="sub"><a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">EDA (exploratory data analysis)</a>: inspect what the data shows, then generate, check and select an idea.</div>
     </div>
     <div class="step">
       <h3>2 · Running the experiments</h3>
@@ -159,7 +159,7 @@
   </div>
 
   <!-- ===== Module 1 ===== -->
-  <h2>Module 1 · Looking at the data (EDA) and finding an idea</h2>
+  <h2>Module 1 · Looking at the data (<a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">EDA</a>) and finding an idea</h2>
   <p class="zh">EDA 就是先把数据翻一遍、看清里面有什么，再据此想研究问题。先读懂上游怎么选选题，再看我们怎么在公开数据上校准、生成并筛选想法。</p>
   <div class="two">
     <div class="panel paper">
@@ -174,7 +174,7 @@
       <ul>
         <li><strong>EDA in plain words:</strong> before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
         <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
-        <li>Three sandbox-scoped ideas generated; one OpenAlex novelty query each — all <em>partial</em> (Semantic Scholar returned 403, so the check is OpenAlex-only).</li>
+        <li>Three sandbox-scoped ideas generated; one <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> novelty query each — all <em>partial</em> (<a href="https://www.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar</a> returned 403, so the check is OpenAlex-only).</li>
         <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
       </ul>
     </div>
@@ -191,7 +191,7 @@
     <div class="panel paper">
       <div class="lbl">What the paper says</div>
       <ul>
-        <li>Phase 2: a tree-based experimentation manager runs four stages — prototype, tuning, main agenda, ablation — with an LLM evaluator picking the best leaf to seed the next stage.</li>
+        <li>Phase 2: a tree-based experimentation manager runs four stages — prototype, tuning, main agenda, ablation — with an <a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener">LLM</a> evaluator picking the best leaf to seed the next stage.</li>
         <li>Our slice reaches only the Stage-1 prototype plus a one-factor sensitivity sweep; tuning, ablation and tree search are not started.</li>
       </ul>
     </div>
@@ -234,7 +234,7 @@
     <div class="panel paper">
       <div class="lbl">What the paper says</div>
       <ul>
-        <li>Phase 3: aggregate results and figures, produce a conference-style draft with reflection cycles, linter and VLM figure review.</li>
+        <li>Phase 3: aggregate results and figures, produce a conference-style draft with reflection cycles, linter and <a href="https://en.wikipedia.org/wiki/Vision-language_model" target="_blank" rel="noopener">VLM</a> figure review.</li>
         <li>Phase 4: an automated reviewer scores soundness, presentation and contribution and returns accept/reject.</li>
       </ul>
     </div>
@@ -243,7 +243,7 @@
       <ul>
         <li>Internal report draft (marked not for submission); every number traced to committed CSVs.</li>
         <li>Text review: deepseek-v3.2 and sonnet-5.5 scored Reject; opus-5.5 returned content but its JSON did not parse, so it was not scored.</li>
-        <li>VLM check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
+        <li><a href="https://en.wikipedia.org/wiki/Vision-language_model" target="_blank" rel="noopener">VLM</a> check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
       </ul>
     </div>
   </div>
@@ -286,7 +286,7 @@
         <li>Rule-based simulator with explicit assumption parameters; hint effect and completion are assumptions, not causal estimates.</li>
         <li>No real subjects, no wet-lab work, no trained neural model; CPU-only sandbox.</li>
         <li>No Fork B autonomous agent loop or tree search; this is a fixed-policy slice.</li>
-        <li>Novelty check is OpenAlex-only (S2 key returns 403).</li>
+        <li>Novelty check is <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>-only (S2 key returns 403).</li>
         <li>The pipeline draft stage checks that an existing draft exists; it does not yet generate a draft from results.</li>
         <li>Reviewer parse failures and the sonnet VLM empty-body path are recorded degradations, not hidden.</li>
         <li>No submission or contact with any organiser has been made; any venue step needs explicit human authorisation first.</li>
@@ -299,7 +299,8 @@
   </div>
 
   <div class="footer">
-    Reference: Lu, C. et al. (2026), <em>Towards end-to-end automation of AI research</em>, Nature 651, 914–919.
+    Reference: Lu, C. et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener"><em>Towards end-to-end automation of AI research</em></a>, Nature 651, 914–919.
+    Upstream code: <a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">AI-Scientist v1</a> · <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">AI-Scientist v2</a>.
     This outline is a working draft for review by collaborators; figures and numbers come from the committed Entry 04 slice in the repository.
   </div>
 
