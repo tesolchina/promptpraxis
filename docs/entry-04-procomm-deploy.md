@@ -129,26 +129,44 @@ POST /wp-json/wp/v2/pages
   "content": "<the 05 wrapper HTML above>" }
 ```
 
-## Static deploy route (Mac only — VM has no workbench CLI / SSH)
+## Static deploy route — ECS corgent box (recon 26 Dec; RunCommand channel works)
 
-1. Confirm `04-embed.html`, `05-embed.html` and `assets/banner-b2.png` are in the mirror repo.
-2. Upload each to the box (same route as Entry 03):
-   ```
-   ~/bin/workbench upload 04-embed.html /var/www/blog.ieee/ieee/ \
-     -i i-7xv0wk4kg9cuan9m8is6 -r cn-guangzhou -f
-   ~/bin/workbench upload 05-embed.html /var/www/blog.ieee/ieee/ \
-     -i i-7xv0wk4kg9cuan9m8is6 -r cn-guangzhou -f
-   ```
-   (Confirm the current docroot against the live 03 embed before uploading.)
-3. Verify: `curl -s https://workshops.aitutor.ink/blog-ieee/04-embed.html?v=1` and
-   `05-embed.html?v=1` return the gate, MD5 matches local.
-4. Commit the mirror repo so the next rebuild keeps the files.
+The embeds are **static files served by nginx on the corgent box**; they do NOT go
+through WordPress. The WP wrapper only holds the iframe pointing here.
+
+| Item | Value (verified on the box) |
+|---|---|
+| Instance | `i-7xv0wk4kg9cuan9m8is6` (`corgent`, 8.163.64.139, cn-guangzhou) |
+| nginx alias | `location /blog-ieee/ { alias /var/www/blog.ieee/ieee/; }` (`/etc/nginx/conf.d/workshops.conf`) |
+| Docroot | `/var/www/blog.ieee/ieee/` |
+| Per-file backup dir | `/var/www/blog.ieee/backup/` (existing; back up before overwrite) |
+| Access channel | Aliyun Cloud Assistant `ecs RunCommand` (root, agent) — SSH publickey still denied; `workbench` CLI absent on VM. `default` aliyun CLI AK valid in cn-guangzhou. |
+
+Box state: `git/curl/wget` present; `/var/www/blog.ieee/ieee/` is **not** a git repo;
+no GitHub credential, no ossutil on the box; private GitHub raw not anonymously reachable;
+OSS endpoint `oss-cn-guangzhou.aliyuncs.com` reachable (403 anon).
+
+Candidate file transfer (needs Simon's go before writing to the box):
+1. **OSS temporary staging (preferred):** VM uploads `04-embed.html`, `05-embed.html`, and
+   the updated `01/02/03-embed.html` to a temp object in an existing cn-guangzhou bucket,
+   take a signed URL, then `RunCommand` backs up current files to `backup/`, `wget`s the new
+   ones into the docroot, verifies MD5; delete temp objects after.
+2. **base64 inline:** small files only; check `CommandContent` size limit first.
+3. **Private repo clone on box:** needs a temporary GitHub token on a shared root box — not preferred.
+
+Verify after upload:
+- `curl -s https://workshops.aitutor.ink/blog-ieee/04-embed.html?v=1` and
+  `05-embed.html?v=1` return the gate; MD5 matches the local mirror.
+- Existing 01/02/03 TOC now lists Entry 4 and Entry 5.
+- Commit the mirror repo so the next rebuild keeps the files.
 
 ## Blockers on this VM
 
-- No procomm browser cookie / REST nonce; WP writes return 401 or a WAF block page.
-- No `workbench` CLI; SSH publickey denied for the box.
-- Cloudflare challenges the VM IP on public REST after a call or two.
+- WP wrapper writes: no procomm browser cookie / REST nonce; WP writes return 401 or a WAF
+  block page. This part still needs the logged-in browser (cookie value + nonce hand-off).
+- ECS static: SSH publickey denied and no `workbench` CLI, but Cloud Assistant `RunCommand`
+  works; the remaining open step is the file-transfer route (OSS staging vs base64), pending go.
+- Cloudflare challenges the VM IP on public WP REST after a call or two.
 
 ## Not done (pending Simon's explicit go)
 
