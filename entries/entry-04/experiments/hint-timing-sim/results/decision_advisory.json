@@ -1,0 +1,131 @@
+{
+  "note": "Advisory input for the open Entry 04 forks; model outputs are advisory, the decisions stay with Simon.",
+  "context": "CPU-only sandbox; rule-based Markov tutor simulator already built; pilot walks the end-to-end shape, not a submission paper.",
+  "advisors": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommended_overall": "Finish this slice as a well-documented internal/blog experiment, then use the lessons to design a fresh, more robust project.",
+        "target_position": "BLOG_INTERNAL",
+        "next_actions": [
+          "Fill the report-draft gaps: define success metrics, explain HINT_HELP_MASS mechanics, justify MAX_STEPS=40, and add multi-seed runs with confidence intervals.",
+          "Run a multi-seed sensitivity sweep (e.g., 5 seeds) to quantify uncertainty and check if the P_SOLVED_FROM_TESTING=0.05 reversal is stable.",
+          "Diagnose and optionally repair the adaptive_persist policy (e.g., adjust the state-transition logic so it can fire) as a simple rule fix.",
+          "Finalize the internal report/blog post with clear assumption disclaimers and the above results.",
+          "Document lessons learned about hint-timing policies and simulator calibration for future projects."
+        ],
+        "experiment_deepen": {
+          "do_now": [
+            "Multi-seed runs with confidence intervals",
+            "Diagnose/fix adaptive_persist (rule adjustment)",
+            "Larger sensitivity sample (e.g., N=1000 per cell) if CPU-time allows",
+            "Ablation: test removing HINT_HELP_MASS to see effect on policy rankings"
+          ],
+          "defer": [
+            "Real counterfactual control (requires human subjects or validated sim)",
+            "LLM-as-student training (requires GPU/model training)",
+            "Full autonomous agent loop (out of scope for this slice)"
+          ],
+          "out_of_scope": [
+            "GPU-based neural model training",
+            "Real human subject data collection",
+            "Wet-lab or real-world deployment",
+            "Novelty check beyond OpenAlex (S2 403 error blocks)"
+          ]
+        },
+        "fork_b": "NOT_YET",
+        "venue": "HOLD",
+        "rationale": [
+          "Current evidence is simulation-based with small margins and known gaps; the framing advisory already returned NEITHER_YET for education/ML tracks.",
+          "The adaptive_persist bug and single-seed sensitivity limit credibility for submission.",
+          "Blog/internal finish provides a clean, reproducible demo of the pipeline without overclaiming.",
+          "Fork B (agentic tree-search) is a major new system; it should wait for a fresh project with clearer research questions.",
+          "CPU sandbox constraints rule out GPU/real-subject extensions, so deepening should focus on statistical robustness and rule fixes."
+        ],
+        "what_not_to_do": [
+          "Do NOT submit to a venue now\u2014the NEITHER_YET advisory and simulation assumptions are too weak.",
+          "Do NOT build Fork B agentic manager within this slice\u2014it's a separate project.",
+          "Do NOT treat HINT_HELP_MASS or P_SOLVED_FROM_TESTING as causal estimates in writing.",
+          "Do NOT run real human trials or GPU training in this CPU-only sandbox.",
+          "Do NOT invest in novelty checks beyond OpenAlex while S2 access is broken."
+        ],
+        "confidence": 4,
+        "caveats": [
+          "All results are simulated; hint effectiveness is an assumption, not an empirical finding.",
+          "The review Reject is a model advisory score, not a real rejection, but it signals low readiness.",
+          "Margin reversals at P_SOLVED_FROM_TESTING=0.05 may be noise without multi-seed validation.",
+          "Without GPU or real subjects, any submission would be limited to methods/ simulation papers.",
+          "The blog/internal path assumes no need for venue impact; if Simon needs a publication, a fresh idea is better."
+        ]
+      },
+      "raw": "```json\n{\n  \"recommended_overall\": \"Finish this slice as a well-documented internal/blog experiment, then use the lessons to design a fresh, more robust project.\",\n  \"target_position\": \"BLOG_INTERNAL\",\n  \"next_actions\": [\n    \"Fill the report-draft gaps: define success metrics, explain HINT_HELP_MASS mechanics, justify MAX_STEPS=40, and add multi-seed runs with confidence intervals.\",\n    \"Run a multi-seed sensitivity sweep (e.g., 5 seeds) to quantify uncertainty and check if the P_SOLVED_FROM_TESTING=0.05 reversal is stable.\",\n    \"Diagnose and optionally repair the adaptive_persist policy (e.g., adjust the state-transition logic so it can fire) as a simple rule fix.\",\n    \"Finalize the internal report/blog post with clear assumption disclaimers and the above results.\",\n    \"Document lessons learned about hint-timing policies and simulator calibration for future projects.\"\n  ],\n  \"experiment_deepen\": {\n    \"do_now\": [\n      \"Multi-seed runs with confidence intervals\",\n      \"Diagnose/fix adaptive_persist (rule adjustment)\",\n      \"Larger sensitivity sample (e.g., N=1000 per cell) if CPU-time allows\",\n      \"Ablation: test removing HINT_HELP_MASS to see effect on policy rankings\"\n ",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommended_overall": "Finish this slice as a transparent internal/blog experiment with explicit simulation assumptions and reproducible CPU-only metrics, fill the report gaps and cheap uncertainty/ablation checks first, then reassess Fork B and venue only after the slice is settled.",
+        "target_position": "BLOG_INTERNAL",
+        "next_actions": [
+          "Lock the target as BLOG_INTERNAL and state explicitly that this is a simulated-tutor pilot, not a submission-ready reproduction or causal study.",
+          "Fill the report-draft gaps before adding new scope: define success, explain how HINT_HELP_MASS shifts transitions, justify the MAX_STEPS=40 cap, add confidence intervals/multi-seed reporting, and specify the delayed cross-state trigger.",
+          "Run cheap CPU-only robustness checks: multi-seed runs with uncertainty intervals, a larger sensitivity sample, and ablations of the five hint-timing policies and key assumption parameters.",
+          "Diagnose adaptive_persist non-firing as a structural property of the calibrated chain; document it, and if useful run a clearly labeled sensitivity variant with a justified same-state self-transition rather than forcing it to fire.",
+          "Update the internal report and reproducibility notes with assumptions, metrics, limitations, and the OpenAlex-only novelty-check limitation.",
+          "After the slice is settled, decide whether a v2-style agentic tree-search manager is worth starting; hold venue/framing decisions until evidence strengthens."
+        ],
+        "experiment_deepen": {
+          "do_now": [
+            "Multi-seed runs with confidence intervals or uncertainty summaries for the existing grid.",
+            "Ablation of hint-timing policies and key assumption parameters, keeping HINT_HELP_MASS, P_SOLVED_FROM_TESTING, MAX_STEPS, N_STUDENTS, and SEED labeled as assumptions.",
+            "Larger sensitivity sample to check whether small N=500 margins persist.",
+            "Document and, if justified, sensitivity-test the adaptive_persist non-firing mechanism.",
+            "Clarify and test the delayed cross-state trigger definition within the simulator."
+          ],
+          "defer": [
+            "Any expansion that implies a submission-ready causal or generalization claim.",
+            "Additional novelty/framing pushes until the internal slice and report gaps are settled.",
+            "Fork B agentic tree-search manager until after the slice settles."
+          ],
+          "out_of_scope": [
+            "Real counterfactual learners or real human-subject experiments.",
+            "LLM-as-student training or any trained neural model.",
+            "Autonomous agent loop or full upstream end-to-end pipeline reproduction.",
+            "GPU-dependent work or extra infrastructure beyond the CPU sandbox and gateway LLM calls."
+          ]
+        },
+        "fork_b": "AFTER_SLICE",
+        "venue": "HOLD",
+        "rationale": [
+          "The fixed facts already show the current evidence does not meet the bar for either the education track or the ML/agent track, so SUBMISSION_READY is not supported.",
+          "The review Reject is only a model advisory score, not a venue decision, but it reinforces that the slice should be treated as internal/blog material for now.",
+          "The known results are simulation assumptions, not causal estimates, and sensitivity margins are small; the report gaps and uncertainty checks should be closed before expanding scope.",
+          "adaptive_persist never fires in the calibrated chain, so it should be documented or sensitivity-tested rather than treated as a working policy result.",
+          "Fork B is a larger build and should not displace finishing the current slice; venue/framing should wait until evidence strengthens."
+        ],
+        "what_not_to_do": [
+          "Do not push this slice toward a submission-ready paper or lock a conference now.",
+          "Do not treat the advisory Reject or NEITHER_YET framing as a venue decision, and do not claim venue readiness.",
+          "Do not present immediate hinting, adaptive_transition, or any parameter effect as causal.",
+          "Do not build the Fork B agentic tree-search manager now.",
+          "Do not add real counterfactual learners, LLM-as-student training, autonomous agent loops, GPU assumptions, real subjects, wet-lab data, or trained models.",
+          "Do not force adaptive_persist to fire by silently changing the calibrated chain; any variant must be labeled as a sensitivity assumption.",
+          "Do not overstate novelty coverage beyond the OpenAlex-only check."
+        ],
+        "confidence": 4,
+        "caveats": [
+          "This is advisory for Simon's decision and does not start any experiment, build, or submission.",
+          "All hint-effectiveness and completion findings are explicit simulation assumptions, not causal claims.",
+          "The review Reject is a model advisory score, not a venue decision.",
+          "Novelty checking is limited to OpenAlex because the S2 key returns 403.",
+          "Small sensitivity margins and the non-firing adaptive_persist policy limit how strongly any result should be framed.",
+          "No GPU, real subjects, wet-lab data, trained neural model, or extra infrastructure is assumed."
+        ]
+      },
+      "raw": "{\n  \"recommended_overall\": \"Finish this slice as a transparent internal/blog experiment with explicit simulation assumptions and reproducible CPU-only metrics, fill the report gaps and cheap uncertainty/ablation checks first, then reassess Fork B and venue only after the slice is settled.\",\n  \"target_position\": \"BLOG_INTERNAL\",\n  \"next_actions\": [\n    \"Lock the target as BLOG_INTERNAL and state explicitly that this is a simulated-tutor pilot, not a submission-ready reproduction or causal study.\",\n    \"Fill the report-draft gaps before adding new scope: define success, explain how HINT_HELP_MASS shifts transitions, justify the MAX_STEPS=40 cap, add confidence intervals/multi-seed reporting, and specify the delayed cross-state trigger.\",\n    \"Run cheap CPU-only robustness checks: multi-seed runs with uncertainty intervals, a larger sensitivity sample, and ablations of the five hint-timing policies and key assumption parameters.\",\n    \"Diagnose adaptive_persist non-firing as a structural property of the calibrated chain; document it, and if useful run a clearly labeled sensitivity variant with a justified same-state self-transition rather than forcing it to fire.\",\n    \"Update the int",
+      "error": null
+    }
+  }
+}
