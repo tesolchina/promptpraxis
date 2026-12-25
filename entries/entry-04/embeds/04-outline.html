@@ -98,7 +98,7 @@
       <div class="s">
         <div class="num">Step 1 · 前情</div>
         <h3>From reading to writing</h3>
-        <p>Earlier entries in this series handed an agent one bounded task — reading, organizing and summarizing papers. That raises the natural question: can an agent go further and help produce a research paper?</p>
+        <p>Earlier entries handed an agent — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
       </div>
       <div class="s">
         <div class="num">Step 2 · 这篇文章想做什么</div>
@@ -145,8 +145,8 @@
   <p class="zh">按代码库组织成三块：先找想法，再做实验，最后写稿与评审。</p>
   <div class="pipe">
     <div class="step">
-      <h3>1 · EDA &amp; finding an idea</h3>
-      <div class="sub">Data calibration, idea generation, novelty check, debate and selection.</div>
+      <h3>1 · Look at the data, then pick an idea</h3>
+      <div class="sub">EDA (exploratory data analysis): inspect what the data shows, then generate, check and select an idea.</div>
     </div>
     <div class="step">
       <h3>2 · Running the experiments</h3>
@@ -159,19 +159,20 @@
   </div>
 
   <!-- ===== Module 1 ===== -->
-  <h2>Module 1 · EDA and finding an idea</h2>
-  <p class="zh">先读懂上游怎么选选题，再看我们怎么在公开数据上校准、生成并筛选想法。</p>
+  <h2>Module 1 · Looking at the data (EDA) and finding an idea</h2>
+  <p class="zh">EDA 就是先把数据翻一遍、看清里面有什么，再据此想研究问题。先读懂上游怎么选选题，再看我们怎么在公开数据上校准、生成并筛选想法。</p>
   <div class="two">
     <div class="panel paper">
       <div class="lbl">What the paper says</div>
       <ul>
         <li>Phase 1: generate research ideas with reasoning, motivation and a proposed plan, then filter against the literature.</li>
-        <li>The paper has no standalone front-loaded EDA step; data inspection happens inside experiment nodes.</li>
+        <li>The paper has no separate "look at the data first" step (what we call EDA); data inspection happens inside experiment nodes.</li>
       </ul>
     </div>
     <div class="panel">
       <div class="lbl">How we ran it</div>
       <ul>
+        <li><strong>EDA in plain words:</strong> before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
         <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
         <li>Three sandbox-scoped ideas generated; one OpenAlex novelty query each — all <em>partial</em> (Semantic Scholar returned 403, so the check is OpenAlex-only).</li>
         <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
@@ -179,7 +180,7 @@
     </div>
   </div>
   <div class="fig">
-    <img src="assets/eda_overview.png" alt="EDA overview: state share, transition probabilities, dwell time">
+    <img src="assets/eda_overview.png" alt="Data overview: state share, transition probabilities, dwell time">
     <div class="cap">State share, row-normalized transition probabilities, and dwell-time median/IQR, derived from the TutorTrace sequences. Raw 213&nbsp;MB telemetry is not committed.</div>
   </div>
 
