@@ -141,6 +141,32 @@
     </div>
   </div>
 
+  <h2>Inside the upstream system · 上游代码长什么样</h2>
+  <p class="zh">原文没展开的细节，我们对着公开代码补上：代码怎么串起来、用什么数据、最后跑出了什么论文。</p>
+  <div class="two">
+    <div class="panel">
+      <div class="lbl">Code flow · 代码流程</div>
+      <ul>
+        <li><strong>v1 (template-based):</strong> generate ideas → novelty check → experiment loop (edit code, run, feed results back) → writeup → review. Scripts in <code>ai_scientist/</code>, entry <code>launch_scientist.py</code>.</li>
+        <li><strong>v2 (template-free):</strong> a topic Markdown → ideation → an AgentManager best-first tree search across four stages → plotting → writeup → text review + VLM figure review. Built on the <a href="https://github.com/WecoAI/aideml" target="_blank" rel="noopener">AIDE</a> project.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="lbl">Data and EDA · 数据与探查</div>
+      <ul>
+        <li>Neither version has a separate front-loaded EDA step; data inspection happens inside experiment nodes (run code, plot, critique), not as a standalone look-at-the-data stage.</li>
+        <li>v1 works inside a human-authored scaffold with small character-level text sets prepared by the template. v2 takes a broad topic description plus an optional dataset reference.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="lbl">What it produced · 跑出的论文</div>
+    <ul>
+      <li><strong>v1 sample papers:</strong> ten generated manuscripts ship in the repo, all ML / neural-network directions — diffusion generative models, grokking, transformer training, character-level language models.</li>
+      <li><strong>v2 peer-reviewed outcome:</strong> three fully autonomous manuscripts went to the ICLR 2025 workshop <em>I Can't Believe It's Not Better (ICBINB)</em>; one passed — <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>, a negative result, average reviewer score 6.33, above the acceptance threshold. <a href="https://sakana.ai/ai-scientist-first-publication/" target="_blank" rel="noopener">Announcement</a> · <a href="https://arxiv.org/abs/2504.08066" target="_blank" rel="noopener">v2 technical report</a>.</li>
+    </ul>
+  </div>
+
   <h2>Pipeline at a glance · 三个模块</h2>
   <p class="zh">按代码库组织成三块：先找想法，再做实验，最后写稿与评审。</p>
   <div class="pipe">
