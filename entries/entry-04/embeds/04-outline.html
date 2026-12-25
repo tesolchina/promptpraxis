@@ -42,6 +42,15 @@
   .flag.human{background:#fde7e5;color:var(--human)}
   .flag.adv{background:#fdf3d7;color:#8a6d00}
   .flag.auto{background:#e6eff8;color:var(--auto)}
+  /* big-picture story */
+  .bigpic{margin:22px 0;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:linear-gradient(180deg,#f3f8fc,#fff)}
+  .bigpic h2{margin-top:0}
+  .bigpic .lead{font-size:16px;margin:0 0 6px}
+  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .story .s{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff}
+  .story .num{font-size:.72rem;font-weight:700;color:var(--ieee);letter-spacing:.08em;text-transform:uppercase}
+  .story h3{margin:4px 0 6px;font-size:15px}
+  .story p{margin:0;font-size:14px;color:var(--soft)}
   /* pipeline bar */
   .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
   .pipe .step{border:1px solid var(--line);border-top:3px solid var(--ieee);border-radius:10px;padding:13px 15px;background:#fff}
@@ -70,7 +79,7 @@
   .cross strong{color:var(--ieee)}
   .footer{margin-top:28px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
   @media (max-width:760px){
-    .cards,.two,.pipe{grid-template-columns:1fr}
+    .cards,.two,.pipe,.story{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -81,6 +90,29 @@
   <h1>Running an AI Scientist pipeline once: a human-in-the-loop walkthrough</h1>
   <p class="standfirst">A hands-on pass at the end-to-end automated research pipeline described in Lu et al. (2026), run on a CPU sandbox and recorded as a transparent walkthrough — not a submission-ready paper.</p>
   <p class="zh">本篇记录我们在沙箱里把「AI 自动研究」流程实跑了一遍；重点不是得出可投稿的结论，而是看清每一环跑了什么、人该留在哪些节点。</p>
+
+  <section class="bigpic">
+    <h2>Before we dive in · 从头讲起</h2>
+    <p class="lead">You do not need to have read the Nature paper to follow this entry. Here is the story up to our own run.</p>
+    <div class="story">
+      <div class="s">
+        <div class="num">Step 1 · 前情</div>
+        <h3>From reading to writing</h3>
+        <p>Earlier entries in this series handed an agent one bounded task — reading, organizing and summarizing papers. That raises the natural question: can an agent go further and help produce a research paper?</p>
+      </div>
+      <div class="s">
+        <div class="num">Step 2 · 这篇文章想做什么</div>
+        <h3>An end-to-end automatic pipeline</h3>
+        <p>Lu et al. (2026) set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages. A notable breakthrough for a fully automatic route.</p>
+      </div>
+      <div class="s">
+        <div class="num">Step 3 · 我们这一遍</div>
+        <h3>We run a minimal pass ourselves</h3>
+        <p>The code is public. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
+      </div>
+    </div>
+    <p class="note">The pipeline splits into three modules we walk through below: <strong>choose the idea</strong> · <strong>run the experiments</strong> · <strong>write and review the paper</strong>.</p>
+  </section>
 
   <div class="cards">
     <div class="card">
