@@ -25,8 +25,8 @@ Drafting home: https://my.feishu.cn/docx/NLFVdFIALot3sjxFqLmcu4ofn1d
 - GenAI can simulate language comprehension and generate human-like text; this
   entry explores how agentic AI helps read more papers efficiently. — mirror
   Part 1 ¶3.
-- Open: standfirst still pending; working title "Leverage Agentic AI to Read
-  Journal Articles in scale".
+- Open: standfirst still pending; working title "Leverage agentic AI to read
+  journal articles at scale, with a focus on the Introduction section" (per Traci, 26 Dec).
 
 ## Part 2 — Teaching AI to read journal articles through skill development (solution, not hands-on)
 
