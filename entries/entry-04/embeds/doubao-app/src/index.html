@@ -36,58 +36,17 @@
   .e4-gcard .g-inst{margin:.1em 0 .6em;font-size:.82rem;color:#6a7a88}
   .e4-gcard .g-bio{margin:0;font-size:.93rem;line-height:1.55;color:#333}
   @media (max-width:640px){.e4-guest-cards{flex-direction:column}.e4-guest-hint{display:none}}
-  /* gate */
-  .gate{border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin:0 0 24px;background:var(--bg)}
-  .gate p{margin:0 0 16px;font-size:16px;color:var(--soft)}
-  .gate-row{display:flex;gap:10px;flex-wrap:wrap}
-  input[type=password]{font:inherit;font-size:16px;padding:10px 13px;border:1px solid #b9c9d8;border-radius:6px;width:220px;max-width:100%}
-  button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--ieee);border:0;border-radius:6px;padding:12px 24px;cursor:pointer}
-  /* panels and cards */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
-  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
-  .card h3{color:var(--ieee);margin:0 0 8px}
-  .card ul{margin:0;padding-left:1.1em}
-  .card li{margin:.35em 0}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
-  .panel{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:#fff}
-  .panel.paper{background:#f3f8fc}
-  .panel .lbl{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ieee);margin-bottom:6px}
-  .panel ul{margin:0;padding-left:1.1em}
-  .panel li{margin:.4em 0}
-  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-  .pipe .step{border:1px solid var(--line);border-top:3px solid var(--ieee);border-radius:10px;padding:13px 15px;background:#fff}
-  .pipe .step h3{margin:0 0 4px}
-  .pipe .step .sub{font-size:13px;color:var(--soft)}
+  /* outline sections */
+  .outline-sec{border:1px dashed var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin:14px 0}
+  .outline-sec .os-note{font-size:.85rem;color:var(--gold);font-weight:700;margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}
+  .outline-sec ul{margin:0;padding-left:1.1em}
+  .outline-sec li{margin:.45em 0}
   .fig{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
   .fig img{width:100%;height:auto;display:block;border-radius:6px}
   .fig .cap{font-size:13px;color:var(--soft);margin-top:8px}
-  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
-  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
-  th{background:var(--bg);font-weight:700}
-  .tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;color:var(--ink)}
-  .lane{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
-  .lane .lane-head{padding:11px 15px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
-  .lane .lane-head.ours{background:#fde7e5}
-  .lane .nodes{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px}
-  .node{border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.5px;background:#fff;min-width:120px;flex:1}
-  .node .n-lbl{font-weight:700;margin-bottom:2px}
-  .node .n-txt{color:var(--soft);font-size:12.5px}
-  .node.gate{border-left:3px solid #E45756}
-  .node.adv{border-left:3px solid #F2CF5B}
-  .node.auto{border-left:3px solid #4C78A8}
-  details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--bg)}
-  summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"\25BE";position:absolute;right:16px;top:13px;color:var(--soft);transition:transform .15s ease}
-  details[open] summary::after{transform:rotate(180deg)}
-  details .body{padding:0 16px 14px}
-  details ul{margin:0;padding-left:1.1em}
-  details li{margin:.35em 0}
-  .cross{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:15px 18px;background:#fff}
-  .cross strong{color:var(--ieee)}
-  footer{border-top:1px solid #ddd;margin-top:2em;padding-top:1em;font-size:.85rem;color:#5b6b7a}
   code{background:#eef3f8;padding:.1em .35em;border-radius:4px}
-  @media (max-width:760px){.cards,.two,.pipe{grid-template-columns:1fr}}
+  .ref-list{font-size:.9rem;color:#333}
+  footer{border-top:1px solid #ddd;margin-top:2em;padding-top:1em;font-size:.85rem;color:#5b6b7a}
   @media (max-width:600px){h1{font-size:28px;line-height:34px}.wrap{padding:0 14px}}
 </style>
 <link rel="stylesheet" href="https://workshops.aitutor.ink/blog-ieee/assets/series-toc.css">
@@ -125,325 +84,133 @@
       </div>
     </div>
 
-    <div id="e4gate">
-      <div class="gate">
-        <p style="font-weight:700;color:var(--ink)">This entry is being prepared</p>
-        <p>Entry 4 of <i>Prompt &amp; Praxis</i> is at draft stage. Reviewers may preview the framework — enter the access password:</p>
-        <div class="gate-row">
-          <input id="e4pass" type="password" placeholder="Enter password" aria-label="Entry password" onkeydown="if(event.key==='Enter')e4unlock()">
-          <button onclick="e4unlock()">View draft</button>
-        </div>
-        <p id="e4err" style="display:none;color:#b35c00;margin:12px 0 0">Wrong password — try again.</p>
-      </div>
+    <p class="entry-date"><i>Prompt &amp; Praxis</i> (IEEE ProComm) &middot; Entry Four &middot; Series Host: Dr Simon Wang (Language Centre, HKBU)</p>
+    <span class="tag">Draft · internal preview</span>
+    <h1>How can an AI agent conduct research autonomously?</h1>
+    <p class="standfirst">Can AI conduct research and create new knowledge autonomously without human supervision? A recent Nature article reports such an automated pipeline showcasing how agentic AI can run a research study on AI end-to-end and sharing the source codes. This entry looks into how the pipeline works by running the source codes provided by the Nature research team and ask the AI agent to conduct a new research study on AI end-to-end. The entry concludes with a question on the roles of human researchers given the new technology.</p>
+
+    <h2>Part 1 · An autonomous pipeline for doing research on AI</h2>
+    <p>Conducting original research is both challenging and rewarding. While research studies can create new knowledge for mankind, human research teams have to make extraordinary and continuous efforts while enduring tedium and boredom as unescapable parts of research. Recently, agentic AI has been used to not just assist different parts of research such as writing codes or manuscripts but autonomously conduct research end to end.</p>
+
+    <p><a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a> present <em>The AI Scientist</em> in <em>Nature</em>, an agentic pipeline that automates machine learning research across three modules (visualized in the flowchart below). The first module, <strong>ideation</strong>, proposes research ideas, checks them against existing literature, and selects promising directions. The second module, <strong>experimentation</strong>, writes code, runs experiments, debugs errors, and generates plots. In the third module, <strong>write-up and review</strong>, the system compiles the findings and figures into a formatted manuscript and sends it to an automated AI reviewer for evaluation.</p>
+
+    <p>According to the article, three main findings stand out:</p>
+    <ul>
+      <li><strong>AI reviewing:</strong> Its automated reviewer roughly matches human agreement on conference decisions, though training-data overlap remains a caveat.</li>
+      <li><strong>Scaling returns:</strong> Stronger models and more search compute produce higher-rated papers.</li>
+      <li><strong>Peer-review reality check:</strong> One of three unedited AI papers passed a workshop review (a negative-result study later withdrawn by protocol), yet bugs, hallucinations, citation errors, and the gap to main-conference standards remain common.</li>
+    </ul>
+
+    <p>In addition to presenting their findings, the research team also shared the source codes via GitHub, making it possible for other researchers to try the pipeline. In this blog entry, we set up our own agentic AI to run the source codes and gave it an idea to conduct a research study on AI and report the outcome. The code for the template-based version of The AI Scientist and The Automated Reviewer is available at <a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">SakanaAI/AI-Scientist</a>; the code for the template-free version is at <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">SakanaAI/AI-Scientist-v2</a>. Both repositories are licensed under the Apache License 2.0.</p>
+
+    <div class="fig">
+      <img src="assets/part1-pipeline.png" alt="The AI Scientist end-to-end pipeline: Module 1 Ideation, Module 2 Experimentation, Module 3 Write-up and Review">
+      <div class="cap">Figure 1. The AI Scientist pipeline: ideation, experimentation, write-up and review (Lu et al., 2026).</div>
     </div>
 
-    <div id="e4body" style="display:none">
+    <h2>Part 2 · Module 1 — Ideation</h2>
+    <p>In <em>The AI Scientist</em> pipeline, <strong>Ideation</strong> is the entry gate where a broad research direction becomes a concrete, testable proposal rather than a vague wish list. As illustrated in the Module 1: Ideation workflow diagram, the upstream system moves through four main stages:</p>
+    <ul>
+      <li><strong>Input and seeding (the starting point):</strong> depending on the version used, the system begins either from an existing starter setup with example proposals (v1, template-based) or from a concise, open-ended research brief describing the problem, keywords, and abstract (v2, template-free).</li>
+      <li><strong>Idea proposal and archiving:</strong> a reasoning model generates structured candidate ideas—each with a title, hypothesis and reasoning, why it matters, and a proposed experimental plan—and adds them to a growing archive.</li>
+      <li><strong>Novelty filtering and verification:</strong> before spending compute on experiments, the system queries external literature databases (such as Semantic Scholar or OpenAlex) to check whether similar ideas have already been published. Redundant proposals are discarded or refined; surviving ideas are scored on novelty, feasibility, and interestingness.</li>
+      <li><strong>Candidate selection:</strong> the prioritized directions are passed forward to Module 2 for experimentation.</li>
+    </ul>
 
-      <p class="entry-date"><i>Prompt &amp; Praxis</i> (IEEE ProComm) &middot; Entry Four &middot; Series Host: Dr Simon Wang (Language Centre, HKBU)</p>
-      <span class="tag">Draft · password protected</span>
-      <h1>How can an AI agent conduct research autonomously?</h1>
-      <p class="standfirst">A draft walkthrough of an end-to-end AI-research pipeline described in Lu et al. (2026), together with our own lightweight ideation pass, with the human kept at the decision gates.</p>
-
-      <h2>Before we dive in</h2>
-      <p>You do not need to have read the Nature paper to follow this entry. Here is the story up to our own run.</p>
-      <div class="cards">
-        <div class="card">
-          <h3>Step 1 · From reading to writing</h3>
-          <p>Earlier entries handed an <a href="https://en.wikipedia.org/wiki/AI_agent" target="_blank" rel="noopener">agent</a> — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
-        </div>
-        <div class="card">
-          <h3>Step 2 · An end-to-end automatic pipeline</h3>
-          <p><a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a> set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages.</p>
-        </div>
-        <div class="card">
-          <h3>Step 3 · We run a minimal pass ourselves</h3>
-          <p><a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">The code is public</a>. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
-        </div>
-      </div>
-      <p class="note">The pipeline splits into three modules we walk through below: <strong>choose the idea</strong> · <strong>run the experiments</strong> · <strong>write and review the paper</strong>.</p>
-
-      <div class="cards">
-        <div class="card">
-          <h3>What this is</h3>
-          <ul>
-            <li>A rule-based simulator slice calibrated on the public TutorTrace dataset.</li>
-            <li>The full shape: idea → novelty check → prototype → sensitivity → draft → review.</li>
-            <li>Every number comes from committed, reproducible files.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>What it is not</h3>
-          <ul>
-            <li>Not a causal study of real learners; no human subjects.</li>
-            <li>Not a submission manuscript; no venue has been approached.</li>
-            <li>Not a full replication of the upstream compute setup.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>The core question</h3>
-          <ul>
-            <li>The upstream system runs end-to-end, automatically — a real breakthrough.</li>
-            <li>In practice, a paper cannot responsibly be produced with no human involvement at all.</li>
-            <li>Where should a person stay in the loop, and how does that improve the result?</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2>Inside the upstream system</h2>
-      <div class="two">
-        <div class="panel paper">
-          <div class="lbl">Code flow</div>
-          <ul>
-            <li><strong>v1 (template-based):</strong> generate ideas → novelty check → experiment loop (edit code, run, feed results back) → writeup → review. Scripts in <code>ai_scientist/</code>, entry <code>launch_scientist.py</code>.</li>
-            <li><strong>v2 (template-free):</strong> a topic Markdown → ideation → an AgentManager best-first tree search across four stages → plotting → writeup → text review + VLM figure review. Built on the <a href="https://github.com/WecoAI/aideml" target="_blank" rel="noopener">AIDE</a> project.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="lbl">Data and EDA</div>
-          <ul>
-            <li>Neither version has a separate front-loaded EDA step; data inspection happens inside experiment nodes (run code, plot, critique), not as a standalone look-at-the-data stage.</li>
-            <li>v1 works inside a human-authored scaffold with small character-level text sets prepared by the template. v2 takes a broad topic description plus an optional dataset reference.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:14px">
-        <div class="lbl">What it produced</div>
-        <ul>
-          <li><strong>v1 sample papers:</strong> ten generated manuscripts ship in the repo, all ML / neural-network directions — diffusion generative models, grokking, transformer training, character-level language models.</li>
-          <li><strong>v2 peer-reviewed outcome:</strong> three fully autonomous manuscripts went to the ICLR 2025 workshop <em>I Can't Believe It's Not Better (ICBINB)</em>; one passed — <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>, a negative result, average reviewer score 6.33, above the acceptance threshold. <a href="https://sakana.ai/ai-scientist-first-publication/" target="_blank" rel="noopener">Announcement</a> · <a href="https://arxiv.org/abs/2504.08066" target="_blank" rel="noopener">v2 technical report</a>.</li>
-        </ul>
-      </div>
-      <div class="panel" style="margin-top:14px">
-        <div class="lbl">External visual aid</div>
-        <ul>
-          <li>A Gemini-generated, single-file interactive explorer for the upstream <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">v2 repo</a>: it draws the module map, animates the four-stage best-first tree-search flow, and includes a node inspector and a repository map. <a href="https://share.gemini.google/NMIZOF7TeIP5" target="_blank" rel="noopener">Open the Gemini explorer</a>.</li>
-          <li>Scope: this is a third-party generated aid — its module labels and flow are not part of our own audit. The verified upstream facts above come from the cloned code and official announcements, not from this explorer.</li>
-        </ul>
-      </div>
-
-      <h2>Pipeline at a glance</h2>
-      <div class="pipe">
-        <div class="step">
-          <h3>1 · Look at the data, then pick an idea</h3>
-          <div class="sub">Inspect what the data shows, then generate, check and select an idea.</div>
-        </div>
-        <div class="step">
-          <h3>2 · Running the experiments</h3>
-          <div class="sub">Five hint-timing policies, base run, one-factor sensitivity sweep, fixed pipeline.</div>
-        </div>
-        <div class="step">
-          <h3>3 · Writing &amp; reviewing</h3>
-          <div class="sub">Internal report draft, automated text review, VLM figure check, advisory traces.</div>
-        </div>
-      </div>
-
-      <h2>Our slice in the repo</h2>
-      <div class="pipe">
-        <div class="step">
-          <h3>1 · Idea &amp; selection</h3>
-          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ideation scripts</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/selected_idea.json" target="_blank" rel="noopener">chosen idea</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/debate_transcript.json" target="_blank" rel="noopener">debate transcript</a></div>
-        </div>
-        <div class="step">
-          <h3>2 · Experiments</h3>
-          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/simulate.py" target="_blank" rel="noopener">simulate.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/sensitivity.py" target="_blank" rel="noopener">sensitivity.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a></div>
-        </div>
-        <div class="step">
-          <h3>3 · Draft &amp; review</h3>
-          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">report draft</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_review.json" target="_blank" rel="noopener">text review</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_vlm.json" target="_blank" rel="noopener">VLM check</a></div>
-        </div>
-      </div>
-      <p class="note">Fixed pipeline: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/pipeline/run_pipeline.py" target="_blank" rel="noopener">run_pipeline.py</a> · run record <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/pipeline_run.json" target="_blank" rel="noopener">pipeline_run.json</a> · full <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">repository folder</a>.</p>
-
-      <div class="tree">
-        <div><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">hint-timing-sim/</a> &nbsp;· our reproducible slice</div>
-        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/README.md" target="_blank" rel="noopener">README.md</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/SELECTION_LOG.md" target="_blank" rel="noopener">SELECTION_LOG.md</a> — setup and decision log</div>
-        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ais-ideation/</a> — idea generation, debate, judge pick</div>
-        <div>├─ simulate.py · sensitivity.py · eda_figure.py — simulation, sensitivity sweep, figures</div>
-        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/results" target="_blank" rel="noopener">results/</a> — CSVs, figures, review/advisory JSON</div>
-        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/pipeline" target="_blank" rel="noopener">pipeline/</a> — fixed orchestration script</div>
-        <div>└─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">REPORT_DRAFT.md</a> — internal draft, not for submission</div>
-      </div>
-
-      <h2>Module 1 · Ideation</h2>
-      <p>In <em>The AI Scientist</em> pipeline, <b>Ideation</b> is the entry gate where a broad research direction becomes a concrete, testable proposal rather than a vague wish list. The upstream system moves through four main stages:</p>
-
-      <div class="fig">
-        <img src="assets/ideation-upstream-flow.svg" alt="Module 1 ideation flow in the upstream pipeline: input and seeding, propose and archive, novelty filter, candidate selection">
-        <div class="cap">Figure 1. Module 1 ideation flow in the upstream pipeline (Lu et al., 2026): input and seeding, propose and archive, novelty filter, candidate selection.</div>
-      </div>
-
-      <div class="note"><b>Caveat:</b> novelty screening is not scientific validation. Checking literature databases helps avoid obvious duplication, but it cannot verify whether a hypothesis is scientifically sound or free of hidden flaws before experiments actually run.</div>
-
-      <h3>What we did: running our own ideation test</h3>
-      <p>To see how this stage behaves in practice — without requiring a massive computing cluster — we set up a lightweight version of the ideation module on a real educational research question: how to time hints effectively during learning (adaptive hint timing, a classic "assistance dilemma" in tutoring research; see Alam et al., 2023, AAAI).</p>
-
-      <div class="fig">
-        <img src="assets/ideation-ours-flow.svg" alt="Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection">
-        <div class="cap">Figure 2. Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection. Boundaries: provisional novelty check, advisory selection, and an untested hint-effect assumption.</div>
-      </div>
-
-      <div class="two">
-        <div class="panel paper">
-          <div class="lbl">What the paper says</div>
-          <ul>
-            <li>Phase 1: generate research ideas with reasoning, motivation and a proposed plan, then filter against the literature.</li>
-            <li>The paper has no separate "look at the data first" step; data inspection happens inside experiment nodes.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="lbl">How we ran it</div>
-          <ul>
-            <li>EDA in plain words: before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
-            <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
-            <li>Three sandbox-scoped ideas generated; one OpenAlex novelty query each — all <em>partial</em> (Semantic Scholar returned 403, so the check is OpenAlex-only).</li>
-            <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="fig">
-        <img src="assets/eda_overview.png" alt="Data overview: state share, transition probabilities, dwell time">
-        <div class="cap">State share, row-normalized transition probabilities, and dwell-time median/IQR, derived from the TutorTrace sequences. Raw 213&nbsp;MB telemetry is not committed.</div>
-      </div>
-
-      <h2>Module 2 · Running the experiments</h2>
-      <div class="two">
-        <div class="panel paper">
-          <div class="lbl">What the paper says</div>
-          <ul>
-            <li>Phase 2: a tree-based experimentation manager runs four stages — prototype, tuning, main agenda, ablation — with an LLM evaluator picking the best leaf to seed the next stage.</li>
-            <li>Our slice reaches only the Stage-1 prototype plus a one-factor sensitivity sweep; tuning, ablation and tree search are not started.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="lbl">How we ran it</div>
-          <ul>
-            <li>Five policies: immediate, delayed, none, adaptive_transition, adaptive_persist. Config: N=1000/policy, seed 42, 40-step cap, explicit assumption parameters.</li>
-            <li>Fixed pipeline chains simulate → sensitivity → draft check → review; completion is decided by rules (exit code + required artifacts present), not by a model call.</li>
-          </ul>
-        </div>
-      </div>
-
-      <table>
-        <tr><th>Policy</th><th>Success rate</th><th>Mean steps</th><th>Mean hints</th><th>Mean struggle segments</th></tr>
-        <tr><td>immediate</td><td>0.374</td><td>32.054</td><td>11.565</td><td>11.565</td></tr>
-        <tr><td>adaptive_transition</td><td>0.239</td><td>34.923</td><td>0.820</td><td>13.843</td></tr>
-        <tr><td>delayed</td><td>0.237</td><td>35.133</td><td>0.616</td><td>14.027</td></tr>
-        <tr><td>adaptive_persist</td><td>0.221</td><td>35.321</td><td>0.000</td><td>14.133</td></tr>
-        <tr><td>none</td><td>0.226</td><td>35.495</td><td>0.000</td><td>14.259</td></tr>
-      </table>
-      <p class="note">This model only, not a pedagogical claim. <code>adaptive_persist</code> never fires: the calibrated chain has no same-state self-transition, so it collapses to <code>none</code>. The sensitivity sweep shows immediate ranks first across the whole grid; <code>adaptive_transition</code> edges delayed on most settings but reverses at the lowest solved-probability level, and the N=500 margin is not a robust dominance claim.</p>
-
-      <div class="fig">
-        <img src="assets/success_and_hints.png" alt="Success rate and per-student hint volume by policy">
-        <div class="cap">Success rate and per-student hint volume by policy. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
-      </div>
-      <div class="fig">
-        <img src="assets/steps_box.png" alt="Steps-to-completion box plot for completed sessions">
-        <div class="cap">Steps-to-completion box plot for completed sessions. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
-      </div>
-      <div class="fig">
-        <img src="assets/sensitivity.png" alt="Success rate across the two assumption grids">
-        <div class="cap">Success rate across the two assumption grids (P(solved from testing) and hint-help mass). Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a>.</div>
-      </div>
-
-      <h2>Module 3 · Writing and reviewing</h2>
-      <div class="two">
-        <div class="panel paper">
-          <div class="lbl">What the paper says</div>
-          <ul>
-            <li>Phase 3: aggregate results and figures, produce a conference-style draft with reflection cycles, linter and VLM figure review.</li>
-            <li>Phase 4: an automated reviewer scores soundness, presentation and contribution and returns accept/reject.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="lbl">How we ran it</div>
-          <ul>
-            <li><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">Internal report draft</a> (marked not for submission); every number traced to committed CSVs.</li>
-            <li>Text review: deepseek-v3.2 and sonnet-5.5 scored Reject; opus-5.5 returned content but its JSON did not parse, so it was not scored.</li>
-            <li>VLM check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
-          </ul>
-        </div>
-      </div>
-      <p class="note">Reviewer scores are advisory model outputs, not a venue decision. No real manuscript was reviewed; the draft is an internal report, not a submission manuscript.</p>
-
-      <h2>Where the person stays in the loop</h2>
-      <div class="lane">
-        <div class="lane-head">Upstream (Nature): end-to-end automatic</div>
-        <div class="nodes">
-          <div class="node gate"><div class="n-lbl">Setup, before the run</div><div class="n-txt">Human picks subfield/scaffold, model, idea, metric, stage order.</div></div>
-          <div class="node auto"><div class="n-lbl">Ideation → experiment</div><div class="n-txt">Fixed control flow; auto-confirming IO; structured evaluators advance the loop.</div></div>
-          <div class="node auto"><div class="n-lbl">Write-up → review</div><div class="n-txt">Draft, linter, VLM review run automatically; hard caps replace questions.</div></div>
-          <div class="node gate"><div class="n-lbl">After the run</div><div class="n-txt">Human reads the final manuscript and review.</div></div>
-        </div>
-      </div>
-
-      <div class="lane">
-        <div class="lane-head ours">Our slice: human-in-the-loop version</div>
-        <div class="nodes">
-          <div class="node gate"><div class="n-lbl">Direction &amp; selection</div><div class="n-txt">Model debate + judge advise; human confirms the chosen idea before prototyping.</div></div>
-          <div class="node adv"><div class="n-lbl">Model advisories</div><div class="n-txt">A/B fork, framing and decision calls solicit model advice; the human keeps the final call.</div></div>
-          <div class="node auto"><div class="n-lbl">Inside the loop</div><div class="n-txt">Fixed pipeline runs simulation, sensitivity, draft check, review; completion by rule.</div></div>
-          <div class="node gate"><div class="n-lbl">Forks &amp; read-out</div><div class="n-txt">Draft gaps, venue, experiment depth, Fork B or a fresh idea return to the human.</div></div>
-        </div>
-      </div>
-
-      <details>
-        <summary>Limits and boundaries</summary>
-        <div class="body">
-          <ul>
-            <li>Rule-based simulator with explicit assumption parameters; hint effect and completion are assumptions, not causal estimates.</li>
-            <li>No real subjects, no wet-lab work, no trained neural model; CPU-only sandbox.</li>
-            <li>No Fork B autonomous agent loop or tree search; this is a fixed-policy slice.</li>
-            <li>Novelty check is OpenAlex-only (S2 key returns 403).</li>
-            <li>The pipeline draft stage checks that an existing draft exists; it does not yet generate a draft from results.</li>
-            <li>Reviewer parse failures and the sonnet VLM empty-body path are recorded degradations, not hidden.</li>
-            <li>No submission or contact with any organiser has been made; any venue step needs explicit human authorisation first.</li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="cross">
-        <strong>For the next entry:</strong> which nodes can safely stay automatic, which must keep a human gate, and what form that human involvement should take (confirm, calibrate, decide, review) to make the pipeline produce better work — that is the open question this walkthrough sets up.
-      </div>
-
-      <footer>
-        <p>Series repository: <a href="https://github.com/tesolchina/promptpraxis">github.com/tesolchina/promptpraxis</a>. Upstream reference: Lu, C. et al. (2026), <i>Towards end-to-end automation of AI research</i>, Nature 651, 914–919. All assertions, experiments and outcomes in this entry are the author's own; they are not an endorsement by IEEE, IEEE ProComm, or IEEE as a whole.</p>
-      </footer>
+    <div class="fig">
+      <img src="assets/ideation-upstream-flow.svg" alt="Module 1 ideation flow in the upstream pipeline: input and seeding, propose and archive, novelty filter, candidate selection">
+      <div class="cap">Figure 2. Module 1 ideation flow in the upstream pipeline (Lu et al., 2026): input and seeding, propose and archive, novelty filter, candidate selection.</div>
     </div>
+
+    <div class="note"><b>Caveat:</b> novelty screening is not scientific validation. Checking literature databases helps avoid obvious duplication, but it cannot verify whether a hypothesis is scientifically sound or free of hidden flaws before experiments actually run.</div>
+
+    <h3>What we did: running our own ideation test</h3>
+    <p>To see how this stage behaves in practice—without requiring a massive computing cluster—we set up a lightweight version of the ideation module on a real educational research question: how to time hints effectively during learning (adaptive hint timing, a classic "assistance dilemma" in tutoring research; see Alam et al., 2023, AAAI).</p>
+    <ul>
+      <li><strong>Starting topic:</strong> we gave the AI system a single research brief exploring when and how hints should be delivered to learners to be most effective.</li>
+      <li><strong>Idea generation and reflection:</strong> using a reasoning model (deepseek-v3.2), the system drafted three candidate research ideas, then ran one self-reflection pass to critique and refine its own proposals.</li>
+      <li><strong>Literature check:</strong> we attempted to verify novelty against external academic databases. Our primary database check (Semantic Scholar) returned a 403 access error, so the pipeline fell back to OpenAlex alone. Because it could rely only on the fallback, all novelty checks were marked as partial rather than definitive.</li>
+      <li><strong>AI debate and selection:</strong> instead of picking an idea with a single prompt, we ran a structured debate: two AI debaters argued the strengths and weaknesses of the candidates, and an AI judge weighed their arguments. The judge selected <code>adaptive_state_aware_hinting</code> as the lead direction to carry forward.</li>
+    </ul>
+
+    <div class="fig">
+      <img src="assets/ideation-ours-flow.svg" alt="Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection">
+      <div class="cap">Figure 3. Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection. Boundaries: provisional novelty check, advisory selection, and an untested hint-effect assumption.</div>
+    </div>
+
+    <h3>Boundaries and honest takeaways</h3>
+    <ul>
+      <li><strong>External API fragility:</strong> automated novelty checks depend on live access to academic databases. When a primary key fails, the system degrades to a partial check—meaning novelty ratings should always be treated as provisional signals, not proof.</li>
+      <li><strong>Advisory selection, not ground truth:</strong> having AI agents debate and judge each other surfaced useful trade-offs, but the judge's final pick remains advisory only.</li>
+      <li><strong>Unvalidated assumptions:</strong> the selected direction still rests on an assumed model of how hints affect learners. No experiments have been run yet—we only have a well-structured hypothesis ready to test in the next module.</li>
+    </ul>
+    <p class="note">Related tutoring reference (verified): Alam, N., Maniktala, M., Mostafavi, B., Chi, M., &amp; Barnes, T. (2023). Does knowing when help is needed improve subgoal hint performance in an intelligent data-driven logic tutor? <i>AAAI-23 Proceedings</i>, 15895–15902. <a href="https://ojs.aaai.org/index.php/AAAI/article/download/26887/26659" target="_blank" rel="noopener">link</a>. (The ITS meta-analysis suggested in the chat still has its citation metadata to confirm before publication.)</p>
+
+    <h2>Part 3 · Module 2 — Experiments</h2>
+    <div class="outline-sec">
+      <p class="os-note">Outline only — prose not drafted yet</p>
+      <ul>
+        <li>What the module does: execute the proposed experiments, log results, and visualise for the write-up.</li>
+        <li><strong>v1 (template-based):</strong> a human-provided scaffold — official templates NanoGPT, 2D Diffusion, Grokking; community templates also checked in; the system plans up to five experiments, edits code through Aider, debugs its own failures, and keeps an experimental journal as memory. Stage order <code>generate_ideas → perform_experiments → perform_writeup → perform_review</code>; entry <code>launch_scientist.py</code>.</li>
+        <li><strong>v2 (template-free):</strong> progressive best-first agentic tree search over four stages (preliminary investigation → hyperparameter tuning → research agenda execution → ablation studies), guided by an experiment manager agent; entry <code>launch_scientist_bfts.py</code>, config <code>bfts_config.yaml</code>; built on the AIDE project; node types include hyperparameter, ablation, replication, aggregation.</li>
+        <li><strong>Data:</strong> no standalone front-loaded EDA stage in either version; data inspection happens inside experiment nodes. v1 works on small character-level text sets prepared by the template; v2 takes a broad topic description plus an optional dataset reference (<code>--add_dataset_ref</code>).</li>
+        <li><strong>Compute and environment:</strong> v2 needs Linux + NVIDIA GPU/CUDA; a single paper can run many hours. Expected inputs: template/subfield, base model and provider API key, novelty engine, number of ideas, GPUs.</li>
+        <li><strong>Safety boundary:</strong> the codebase executes LLM-written code, may use potentially dangerous packages, uncontrolled web access, and spawn processes; run in a restricted container, and state this boundary in the entry.</li>
+        <li><strong>Visual V3:</strong> repo/entry-point call graph from the cloned trees — v1 linear stages vs v2 tree search.</li>
+      </ul>
+    </div>
+
+    <h2>Part 4 · Module 3 — Writing and reviewing a manuscript</h2>
+    <div class="outline-sec">
+      <p class="os-note">Outline only — prose not drafted yet</p>
+      <ul>
+        <li><strong>Write-up module:</strong> produce a concise manuscript in the standard ML conference-paper style (LaTeX); plotting and VLM figure review feed back into the draft.</li>
+        <li><strong>Automated Reviewer:</strong> five independent reviews ensembled, then a meta-review where the model acts as area chair; scores soundness, presentation, contribution, overall quality, confidence; NeurIPS 2022 reviewer guidelines; built on o4-mini. Code in <code>review_ai_scientist/</code>; benchmark against OpenReview/ICLR decisions in <code>review_iclr_bench/</code>.</li>
+        <li><strong>Evidence reported by the authors:</strong>
+          <ul>
+            <li>Reviewer calibration: compared against human reviewers on acceptance prediction; balanced accuracy 0.69 vs 0.66; F1 0.62 vs 0.49; after the training cutoff the two level at 0.66, with possible contamination noted and judged small.</li>
+            <li>Ablations: paper quality rises with test-time compute and with base-model quality; future models are expected to improve. Report as the authors' finding, not our focus.</li>
+            <li>Real-world test: three manuscripts submitted to the ICLR 2025 ICBINB workshop (blind to reviewers, per pre-agreed protocol); scores 6 / 7 / 6, average 6.33, top 45% of 43 submissions; the accepted paper was withdrawn after review per the agreed protocol. The workshop bar is lower but non-trivial; place this in the wider "AI slop" context, citing Gibney (2026).</li>
+            <li>Author-stated failure modes: underdeveloped ideas, implementation that misses the main idea, weak methodological rigour, duplicated figures between main text and appendix, hallucinated or inaccurate citations.</li>
+          </ul>
+        </li>
+        <li><strong>Independent audit to set beside the authors' report:</strong> Beel et al. (2025) installed v1 and ran their own experiments — 42% of proposed experiments failed on coding errors; several well-known ideas were reported as novel; generated manuscripts carried a median of five citations; a paper cost USD 6–15; summary: a rushed undergraduate paper at a speed no human matches. Both readings are needed.</li>
+        <li><strong>Scope limit:</strong> ML-only, because experiments run on a computer; the experimentation module is field-specific; ideation and write-up travel more readily to other fields.</li>
+        <li><strong>Visuals:</strong> V4 reviewer calibration (AI vs human); V5 ablation sketches (compute, base model); V6 venue-bar ladder (top-tier conference → workshop; where the generated paper landed).</li>
+      </ul>
+    </div>
+
+    <h2>Part 5 · How to keep human in the loop</h2>
+    <div class="outline-sec">
+      <p class="os-note">Outline only — prose not drafted yet</p>
+      <ul>
+        <li>Series rule held throughout: the agent reasons and arranges; the source supplies the facts; the person judges.</li>
+        <li><strong>Human touchpoints, stage by stage:</strong>
+          <ul>
+            <li>Choice of subfield/topic and the starting template (or none, in v2).</li>
+            <li>Reading the novelty check and deciding which candidates are worth running.</li>
+            <li>Reviewing experiment output and figures before the manuscript is drafted.</li>
+            <li>Judging the reviewer's scores and weaknesses against the field's own criteria; the reviewer is calibrated on ML conferences and is triage, not verdict.</li>
+          </ul>
+        </li>
+        <li><strong>Our own hands-on pass (smallest feasible slice):</strong> clone → map inputs → run a defined slice → record a written run report — environment and sandbox, exact config and inputs, each stage's output, figures/screenshots, where it blocks, what a full run still needs. No wet-lab ground truth is sent to the model. Our reproducible slice: <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">entries/entry-04/experiments/hint-timing-sim</a>.</li>
+        <li><strong>What Entry 04 does not claim:</strong> we do not replicate the pipeline's numbers; we do not defend the generated papers' findings; run scope (full replication vs reviewer-only or single-stage slice) and the starting subfield/venue remain open.</li>
+        <li><strong>Bridge to Entry 05:</strong> whether the pipeline travels to biology, chemistry or the humanities, and the reader invitation (reviewer-only check on one manuscript; side-by-side read of a generated and a human paper; small remix of one loop in the reader's own subject) are deferred to Entry 05.</li>
+        <li><strong>Visual V7:</strong> our run-report dashboard — config card, stage outputs, figures, blockers; screenshots from our own run (placeholder until the slice runs).</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>Series repository: <a href="https://github.com/tesolchina/promptpraxis">github.com/tesolchina/promptpraxis</a>.</p>
+      <p class="ref-list">References: Lu, C. et al. (2026). Towards end-to-end automation of AI research. <i>Nature</i> 651, 914–919. <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">link</a> · Beel, J., Kan, M.-Y. &amp; Baumgart, M. (2025). Evaluating Sakana's AI Scientist: bold claims, mixed results, and a promising future? arXiv:2502.14297 <a href="https://arxiv.org/abs/2502.14297" target="_blank" rel="noopener">link</a> · Gibney, E. (2026). How AI slop is causing a crisis in computer science. <i>Nature News</i>. <a href="https://www.nature.com/articles/d41586-025-03967-9" target="_blank" rel="noopener">link</a> · Alam et al. (2023), <i>AAAI-23 Proceedings</i>. <a href="https://ojs.aaai.org/index.php/AAAI/article/download/26887/26659" target="_blank" rel="noopener">link</a>.</p>
+      <p>All assertions, experiments and outcomes in this entry are the author's own; they are not an endorsement by IEEE, IEEE ProComm, or IEEE as a whole.</p>
+    </footer>
 
   </div>
 </div>
 
 <script>
 (function(){
-  // Gate: SHA-256 check. HASH below reuses the Entry 3 preview password for now;
-  // replace with the new password's digest if a separate Entry 4 password is set.
-  var HASH = "1271e2d8d5c71196cfb4d28301ede1de50ea1a1721240269925aaff7f90fda40";
-  function sha256hex(s){
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
-      return Array.prototype.map.call(new Uint8Array(b), function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
-    });
-  }
-  window.e4unlock = function(){
-    var err = document.getElementById('e4err');
-    if (!window.crypto || !crypto.subtle) {
-      err.textContent = 'This browser cannot verify the password. Please use a current browser over https.';
-      err.style.display = 'block'; return;
-    }
-    sha256hex(document.getElementById('e4pass').value).then(function(h){
-      if (h === HASH) {
-        document.getElementById('e4gate').style.display = 'none';
-        document.getElementById('e4body').style.display = 'block';
-        try{sessionStorage.setItem('pp-e4','1');}catch(e){}
-        report();
-      } else { err.style.display = 'block'; }
-    });
-  };
-  try{ if(sessionStorage.getItem('pp-e4')==='1'){
-    document.getElementById('e4gate').style.display='none';
-    document.getElementById('e4body').style.display='block';
-  }}catch(e){}
-
   function report(){
     var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
     var last = document.body.lastElementChild;
