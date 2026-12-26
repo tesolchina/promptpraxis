@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry 4 — How can an AI agent conduct research autonomously · Prompt &amp; Praxis</title>
+<style>
+  :root{--ink:#1f2d3a;--soft:#5c6f83;--ieee:#006699;--line:#d9e6f2;--gold:#b35c00;--bg:#f7fafc}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:30px}
+  .wrap{max-width:1170px;margin:0 auto;padding:0 15px}
+  .entrybanner{display:block;width:100%;margin:0 auto 26px}
+  .col{max-width:1140px}
+  h1{font-family:'Open Sans Condensed','Open Sans',sans-serif;font-weight:700;font-size:40px;line-height:1.2;margin:0 0 10px}
+  h2{font-size:22px;margin:1.6em 0 .5em;color:#004270}
+  h3{font-size:17px;margin:1.2em 0 .4em}
+  .standfirst{color:#33475b;margin:0 0 26px;font-size:18px}
+  .entry-date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ieee);margin:0 0 12px}
+  p{margin:.7em 0}
+  a{color:var(--ieee)}
+  .tag{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px;margin:.2em 0 .8em}
+  .note{background:#f1f6fa;border-left:4px solid var(--ieee);padding:12px 16px;font-size:.95em;margin:1em 0;border-radius:0 8px 8px 0}
+  /* guest authors */
+  .e4-guest{border:1px solid #cfe0f0;border-radius:10px;overflow:hidden;margin:1.2em 0;background:#f7fbfe}
+  .e4-guest-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .9em;padding:.7em 1em;background:#eaf3fa;cursor:pointer;user-select:none}
+  .e4-guest-bar:hover{background:#e0eef8}
+  .e4-guest-tag{background:#006699;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.3em .7em;border-radius:4px;text-transform:uppercase}
+  .e4-guest-names{font-size:.95rem;font-weight:700;color:#1a1a1a}
+  .e4-guest-hint{margin-left:auto;font-size:.8rem;font-style:italic;color:#5b6b7a}
+  .e4-guest-cards{display:flex;flex-wrap:wrap;gap:1em;padding:1em}
+  .e4-gcard{flex:1 1 300px;display:flex;gap:.9em;background:#fff;border:1px solid #d8e3ec;border-radius:8px;padding:.9em 1em}
+  .e4-gcard img{width:104px;height:128px;object-fit:cover;border:1px solid #e3e9f1;border-radius:4px;flex:0 0 auto}
+  .e4-gcard .g-name{margin:.1em 0 .3em;font-weight:700;font-size:1.02rem}
+  .e4-gcard .g-badge{background:#006699;color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.06em;padding:.18em .5em;border-radius:3px;vertical-align:middle;margin-left:.4em}
+  .e4-gcard .g-role{margin:.1em 0 .1em;font-size:.86rem;color:#333}
+  .e4-gcard .g-inst{margin:.1em 0 .6em;font-size:.82rem;color:#6a7a88}
+  .e4-gcard .g-bio{margin:0;font-size:.93rem;line-height:1.55;color:#333}
+  @media (max-width:640px){.e4-guest-cards{flex-direction:column}.e4-guest-hint{display:none}}
+  /* gate */
+  .gate{border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin:0 0 24px;background:var(--bg)}
+  .gate p{margin:0 0 16px;font-size:16px;color:var(--soft)}
+  .gate-row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=password]{font:inherit;font-size:16px;padding:10px 13px;border:1px solid #b9c9d8;border-radius:6px;width:220px;max-width:100%}
+  button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--ieee);border:0;border-radius:6px;padding:12px 24px;cursor:pointer}
+  /* panels and cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+  .card h3{color:var(--ieee);margin:0 0 8px}
+  .card ul{margin:0;padding-left:1.1em}
+  .card li{margin:.35em 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:#fff}
+  .panel.paper{background:#f3f8fc}
+  .panel .lbl{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ieee);margin-bottom:6px}
+  .panel ul{margin:0;padding-left:1.1em}
+  .panel li{margin:.4em 0}
+  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .pipe .step{border:1px solid var(--line);border-top:3px solid var(--ieee);border-radius:10px;padding:13px 15px;background:#fff}
+  .pipe .step h3{margin:0 0 4px}
+  .pipe .step .sub{font-size:13px;color:var(--soft)}
+  .fig{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+  .fig img{width:100%;height:auto;display:block;border-radius:6px}
+  .fig .cap{font-size:13px;color:var(--soft);margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  th{background:var(--bg);font-weight:700}
+  .tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;color:var(--ink)}
+  .lane{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+  .lane .lane-head{padding:11px 15px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
+  .lane .lane-head.ours{background:#fde7e5}
+  .lane .nodes{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px}
+  .node{border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.5px;background:#fff;min-width:120px;flex:1}
+  .node .n-lbl{font-weight:700;margin-bottom:2px}
+  .node .n-txt{color:var(--soft);font-size:12.5px}
+  .node.gate{border-left:3px solid #E45756}
+  .node.adv{border-left:3px solid #F2CF5B}
+  .node.auto{border-left:3px solid #4C78A8}
+  details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--bg)}
+  summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"\25BE";position:absolute;right:16px;top:13px;color:var(--soft);transition:transform .15s ease}
+  details[open] summary::after{transform:rotate(180deg)}
+  details .body{padding:0 16px 14px}
+  details ul{margin:0;padding-left:1.1em}
+  details li{margin:.35em 0}
+  .cross{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:15px 18px;background:#fff}
+  .cross strong{color:var(--ieee)}
+  footer{border-top:1px solid #ddd;margin-top:2em;padding-top:1em;font-size:.85rem;color:#5b6b7a}
+  code{background:#eef3f8;padding:.1em .35em;border-radius:4px}
+  @media (max-width:760px){.cards,.two,.pipe{grid-template-columns:1fr}}
+  @media (max-width:600px){h1{font-size:28px;line-height:34px}.wrap{padding:0 14px}}
+</style>
+<link rel="stylesheet" href="https://workshops.aitutor.ink/blog-ieee/assets/series-toc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <img class="entrybanner" src="assets/banner-b2.png" alt="Prompt &amp; Praxis — Experiments in AI and professional communication · A working series for IEEE ProComm · Simon Wang">
+
+  <div class="col">
+    <div id="series-toc" data-current="entry04"></div>
+
+    <details class="series-toc toc-bar">
+      <summary class="toc-title">About this blog series</summary>
+      <p>Dr Simon Wang is Lecturer in English and Innovation Officer at the Language Centre, Hong Kong Baptist University. This series documents his experiments with AI technologies, and his exploration of how professional communication researchers, teachers and practitioners can communicate more effectively with large language models. Entries are written collaboratively: the AI model drafts the text, he directs and corrects it, and he reviews every sentence as gatekeeper before taking full responsibility for what is published. The code shared in these entries is open-sourced in the <a href="https://github.com/tesolchina/promptpraxis">series repository</a>.</p>
+      <p>All assertions, experiments and outcomes in these entries are his own; they are not an endorsement by IEEE, IEEE ProComm, or IEEE as a whole.</p>
+    </details>
+
+    <div class="e4-guest" id="e4guest">
+      <div class="e4-guest-bar" onclick="var c=document.getElementById('e4guest-cards');var h=document.getElementById('e4guest-hint');var hidden=c.style.display==='none';c.style.display=hidden?'flex':'none';h.textContent=hidden?'— click to collapse/expand details':(window.innerWidth>640?'— click to collapse/expand details':'');" role="button" tabindex="0" aria-expanded="true">
+        <span class="e4-guest-tag">Co-author</span>
+        <span class="e4-guest-names">Cici Luo (Biology, HKBU)</span>
+        <span class="e4-guest-hint" id="e4guest-hint">&mdash; click to collapse/expand details</span>
+      </div>
+      <div class="e4-guest-cards" id="e4guest-cards">
+        <div class="e4-gcard">
+          <img src="assets/cici-luo-portrait.jpg" alt="Portrait of Cici Luo">
+          <div>
+            <p class="g-name">Cici Luo <span class="g-badge">CO-AUTHOR</span></p>
+            <p class="g-role">Year 3 undergraduate &middot; <b>Department of Biology</b></p>
+            <p class="g-inst">Faculty of Science, Hong Kong Baptist University</p>
+            <p class="g-bio">Third-year Biology undergraduate, HKBU. Contributes to literature review and source verification for this entry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="e4gate">
+      <div class="gate">
+        <p style="font-weight:700;color:var(--ink)">This entry is being prepared</p>
+        <p>Entry 4 of <i>Prompt &amp; Praxis</i> is at draft stage. Reviewers may preview the framework — enter the access password:</p>
+        <div class="gate-row">
+          <input id="e4pass" type="password" placeholder="Enter password" aria-label="Entry password" onkeydown="if(event.key==='Enter')e4unlock()">
+          <button onclick="e4unlock()">View draft</button>
+        </div>
+        <p id="e4err" style="display:none;color:#b35c00;margin:12px 0 0">Wrong password — try again.</p>
+      </div>
+    </div>
+
+    <div id="e4body" style="display:none">
+
+      <p class="entry-date"><i>Prompt &amp; Praxis</i> (IEEE ProComm) &middot; Entry Four &middot; Series Host: Dr Simon Wang (Language Centre, HKBU)</p>
+      <span class="tag">Draft · password protected</span>
+      <h1>How can an AI agent conduct research autonomously?</h1>
+      <p class="standfirst">A draft walkthrough of an end-to-end AI-research pipeline described in Lu et al. (2026), together with our own lightweight ideation pass, with the human kept at the decision gates.</p>
+
+      <h2>Before we dive in</h2>
+      <p>You do not need to have read the Nature paper to follow this entry. Here is the story up to our own run.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Step 1 · From reading to writing</h3>
+          <p>Earlier entries handed an <a href="https://en.wikipedia.org/wiki/AI_agent" target="_blank" rel="noopener">agent</a> — a model-driven program that runs a fixed set of steps and calls tools on its own — one bounded task: reading, organizing and summarizing papers. A researcher following the traditional route does these steps by hand; here the agent handles them inside a workflow, while a person keeps the decision gates. That raises the natural question: can an agent go further and help produce a research paper?</p>
+        </div>
+        <div class="card">
+          <h3>Step 2 · An end-to-end automatic pipeline</h3>
+          <p><a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank" rel="noopener">Lu et al. (2026)</a> set out to build one automated research pipeline: propose an idea, check the literature, run experiments, write the manuscript, and review it — carried through without pausing for a person between stages.</p>
+        </div>
+        <div class="card">
+          <h3>Step 3 · We run a minimal pass ourselves</h3>
+          <p><a href="https://github.com/SakanaAI/AI-Scientist" target="_blank" rel="noopener">The code is public</a>. Instead of only reading about it from outside, we ran a minimal version in a CPU sandbox to see how each stage actually works, and to ask where a person should stay in the loop.</p>
+        </div>
+      </div>
+      <p class="note">The pipeline splits into three modules we walk through below: <strong>choose the idea</strong> · <strong>run the experiments</strong> · <strong>write and review the paper</strong>.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>What this is</h3>
+          <ul>
+            <li>A rule-based simulator slice calibrated on the public TutorTrace dataset.</li>
+            <li>The full shape: idea → novelty check → prototype → sensitivity → draft → review.</li>
+            <li>Every number comes from committed, reproducible files.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What it is not</h3>
+          <ul>
+            <li>Not a causal study of real learners; no human subjects.</li>
+            <li>Not a submission manuscript; no venue has been approached.</li>
+            <li>Not a full replication of the upstream compute setup.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The core question</h3>
+          <ul>
+            <li>The upstream system runs end-to-end, automatically — a real breakthrough.</li>
+            <li>In practice, a paper cannot responsibly be produced with no human involvement at all.</li>
+            <li>Where should a person stay in the loop, and how does that improve the result?</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Inside the upstream system</h2>
+      <div class="two">
+        <div class="panel paper">
+          <div class="lbl">Code flow</div>
+          <ul>
+            <li><strong>v1 (template-based):</strong> generate ideas → novelty check → experiment loop (edit code, run, feed results back) → writeup → review. Scripts in <code>ai_scientist/</code>, entry <code>launch_scientist.py</code>.</li>
+            <li><strong>v2 (template-free):</strong> a topic Markdown → ideation → an AgentManager best-first tree search across four stages → plotting → writeup → text review + VLM figure review. Built on the <a href="https://github.com/WecoAI/aideml" target="_blank" rel="noopener">AIDE</a> project.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="lbl">Data and EDA</div>
+          <ul>
+            <li>Neither version has a separate front-loaded EDA step; data inspection happens inside experiment nodes (run code, plot, critique), not as a standalone look-at-the-data stage.</li>
+            <li>v1 works inside a human-authored scaffold with small character-level text sets prepared by the template. v2 takes a broad topic description plus an optional dataset reference.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="lbl">What it produced</div>
+        <ul>
+          <li><strong>v1 sample papers:</strong> ten generated manuscripts ship in the repo, all ML / neural-network directions — diffusion generative models, grokking, transformer training, character-level language models.</li>
+          <li><strong>v2 peer-reviewed outcome:</strong> three fully autonomous manuscripts went to the ICLR 2025 workshop <em>I Can't Believe It's Not Better (ICBINB)</em>; one passed — <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>, a negative result, average reviewer score 6.33, above the acceptance threshold. <a href="https://sakana.ai/ai-scientist-first-publication/" target="_blank" rel="noopener">Announcement</a> · <a href="https://arxiv.org/abs/2504.08066" target="_blank" rel="noopener">v2 technical report</a>.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="lbl">External visual aid</div>
+        <ul>
+          <li>A Gemini-generated, single-file interactive explorer for the upstream <a href="https://github.com/SakanaAI/AI-Scientist-v2" target="_blank" rel="noopener">v2 repo</a>: it draws the module map, animates the four-stage best-first tree-search flow, and includes a node inspector and a repository map. <a href="https://share.gemini.google/NMIZOF7TeIP5" target="_blank" rel="noopener">Open the Gemini explorer</a>.</li>
+          <li>Scope: this is a third-party generated aid — its module labels and flow are not part of our own audit. The verified upstream facts above come from the cloned code and official announcements, not from this explorer.</li>
+        </ul>
+      </div>
+
+      <h2>Pipeline at a glance</h2>
+      <div class="pipe">
+        <div class="step">
+          <h3>1 · Look at the data, then pick an idea</h3>
+          <div class="sub">Inspect what the data shows, then generate, check and select an idea.</div>
+        </div>
+        <div class="step">
+          <h3>2 · Running the experiments</h3>
+          <div class="sub">Five hint-timing policies, base run, one-factor sensitivity sweep, fixed pipeline.</div>
+        </div>
+        <div class="step">
+          <h3>3 · Writing &amp; reviewing</h3>
+          <div class="sub">Internal report draft, automated text review, VLM figure check, advisory traces.</div>
+        </div>
+      </div>
+
+      <h2>Our slice in the repo</h2>
+      <div class="pipe">
+        <div class="step">
+          <h3>1 · Idea &amp; selection</h3>
+          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ideation scripts</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/selected_idea.json" target="_blank" rel="noopener">chosen idea</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/debate_transcript.json" target="_blank" rel="noopener">debate transcript</a></div>
+        </div>
+        <div class="step">
+          <h3>2 · Experiments</h3>
+          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/simulate.py" target="_blank" rel="noopener">simulate.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/sensitivity.py" target="_blank" rel="noopener">sensitivity.py</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a></div>
+        </div>
+        <div class="step">
+          <h3>3 · Draft &amp; review</h3>
+          <div class="sub"><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">report draft</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_review.json" target="_blank" rel="noopener">text review</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/report_vlm.json" target="_blank" rel="noopener">VLM check</a></div>
+        </div>
+      </div>
+      <p class="note">Fixed pipeline: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/pipeline/run_pipeline.py" target="_blank" rel="noopener">run_pipeline.py</a> · run record <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/pipeline_run.json" target="_blank" rel="noopener">pipeline_run.json</a> · full <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">repository folder</a>.</p>
+
+      <div class="tree">
+        <div><a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">hint-timing-sim/</a> &nbsp;· our reproducible slice</div>
+        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/README.md" target="_blank" rel="noopener">README.md</a> · <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/SELECTION_LOG.md" target="_blank" rel="noopener">SELECTION_LOG.md</a> — setup and decision log</div>
+        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/ais-ideation" target="_blank" rel="noopener">ais-ideation/</a> — idea generation, debate, judge pick</div>
+        <div>├─ simulate.py · sensitivity.py · eda_figure.py — simulation, sensitivity sweep, figures</div>
+        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/results" target="_blank" rel="noopener">results/</a> — CSVs, figures, review/advisory JSON</div>
+        <div>├─ <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim/pipeline" target="_blank" rel="noopener">pipeline/</a> — fixed orchestration script</div>
+        <div>└─ <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">REPORT_DRAFT.md</a> — internal draft, not for submission</div>
+      </div>
+
+      <h2>Module 1 · Ideation</h2>
+      <p>In <em>The AI Scientist</em> pipeline, <b>Ideation</b> is the entry gate where a broad research direction becomes a concrete, testable proposal rather than a vague wish list. The upstream system moves through four main stages:</p>
+
+      <div class="fig">
+        <img src="assets/ideation-upstream-flow.svg" alt="Module 1 ideation flow in the upstream pipeline: input and seeding, propose and archive, novelty filter, candidate selection">
+        <div class="cap">Figure 1. Module 1 ideation flow in the upstream pipeline (Lu et al., 2026): input and seeding, propose and archive, novelty filter, candidate selection.</div>
+      </div>
+
+      <div class="note"><b>Caveat:</b> novelty screening is not scientific validation. Checking literature databases helps avoid obvious duplication, but it cannot verify whether a hypothesis is scientifically sound or free of hidden flaws before experiments actually run.</div>
+
+      <h3>What we did: running our own ideation test</h3>
+      <p>To see how this stage behaves in practice — without requiring a massive computing cluster — we set up a lightweight version of the ideation module on a real educational research question: how to time hints effectively during learning (adaptive hint timing, a classic "assistance dilemma" in tutoring research; see Alam et al., 2023, AAAI).</p>
+
+      <div class="fig">
+        <img src="assets/ideation-ours-flow.svg" alt="Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection">
+        <div class="cap">Figure 2. Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection. Boundaries: provisional novelty check, advisory selection, and an untested hint-effect assumption.</div>
+      </div>
+
+      <div class="two">
+        <div class="panel paper">
+          <div class="lbl">What the paper says</div>
+          <ul>
+            <li>Phase 1: generate research ideas with reasoning, motivation and a proposed plan, then filter against the literature.</li>
+            <li>The paper has no separate "look at the data first" step; data inspection happens inside experiment nodes.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="lbl">How we ran it</div>
+          <ul>
+            <li>EDA in plain words: before choosing a question, look at the data first — how many students, what behaviours appear, and how they move from one state to another.</li>
+            <li>Calibrated on public TutorTrace telemetry: two introductory Python courses, 371 students, 10,590 segments; five behavioural states.</li>
+            <li>Three sandbox-scoped ideas generated; one OpenAlex novelty query each — all <em>partial</em> (Semantic Scholar returned 403, so the check is OpenAlex-only).</li>
+            <li>Two debaters plus a judge debated; the judge picked <code>adaptive_state_aware_hinting</code>. The human then confirmed the choice before any prototype was built.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fig">
+        <img src="assets/eda_overview.png" alt="Data overview: state share, transition probabilities, dwell time">
+        <div class="cap">State share, row-normalized transition probabilities, and dwell-time median/IQR, derived from the TutorTrace sequences. Raw 213&nbsp;MB telemetry is not committed.</div>
+      </div>
+
+      <h2>Module 2 · Running the experiments</h2>
+      <div class="two">
+        <div class="panel paper">
+          <div class="lbl">What the paper says</div>
+          <ul>
+            <li>Phase 2: a tree-based experimentation manager runs four stages — prototype, tuning, main agenda, ablation — with an LLM evaluator picking the best leaf to seed the next stage.</li>
+            <li>Our slice reaches only the Stage-1 prototype plus a one-factor sensitivity sweep; tuning, ablation and tree search are not started.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="lbl">How we ran it</div>
+          <ul>
+            <li>Five policies: immediate, delayed, none, adaptive_transition, adaptive_persist. Config: N=1000/policy, seed 42, 40-step cap, explicit assumption parameters.</li>
+            <li>Fixed pipeline chains simulate → sensitivity → draft check → review; completion is decided by rules (exit code + required artifacts present), not by a model call.</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Policy</th><th>Success rate</th><th>Mean steps</th><th>Mean hints</th><th>Mean struggle segments</th></tr>
+        <tr><td>immediate</td><td>0.374</td><td>32.054</td><td>11.565</td><td>11.565</td></tr>
+        <tr><td>adaptive_transition</td><td>0.239</td><td>34.923</td><td>0.820</td><td>13.843</td></tr>
+        <tr><td>delayed</td><td>0.237</td><td>35.133</td><td>0.616</td><td>14.027</td></tr>
+        <tr><td>adaptive_persist</td><td>0.221</td><td>35.321</td><td>0.000</td><td>14.133</td></tr>
+        <tr><td>none</td><td>0.226</td><td>35.495</td><td>0.000</td><td>14.259</td></tr>
+      </table>
+      <p class="note">This model only, not a pedagogical claim. <code>adaptive_persist</code> never fires: the calibrated chain has no same-state self-transition, so it collapses to <code>none</code>. The sensitivity sweep shows immediate ranks first across the whole grid; <code>adaptive_transition</code> edges delayed on most settings but reverses at the lowest solved-probability level, and the N=500 margin is not a robust dominance claim.</p>
+
+      <div class="fig">
+        <img src="assets/success_and_hints.png" alt="Success rate and per-student hint volume by policy">
+        <div class="cap">Success rate and per-student hint volume by policy. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/steps_box.png" alt="Steps-to-completion box plot for completed sessions">
+        <div class="cap">Steps-to-completion box plot for completed sessions. Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/summary.csv" target="_blank" rel="noopener">summary.csv</a>.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/sensitivity.png" alt="Success rate across the two assumption grids">
+        <div class="cap">Success rate across the two assumption grids (P(solved from testing) and hint-help mass). Data: <a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/results/sensitivity.csv" target="_blank" rel="noopener">sensitivity.csv</a>.</div>
+      </div>
+
+      <h2>Module 3 · Writing and reviewing</h2>
+      <div class="two">
+        <div class="panel paper">
+          <div class="lbl">What the paper says</div>
+          <ul>
+            <li>Phase 3: aggregate results and figures, produce a conference-style draft with reflection cycles, linter and VLM figure review.</li>
+            <li>Phase 4: an automated reviewer scores soundness, presentation and contribution and returns accept/reject.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="lbl">How we ran it</div>
+          <ul>
+            <li><a href="https://github.com/tesolchina/promptpraxis/blob/main/entries/entry-04/experiments/hint-timing-sim/REPORT_DRAFT.md" target="_blank" rel="noopener">Internal report draft</a> (marked not for submission); every number traced to committed CSVs.</li>
+            <li>Text review: deepseek-v3.2 and sonnet-5.5 scored Reject; opus-5.5 returned content but its JSON did not parse, so it was not scored.</li>
+            <li>VLM check: opus and haiku described the charts; sonnet returned an empty body twice (a recorded degradation).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Reviewer scores are advisory model outputs, not a venue decision. No real manuscript was reviewed; the draft is an internal report, not a submission manuscript.</p>
+
+      <h2>Where the person stays in the loop</h2>
+      <div class="lane">
+        <div class="lane-head">Upstream (Nature): end-to-end automatic</div>
+        <div class="nodes">
+          <div class="node gate"><div class="n-lbl">Setup, before the run</div><div class="n-txt">Human picks subfield/scaffold, model, idea, metric, stage order.</div></div>
+          <div class="node auto"><div class="n-lbl">Ideation → experiment</div><div class="n-txt">Fixed control flow; auto-confirming IO; structured evaluators advance the loop.</div></div>
+          <div class="node auto"><div class="n-lbl">Write-up → review</div><div class="n-txt">Draft, linter, VLM review run automatically; hard caps replace questions.</div></div>
+          <div class="node gate"><div class="n-lbl">After the run</div><div class="n-txt">Human reads the final manuscript and review.</div></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-head ours">Our slice: human-in-the-loop version</div>
+        <div class="nodes">
+          <div class="node gate"><div class="n-lbl">Direction &amp; selection</div><div class="n-txt">Model debate + judge advise; human confirms the chosen idea before prototyping.</div></div>
+          <div class="node adv"><div class="n-lbl">Model advisories</div><div class="n-txt">A/B fork, framing and decision calls solicit model advice; the human keeps the final call.</div></div>
+          <div class="node auto"><div class="n-lbl">Inside the loop</div><div class="n-txt">Fixed pipeline runs simulation, sensitivity, draft check, review; completion by rule.</div></div>
+          <div class="node gate"><div class="n-lbl">Forks &amp; read-out</div><div class="n-txt">Draft gaps, venue, experiment depth, Fork B or a fresh idea return to the human.</div></div>
+        </div>
+      </div>
+
+      <details>
+        <summary>Limits and boundaries</summary>
+        <div class="body">
+          <ul>
+            <li>Rule-based simulator with explicit assumption parameters; hint effect and completion are assumptions, not causal estimates.</li>
+            <li>No real subjects, no wet-lab work, no trained neural model; CPU-only sandbox.</li>
+            <li>No Fork B autonomous agent loop or tree search; this is a fixed-policy slice.</li>
+            <li>Novelty check is OpenAlex-only (S2 key returns 403).</li>
+            <li>The pipeline draft stage checks that an existing draft exists; it does not yet generate a draft from results.</li>
+            <li>Reviewer parse failures and the sonnet VLM empty-body path are recorded degradations, not hidden.</li>
+            <li>No submission or contact with any organiser has been made; any venue step needs explicit human authorisation first.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="cross">
+        <strong>For the next entry:</strong> which nodes can safely stay automatic, which must keep a human gate, and what form that human involvement should take (confirm, calibrate, decide, review) to make the pipeline produce better work — that is the open question this walkthrough sets up.
+      </div>
+
+      <footer>
+        <p>Series repository: <a href="https://github.com/tesolchina/promptpraxis">github.com/tesolchina/promptpraxis</a>. Upstream reference: Lu, C. et al. (2026), <i>Towards end-to-end automation of AI research</i>, Nature 651, 914–919. All assertions, experiments and outcomes in this entry are the author's own; they are not an endorsement by IEEE, IEEE ProComm, or IEEE as a whole.</p>
+      </footer>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  // Gate: SHA-256 check. HASH below reuses the Entry 3 preview password for now;
+  // replace with the new password's digest if a separate Entry 4 password is set.
+  var HASH = "1271e2d8d5c71196cfb4d28301ede1de50ea1a1721240269925aaff7f90fda40";
+  function sha256hex(s){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b), function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    });
+  }
+  window.e4unlock = function(){
+    var err = document.getElementById('e4err');
+    if (!window.crypto || !crypto.subtle) {
+      err.textContent = 'This browser cannot verify the password. Please use a current browser over https.';
+      err.style.display = 'block'; return;
+    }
+    sha256hex(document.getElementById('e4pass').value).then(function(h){
+      if (h === HASH) {
+        document.getElementById('e4gate').style.display = 'none';
+        document.getElementById('e4body').style.display = 'block';
+        try{sessionStorage.setItem('pp-e4','1');}catch(e){}
+        report();
+      } else { err.style.display = 'block'; }
+    });
+  };
+  try{ if(sessionStorage.getItem('pp-e4')==='1'){
+    document.getElementById('e4gate').style.display='none';
+    document.getElementById('e4body').style.display='block';
+  }}catch(e){}
+
+  function report(){
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var last = document.body.lastElementChild;
+    while (last && (last.tagName === 'SCRIPT' || last.tagName === 'FOOTER' || last.tagName === 'STYLE')) last = last.previousElementSibling;
+    if (last && last.getBoundingClientRect) {
+      var bottom = last.getBoundingClientRect().bottom + window.scrollY;
+      if (bottom > 200 && bottom < h) h = bottom;
+    }
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({type:'pp-height', height:h}, '*');
+    }
+  }
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'pp-need-height') report();
+  });
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) report(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
+  setTimeout(report, 600);
+  setTimeout(report, 1500);
+})();
+</script>
+<script src="https://workshops.aitutor.ink/blog-ieee/assets/series-toc.js"></script>
+</body>
+</html>
