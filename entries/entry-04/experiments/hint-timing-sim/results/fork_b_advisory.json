@@ -1,0 +1,115 @@
+{
+  "note": "Fork B re-evaluation advisory post gap-fill/multiseed/diagnostic; model outputs are advisory, the build decision stays with Simon.",
+  "context": "CPU-only sandbox; Fork A fixed pipeline already runs; simulator slice with explicit assumptions; internal/blog pilot.",
+  "advisors": {
+    "deepseek-v3.2": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "NOT_YET",
+        "rationale": [
+          "The current slice shows fundamental limitations that undermine its value as a foundation for Fork B: overlapping CIs for four policies indicate no meaningful differentiation, persist policy collapses by construction, and success rates are driven entirely by explicit assumptions rather than learned effects.",
+          "Fork B's agentic tree-search would waste cycles exploring a broken experimental space where most policies are indistinguishable and key mechanisms don't function as intended.",
+          "The pilot's internal/blog purpose requires demonstrating meaningful automated research decisions; Fork B built on this slice would likely generate trivial or nonsensical branching decisions."
+        ],
+        "slice_settled": "no",
+        "blocking_before_fork_b": [
+          "Meaningful policy differentiation: At least one non-immediate policy should show statistically distinguishable performance from others in the simulated environment.",
+          "Functional persist mechanism: The Markov chain must allow self-transitions in struggle states or the policy definition must be revised to work with the current chain structure.",
+          "Clearer experimental signal: Reduce CI overlaps through either larger N per seed, more seeds, or parameter adjustments that amplify policy differences while maintaining simulation plausibility."
+        ],
+        "minimal_prerequisites": [
+          "Adjust HINT_HELP_MASS or P_SOLVED_FROM_TESTING to create at least 0.05 absolute difference in success rates between two non-immediate policies with non-overlapping CIs.",
+          "Modify Markov chain to allow debugging->debugging and seekingHelp->seekingHelp transitions (even with low probability) to enable persist policy testing.",
+          "Run new multi-seed analysis with these adjustments to confirm policy differentiation exists.",
+          "Document why these parameter/chain adjustments are justified for the pilot's illustrative purpose."
+        ],
+        "fork_b_costs": [
+          "High LLM call volume: Tree-search with parallel candidates and LLM evaluators could require 50-100+ calls per experimental cycle.",
+          "Infrastructure complexity: Journal/agent state management adds significant code complexity and failure modes.",
+          "Runtime increase: From minutes (Fork A) to potentially hours due to sequential LLM calls and branching logic.",
+          "Gateway reliability dependence: Single gateway failures could abort entire runs mid-search."
+        ],
+        "risks": [
+          "Fork B generates meaningless research trajectories due to weak experimental signal in the base slice.",
+          "CPU runtime becomes prohibitive for iterative development without GPU acceleration.",
+          "Gateway rate limits or downtime stall the automated loop, violating autonomy requirement.",
+          "LLM evaluator decisions may be unstable or poorly aligned with research goals without careful prompt engineering.",
+          "The added complexity obscures the pilot's educational/blog demonstration value."
+        ],
+        "confidence": "4",
+        "caveats": [
+          "This recommendation assumes the pilot aims to demonstrate non-trivial automated research decisions; if the goal is merely to show any working tree-search regardless of scientific merit, Fork B could proceed now.",
+          "All success rates remain assumption-driven, not causally estimated from real data - this limitation is inherent to the CPU-only, no-real-data sandbox.",
+          "Even with adjustments, the slice will never achieve external validity; its value is purely as an internal demonstration of automated research mechanics.",
+          "The overlapping CIs might be acceptable if the research question were about equivalence testing rather than superiority, but the current analysis isn't framed that way."
+        ]
+      },
+      "raw": "```json\n{\n  \"recommendation\": \"NOT_YET\",\n  \"rationale\": [\n    \"The current slice shows fundamental limitations that undermine its value as a foundation for Fork B: overlapping CIs for four policies indicate no meaningful differentiation, persist policy collapses by construction, and success rates are driven entirely by explicit assumptions rather than learned effects.\",\n    \"Fork B's agentic tree-search would waste cycles exploring a broken experimental space where most policies are indistinguishable and key mechanisms don't function as intended.\",\n    \"The pilot's internal/blog purpose requires demonstrating meaningful automated research decisions; Fork B built on this slice would likely generate trivial or nonsensical branching decisions.\"\n  ],\n  \"slice_settled\": \"no\",\n  \"blocking_before_fork_b\": [\n    \"Meaningful policy differentiation: At least one non-immediate policy should show statistically distinguishable performance from others in the simulated environment.\",\n    \"Functional persist mechanism: The Markov chain must allow self-transitions in struggle states or the policy definition must be revised to work with the current chain structure.\",\n    \"Clearer experimental signal",
+      "error": null
+    },
+    "claude-sonnet-5.5": {
+      "ok": true,
+      "json_parsed": true,
+      "verdict": {
+        "recommendation": "NOT_YET",
+        "rationale": [
+          "The Fork A slice is mostly settled as a mechanical, reproducible pipeline: one command, saved run record and logs, multi-seed CIs, and a trigger diagnostic that explains why persist collapses to none (zero struggle self-transitions in the calibrated chain). The pipeline-shape goal of Entry 04 is largely met.",
+          "The remaining open items are about substrate and framing, not about missing agent machinery. The simulator has no counterfactual hint condition (HINT_HELP_MASS=0.45 and P_SOLVED_FROM_TESTING=0.15 are assumptions), uncertainty is seed-level over a simulated chain, and the immediate-policy lead is plausibly an artifact of the assumed 0.45 help mass applied at every struggle segment (11,565 of 11,565) rather than a finding about tutoring. An agentic tree search would optimize against these assumptions and amplify the artifact.",
+          "Four of five policy CIs overlap heavily, and persist is degenerate by construction (0 triggers). The current search space has essentially one live contrast (immediate vs. the rest) plus a null cluster, so there is little for a tree search, ablation generator, or LLM evaluator to usefully discriminate. Fork B on this substrate mostly buys more model calls over a mostly flat landscape.",
+          "Fork B's marginal value is demonstrating the upstream agentic shape (parallel nodes, LLM leaf evaluator, sub-stage goal proposal, backtracking). That is a legitimate pilot goal, but it should be built on a frozen, well-labeled substrate so that failures are attributable to the agent layer, not to simulator ambiguity.",
+          "Cost and failure surface are asymmetric: Fork B multiplies calls, retries, and Journal/state infrastructure on a single OpenAI-compatible gateway with no fallback. Reviews already showed fragility (opus JSON did not parse, VLM returned empty), which predicts structured-output failures inside an autonomous loop that cannot pause for a human.",
+          "CPU feasibility is not the blocker: the simulator is cheap and the search is gateway-bound, not compute-bound. So the gating question is evidence/framing and loop robustness, not hardware.",
+          "Internal/blog purpose favors honesty over escalation: a short, bounded closing of Fork A plus an explicit 'assumption-driven simulation' label is higher value than a heavier loop whose outputs still cannot support causal claims."
+        ],
+        "slice_settled": "no",
+        "blocking_before_fork_b": [
+          "Freeze the Fork A slice as a tagged baseline (code, config, seeds, run record, results table) so Fork B is compared against a fixed reference rather than a moving target.",
+          "Resolve or explicitly accept the persist degeneracy: either (a) document it as a known finding of the calibrated chain and exclude it from the agent's search space, or (b) define a variant policy that can fire on this chain (for example a time-in-struggle or cross-state-window rule). Otherwise the agent will repeatedly rediscover a dead branch.",
+          "Add a bounded sensitivity sweep over the two assumed parameters (HINT_HELP_MASS and P_SOLVED_FROM_TESTING) in the fixed pipeline, showing whether the immediate lead and the null cluster survive across plausible values. Without this, the evaluator has no basis to distinguish a robust effect from an assumption artifact.",
+          "State the claim boundary in the report: results are conditional on assumed hint effect and completion rate, uncertainty is seed-level only, and no causal or external-validity claim is made. The agent's evaluator rubric must encode this boundary so it cannot reward overclaiming.",
+          "Harden structured-output handling on the gateway (schema validation, bounded retries, fallback to rule-based completion/judging) because the autonomous loop cannot ask a human when a call fails or returns empty/unparseable output."
+        ],
+        "minimal_prerequisites": [
+          "Tagged, reproducible Fork A baseline with a single results table and run record.",
+          "Parameter sensitivity sweep (HINT_HELP_MASS, P_SOLVED_FROM_TESTING) completed and summarized in one figure/table.",
+          "Decision on persist: documented degenerate or replaced by a firing variant.",
+          "Hard budgets for Fork B: max nodes per stage, max depth, max total gateway calls, max wall-clock, max retries per call, with a deterministic stop and a final-report-on-budget-exhaustion behavior (no human prompts mid-run).",
+          "Structured-output contract for every LLM call (JSON schema, validator, retry cap, rule-based fallback) and a logged failure taxonomy.",
+          "A constrained, whitelisted action space for the agent (policy parameters, thresholds, seeds, ablations of defined mechanisms) so it cannot invent unsupported metrics or edit calibration data.",
+          "A Journal/log format that records every node, evaluator verdict, backtrack, and call count so the run is auditable after the fact.",
+          "Fixed seed policy and N per node so tree-search comparisons use the same CI methodology as Fork A (otherwise the evaluator will chase noise).",
+          "Pre-registered success criteria for the Fork B pilot itself (for example: completes N runs without human intervention, stays within call budget, does not select a leaf contradicting the sensitivity sweep)."
+        ],
+        "fork_b_costs": [
+          "Many more gateway calls: parallel candidates per stage x stages x evaluator calls x goal-proposal calls x retries, all through one gateway with rate/latency limits.",
+          "Agent infrastructure to build and maintain: tree/Journal state, node lifecycle, backtracking logic, parallel dispatch on CPU, resumability after gateway failure.",
+          "Evaluator reliability burden: an LLM leaf-picker over near-identical results (overlapping CIs) will be noisy; needs calibration against the rule-based judge.",
+          "Debugging cost: failures could originate in the simulator, the agent proposals, the evaluator, or the gateway; attribution is hard without a frozen baseline.",
+          "Token and latency cost scaling with tree width and depth; risk of runaway spend without hard caps.",
+          "Documentation and review overhead to keep an autonomous run interpretable for a blog audience."
+        ],
+        "risks": [
+          "Optimizing against assumptions: the agent finds 'improvements' that are artifacts of HINT_HELP_MASS or P_SOLVED_FROM_TESTING, producing confident but meaningless results.",
+          "Hypothesis-fishing: many generated ablations on a flat landscape yield spurious wins; without multiplicity control or the fixed-seed CI protocol, the loop launders noise into findings.",
+          "Gateway single point of failure: outages, empty responses, or unparseable JSON (already observed) can stall or corrupt an unattended run.",
+          "Autonomy without a human gate: no mid-run check means budget overrun or off-track branches are only caught after the fact, so hard caps and deterministic stops are mandatory.",
+          "Overclaiming in the blog: an agentic wrapper may make results look more authoritative than the evidence (simulated, assumption-driven, seed-level uncertainty) warrants.",
+          "Reviewer signal: both advisory text reviewers returned Reject; escalating complexity without strengthening evidence risks reproducing the same critique at higher cost.",
+          "Scope creep toward 'reproducing the upstream pipeline', which the pilot explicitly does not promise."
+        ],
+        "confidence": "4",
+        "caveats": [
+          "This is advisory, not a venue decision; the venue remains on HOLD and nothing here implies submission-readiness.",
+          "If the pilot's sole goal is to demonstrate the agentic loop shape (not to produce a defensible tutoring finding), a tightly budgeted Fork B could be started after only the baseline freeze and robustness hardening; the sensitivity sweep then becomes strongly recommended rather than strictly blocking. I weighted the evidence-quality concerns more heavily because the blog output will be read as a result.",
+          "Reviewer failures (opus JSON parse, empty VLM) are anecdotal evidence of gateway/structured-output fragility, not a measured failure rate; measure it before committing to a call-heavy loop.",
+          "I have no visibility into gateway quotas, rate limits, or per-call cost beyond 'one OpenAI-compatible gateway'; Fork B budgets should be set only after measuring these.",
+          "The advice assumes the TutorTrace calibration is otherwise sound; I did not assess calibration quality, only that struggle self-transitions are zero in the fitted chain.",
+          "Recommendation is NOT_YET rather than AFTER_SLICE because the needed work is small and bounded (days, not a new project), and a Fork B start immediately after those items is reasonable."
+        ]
+      },
+      "raw": "```json\n{\n  \"recommendation\": \"NOT_YET\",\n  \"rationale\": [\n    \"The Fork A slice is mostly settled as a mechanical, reproducible pipeline: one command, saved run record and logs, multi-seed CIs, and a trigger diagnostic that explains why persist collapses to none (zero struggle self-transitions in the calibrated chain). The pipeline-shape goal of Entry 04 is largely met.\",\n    \"The remaining open items are about substrate and framing, not about missing agent machinery. The simulator has no counterfactual hint condition (HINT_HELP_MASS=0.45 and P_SOLVED_FROM_TESTING=0.15 are assumptions), uncertainty is seed-level over a simulated chain, and the immediate-policy lead is plausibly an artifact of the assumed 0.45 help mass applied at every struggle segment (11,565 of 11,565) rather than a finding about tutoring. An agentic tree search would optimize against these assumptions and amplify the artifact.\",\n    \"Four of five policy CIs overlap heavily, and persist is degenerate by construction (0 triggers). The current search space has essentially one live contrast (immediate vs. the rest) plus a null cluster, so there is little for a tree search, ablation generator, or LLM evaluator to use",
+      "error": null
+    }
+  }
+}
