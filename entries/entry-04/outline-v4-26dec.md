@@ -7,13 +7,14 @@
 - Code v2 (template-free, agentic tree search): https://github.com/SakanaAI/AI-Scientist-v2 — Apache 2.0
 - Gibney, E. (2026). How AI slop is causing a crisis in computer science. *Nature News*. https://www.nature.com/articles/d41586-025-03967-9
 - Beel, J., Kan, M.-Y. & Baumgart, M. (2025). Evaluating Sakana's AI Scientist: bold claims, mixed results, and a promising future? arXiv:2502.14297 https://arxiv.org/abs/2502.14297
+- Alam, N., Maniktala, M., Mostafavi, B., Chi, M., & Barnes, T. (2023). Does knowing when help is needed improve subgoal hint performance in an intelligent data-driven logic tutor? *AAAI-23 Proceedings*, 15895–15902. https://ojs.aaai.org/index.php/AAAI/article/download/26887/26659 (verified; supports the adaptive-hint-timing topic)
 - Feishu draft: https://my.feishu.cn/docx/NC4Ud7RvRoUEwJxh80hcxsWlnIf
 - Code pass verified against shallow clones on 24 Dec 2026; notes in `notes/upstream-code-and-outputs-25dec.md`.
 
 ## Decisions to confirm before drafting
 
-- **Title.** Current heading "How can AI automate academic research?"; proposed replacement: "How can an AI agent conduct research autonomously?" — pending Simon's sign-off.
-- **Standfirst.** One sentence in the Entry 01–03 style, connecting the series through-line: Entries 01–03 handed the agent one bounded task each; this entry follows a system that claims the whole research lifecycle. Draft wording is still open; no Chinese remains in the entry body.
+- Title: **How can an AI agent conduct research autonomously?** (confirmed 26 Dec 2026; h1 updated in Feishu).
+- **Standfirst.** Confirmed draft wording in the Feishu doc ("New Standfirst" paragraph); one sentence in the Entry 01–03 style connecting the series through-line: Entries 01–03 handed the agent one bounded task each; this entry follows a system that claims the whole research lifecycle. No Chinese remains in the entry body.
 - **Co-author Cici LUO.** Only co-author for Entry 04 (Andy / Winnie do not appear). Portrait: `assets/cici-luo-portrait.jpg` (Feishu folder: https://my.feishu.cn/file/FDwsbUtDmoZrqNxI1TFcQV6onjf ). Profile: third-year undergraduate, Biology, Hong Kong Baptist University. Byline card after the standfirst: name, role line, one-line bio.
 - **Language.** All Chinese is removed from the entry body; Chinese notes stay in internal planning docs only.
 
@@ -31,6 +32,8 @@
 - **Visual V1:** two-column comparison — three bounded-task cards (Entries 01–03) vs a lifecycle arrow (idea → novelty check → experiment → manuscript → review).
 
 ## Part 2 · Module 1 — Ideation
+
+**Draft status (26 Dec, Feishu rev 826):** latest prose in the Feishu doc — upstream four stages (input/seeding, idea proposal and archiving, novelty filtering and verification, candidate selection) + novelty ≠ validation caveat; our own four-step run (topic, generation/reflection, literature check, debate/selection) + three boundaries. Extracted draft state and gateway Gemini check: `notes/gemini-share-draft-26dec.md`.
 
 - What the module does: grow an archive of research directions and hypotheses inside a user-specified ML subfield; each idea carries a title, the reasoning, why it matters, and a proposed experimental plan.
 - Novelty check against the literature: Semantic Scholar API; OpenAlex noted as an alternative to verify.
@@ -81,6 +84,7 @@
 - Decide run scope: full replication vs reviewer-only or single-stage slice; pick starting subfield and venue.
 - Confirm provider/model and API access for the run; set up the sandbox/container.
 - Redraw V1, V2, V3, V6 ourselves; no copied figure from the paper.
-- Verify citation metadata: Lu et al. pages; Gibney Nature News date and title; Beel et al. arXiv details.
+- Verify citation metadata: Lu et al. pages; Gibney Nature News date and title; Beel et al. arXiv details; the ITS meta-analysis suggested by Gemini (Ma et al. 2014) before it goes into the entry.
+- Feishu cleanup: move the Part 1 recap/scope/audience/Visual V1 bullets currently sitting under Part 2 back to Part 1.
 - Cici LUO portrait and bio done (third-year Biology undergraduate, HKBU); finish the standfirst.
 - Move the old 18 Dec draft's biology Part 5 and appendix to Entry 05 materials; remove from the Entry 04 body.
