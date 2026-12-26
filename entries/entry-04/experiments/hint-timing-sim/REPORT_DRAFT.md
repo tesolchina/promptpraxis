@@ -150,6 +150,24 @@ Stage-1 observations (this model only, not a pedagogical claim):
   steps in the same struggle state" never occurs. It collapses to `none`. This
   is a property of the observed transitions, not a tuned outcome.
 
+**Trigger diagnostic (seed 42, N=1000, same random stream as the base run;
+`results/policy_diagnostic.csv`, `results/policy_diagnostic.json`).** Counts of
+how often each trigger condition actually fires, to check the rule behaviour
+rather than to add a new comparison:
+
+- `immediate` fires on every struggle segment (11,565 hints over 11,565
+  struggle segments; 1.000 per segment).
+- `delayed` fires 616 times, all on a **cross-state** move
+  (debugging↔seekingHelp); 0 fires on a same-state repeat. Because the chain
+  has no struggle self-transition, two consecutive struggle segments can only
+  occur across the two struggle states.
+- `adaptive_transition` fires 820 times, each with `prev == testing`.
+- `adaptive_persist` has 0 candidate triggers (no struggle self-transition in
+  the chain); it stays at 0 hints.
+
+These counts diagnose the simulator's own rules; they do not change the
+success-rate conclusions above.
+
 ### 5.2 Sensitivity sweep
 
 - **Immediate** ranks first across the whole tested grid.
@@ -229,7 +247,7 @@ Stage-1 observations (this model only, not a pedagogical claim):
 ## 9. Provenance
 
 - Code: `extract_transitions.py`, `eda_figure.py`, `simulate.py`,
-  `sensitivity.py`, `multiseed.py`.
+  `sensitivity.py`, `multiseed.py`, `diagnostic.py`.
 - Ideation: `ais-ideation/`; debate: `ais-ideation/debate_select.py`.
 - Review probe: `ais-review/probe_gateway.py`.
 - Decision record: `SELECTION_LOG.md`; outputs: `results/`.

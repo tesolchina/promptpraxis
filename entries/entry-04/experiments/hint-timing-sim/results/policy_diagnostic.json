@@ -1,0 +1,85 @@
+{
+  "seed": 42,
+  "n": 1000,
+  "max_steps": 40,
+  "p_solved_from_testing": 0.15,
+  "hint_help_mass": 0.45,
+  "chain_facts": {
+    "struggle_self_transitions": {
+      "seekingHelp": 0,
+      "debugging": 0
+    },
+    "struggle_cross_transitions": {
+      "debugging_to_seekingHelp": 165,
+      "seekingHelp_to_debugging": 15
+    },
+    "note": "Persist requires a struggle self-transition; both are 0 in the calibrated chain, so persist never fires. Cross struggle moves exist, so delayed's consecutive counter can span states."
+  },
+  "per_policy": [
+    {
+      "policy": "immediate",
+      "n": 1000,
+      "success_rate": 0.374,
+      "hints_total": 11565,
+      "hints_per_session": 11.565,
+      "struggle_segs_total": 11565,
+      "hints_per_struggle_seg": 1.0,
+      "persist_candidates": 0,
+      "transition_candidates": 0,
+      "delayed_cross_state_fires": 0,
+      "delayed_same_state_fires": 0
+    },
+    {
+      "policy": "delayed",
+      "n": 1000,
+      "success_rate": 0.237,
+      "hints_total": 616,
+      "hints_per_session": 0.616,
+      "struggle_segs_total": 14027,
+      "hints_per_struggle_seg": 0.044,
+      "persist_candidates": 0,
+      "transition_candidates": 0,
+      "delayed_cross_state_fires": 616,
+      "delayed_same_state_fires": 0
+    },
+    {
+      "policy": "none",
+      "n": 1000,
+      "success_rate": 0.226,
+      "hints_total": 0,
+      "hints_per_session": 0.0,
+      "struggle_segs_total": 14259,
+      "hints_per_struggle_seg": 0.0,
+      "persist_candidates": 0,
+      "transition_candidates": 0,
+      "delayed_cross_state_fires": 0,
+      "delayed_same_state_fires": 0
+    },
+    {
+      "policy": "adaptive_transition",
+      "n": 1000,
+      "success_rate": 0.239,
+      "hints_total": 820,
+      "hints_per_session": 0.82,
+      "struggle_segs_total": 13843,
+      "hints_per_struggle_seg": 0.059,
+      "persist_candidates": 0,
+      "transition_candidates": 820,
+      "delayed_cross_state_fires": 0,
+      "delayed_same_state_fires": 0
+    },
+    {
+      "policy": "adaptive_persist",
+      "n": 1000,
+      "success_rate": 0.221,
+      "hints_total": 0,
+      "hints_per_session": 0.0,
+      "struggle_segs_total": 14133,
+      "hints_per_struggle_seg": 0.0,
+      "persist_candidates": 0,
+      "transition_candidates": 0,
+      "delayed_cross_state_fires": 0,
+      "delayed_same_state_fires": 0
+    }
+  ]
+}
