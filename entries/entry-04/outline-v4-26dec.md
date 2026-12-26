@@ -14,7 +14,7 @@
 
 - **Title.** Current heading "How can AI automate academic research?"; proposed replacement: "How can an AI agent conduct research autonomously?" — pending Simon's sign-off.
 - **Standfirst.** One sentence in the Entry 01–03 style, connecting the series through-line: Entries 01–03 handed the agent one bounded task each; this entry follows a system that claims the whole research lifecycle. Draft wording is still open; no Chinese remains in the entry body.
-- **Co-author Cici LUO.** Only co-author for Entry 04 (Andy / Winnie do not appear). Pen-and-ink portrait ready, matching the Andy/Winnie style: `assets/cici-luo-portrait.jpg` (Feishu folder: https://my.feishu.cn/file/FDwsbUtDmoZrqNxI1TFcQV6onjf ). Short profile line (role, department, bio) still to be supplied before the byline block is built after the standfirst.
+- **Co-author Cici LUO.** Only co-author for Entry 04 (Andy / Winnie do not appear). Portrait: `assets/cici-luo-portrait.jpg` (Feishu folder: https://my.feishu.cn/file/FDwsbUtDmoZrqNxI1TFcQV6onjf ). Profile: third-year undergraduate, Biology, Hong Kong Baptist University. Byline card after the standfirst: name, role line, one-line bio.
 - **Language.** All Chinese is removed from the entry body; Chinese notes stay in internal planning docs only.
 
 ## What v4 changes from v3
@@ -82,5 +82,5 @@
 - Confirm provider/model and API access for the run; set up the sandbox/container.
 - Redraw V1, V2, V3, V6 ourselves; no copied figure from the paper.
 - Verify citation metadata: Lu et al. pages; Gibney Nature News date and title; Beel et al. arXiv details.
-- Cici LUO portrait done; profile line (role, department, bio) still to supply; finish the standfirst.
+- Cici LUO portrait and bio done (third-year Biology undergraduate, HKBU); finish the standfirst.
 - Move the old 18 Dec draft's biology Part 5 and appendix to Entry 05 materials; remove from the Entry 04 body.
