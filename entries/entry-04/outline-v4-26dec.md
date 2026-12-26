@@ -41,7 +41,7 @@
 - v2 path: `perform_ideation_temp_free.py` — a topic Markdown (Title / Keywords / TL;DR / Abstract) seeds ideation JSON; no starting template.
 - Models in the template-free system: o3 for ideation and code critique, Claude Sonnet 4 for code generation, GPT-4o for vision-language tasks, o4-mini for review.
 - What the module does not do: it does not validate the idea's correctness; a known field idea can be re-proposed as novel (see Beel et al. 2025 audit, below).
-- **Visual V2:** ideation flow — topic/subfield → idea archive → novelty check → candidates passed to experiments.
+- **Visual V2:** ideation flow — topic/subfield → idea archive → novelty check → candidates passed to experiments. **Done (26 Dec):** redrawn as our own SVG/PNG, placed in Feishu Part 2 (Fig. 1 upstream, Fig. 2 our run); assets in `assets/`, mirror `blog-site/ieee/assets/`. See `notes/ideation-flow-figures-26dec.md`.
 
 ## Part 3 · Module 2 — Experiments
 
@@ -83,7 +83,7 @@
 
 - Decide run scope: full replication vs reviewer-only or single-stage slice; pick starting subfield and venue.
 - Confirm provider/model and API access for the run; set up the sandbox/container.
-- Redraw V1, V2, V3, V6 ourselves; no copied figure from the paper.
+- Redraw V1, V3, V6 ourselves; no copied figure from the paper. V2 (ideation flow) done 26 Dec.
 - Verify citation metadata: Lu et al. pages; Gibney Nature News date and title; Beel et al. arXiv details; the ITS meta-analysis suggested by Gemini (Ma et al. 2014) before it goes into the entry.
 - Feishu cleanup: move the Part 1 recap/scope/audience/Visual V1 bullets currently sitting under Part 2 back to Part 1.
 - Cici LUO portrait and bio done (third-year Biology undergraduate, HKBU); finish the standfirst.

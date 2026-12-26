@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="100%" role="img" aria-label="Our ideation experiment: starting topic, generate and reflect, literature check, debate and selection; with three boundary notes">
+  <style>
+    text{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;fill:#333}
+    .title{font-size:17px;font-weight:700}
+    .box{fill:#ECECFF;stroke:#9370DB;stroke-width:1px}
+    .box-title{font-size:13px;font-weight:700;fill:#004270}
+    .body{font-size:11.5px}
+    .arrow{stroke:#333;stroke-width:1.2;fill:none}
+    .strip{fill:#f1f6fa;stroke:#006699;stroke-width:1px}
+    .strip-text{font-size:11.5px;fill:#1f2d3a}
+  </style>
+
+  <text x="30" y="30" class="title">Our ideation experiment — a lightweight sandbox pass</text>
+
+  <!-- Box 1 -->
+  <rect class="box" x="30" y="60" width="200" height="180" rx="10"/>
+  <text x="46" y="86" class="box-title">1 · Starting topic</text>
+  <text x="46" y="116" class="body">
+    <tspan x="46" dy="0">A brief on when and how</tspan>
+    <tspan x="46" dy="17">hints should be delivered</tspan>
+    <tspan x="46" dy="17">to learners to be most</tspan>
+    <tspan x="46" dy="17">effective</tspan>
+  </text>
+
+  <!-- Box 2 -->
+  <rect class="box" x="270" y="60" width="200" height="180" rx="10"/>
+  <text x="286" y="86" class="box-title">2 · Generate &amp; reflect</text>
+  <text x="286" y="116" class="body">
+    <tspan x="286" dy="0">deepseek-v3.2 drafts three</tspan>
+    <tspan x="286" dy="17">candidate research ideas</tspan>
+    <tspan x="286" dy="24">One self-reflection pass:</tspan>
+    <tspan x="286" dy="17">critique and refine proposals</tspan>
+  </text>
+
+  <!-- Box 3 -->
+  <rect class="box" x="510" y="60" width="200" height="180" rx="10"/>
+  <text x="526" y="86" class="box-title">3 · Literature check</text>
+  <text x="526" y="116" class="body">
+    <tspan x="526" dy="0">Semantic Scholar returned</tspan>
+    <tspan x="526" dy="17">a 403 access error</tspan>
+    <tspan x="526" dy="24">Fell back to OpenAlex alone;</tspan>
+    <tspan x="526" dy="17">all checks marked partial</tspan>
+  </text>
+
+  <!-- Box 4 -->
+  <rect class="box" x="750" y="60" width="180" height="180" rx="10"/>
+  <text x="766" y="86" class="box-title">4 · Debate &amp; selection</text>
+  <text x="766" y="116" class="body">
+    <tspan x="766" dy="0">Two debaters argue</tspan>
+    <tspan x="766" dy="17">strengths and weaknesses</tspan>
+    <tspan x="766" dy="24">Judge picks</tspan>
+    <tspan x="766" dy="17">adaptive_state_aware_hinting</tspan>
+  </text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M230 150 L262 150" marker-end="url(#ah)"/>
+  <path class="arrow" d="M470 150 L502 150" marker-end="url(#ah)"/>
+  <path class="arrow" d="M710 150 L742 150" marker-end="url(#ah)"/>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- Boundary strip -->
+  <rect class="strip" x="30" y="278" width="900" height="52" rx="10"/>
+  <text x="50" y="300" class="strip-text">
+    <tspan x="50" dy="0">Boundaries: novelty checks depend on live database access and are provisional signals · the judge's pick is advisory, not ground truth ·</tspan>
+    <tspan x="50" dy="18">the selected direction rests on an assumed hint-effect model; no experiments have been run yet.</tspan>
+  </text>
+</svg>
