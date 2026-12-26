@@ -1,6 +1,6 @@
 {
-  "status": "AWAITING_SIMON",
-  "consecutive_wait_rounds": 2,
+  "status": "BLOCKED",
+  "consecutive_wait_rounds": 3,
   "updated": "2026-12-26",
   "blockers": [
     "Fork B: build decision — two-model advisory NOT_YET; awaiting Simon's call to hold Fork A or authorize a bounded Fork B prototype",
@@ -8,10 +8,10 @@
   ],
   "last_fact_check": {
     "date": "2026-12-26",
-    "venue_official_cfp": "no update vs wait round 1",
+    "venue_official_cfp": "no update vs wait round 2",
     "aied_2027": "official site rechecked: main track CFP published; abstracts due 22 Jan 2027 confirmed; full-paper deadline still not separately listed",
     "edm_2027": "official CFP not published; third-party aggregate dates remain unverified",
     "ls_2027": "CFP not published"
   },
-  "note": "No new authorization this round (issue, Feishu, remote checked). Authorized items complete. No pipeline rerun to chase a result. Two consecutive rounds on the same blockers; next unchanged round marks BLOCKED per rule. Model advisories are not venue decisions."
+  "note": "BLOCKED per rule: three consecutive rounds on the same blockers with no new authorization. Authorized items complete; no pipeline rerun to chase a result. Stand by for Simon's decision on Fork B and venue; model advisories are not venue decisions. No further autonomous action on this slice until a new authorization arrives."
 }
