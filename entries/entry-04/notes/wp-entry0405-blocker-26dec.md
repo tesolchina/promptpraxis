@@ -1,9 +1,31 @@
-# WP wrapper pages for Entry 04 / 05 — blocked on Cloudflare challenge (26 Dec 2026)
+# WP wrapper pages for Entry 04 / 05 — RESOLVED, drafts live (26 Dec 2026)
 
 ## Goal
 
 Add Entry 04 and Entry 05 to the series and create two password-protected WP
 pages on `procomm.ieee.org`, via the WP REST API (no headless-browser editing).
+
+## Resolution (26 Dec round)
+
+The write went out from Simon's MacBook (office IP), not the VM. The VM egress
+still hits the CF challenge, but the Mac reaches the WP app layer directly.
+The local Mac `~/Documents/simongtd/docs/IEEEWordpress/credentials.md` held a
+stale nonce; refreshing cookie/nonce from the Feishu credentials doc (rev 11)
+fixed the `rest_cookie_invalid_nonce` 403.
+
+- WP draft pages created via REST (parent 14006, `status=draft`):
+  - **14218** slug `entry04` — *How can an AI agent conduct research on AI autonomously*
+  - **14219** slug `entry05` — *How to leverage an automated research pipeline with human in the loop*
+  - Wrapper mirrors 14120: inline CSS + one `iframe#pp-entry-frame` + postMessage
+    height-adaptation script. Verified read-back with `context=edit`: slug/parent/
+    title/iframe src all match.
+- Static embeds deployed to corgent ECS `/var/www/blog.ieee/ieee/` via Cloud
+  Assistant base64 chunks; remote md5 matches local:
+  - `04-embed.html` 11464B md5 `f5ac0112e5304cf9edacb12e63b33c5d` → live 200
+  - `05-embed.html` 11728B md5 `7e6930c45be62d7ac9ac01449635cd5c` → live 200
+  - iframe srcs: `…/04-embed.html?v=1`, `…/05-embed.html?v=1`.
+- Build script (Mac workspace, not in repo): `wp0405/create_pages.py`; ECS
+  upload script: `wp/upload_0405.py`.
 
 ## Verified facts (read-only, anonymous REST + local repo)
 
@@ -80,21 +102,22 @@ Embed source already committed to `procomm-microlearning` (mirror) at
 `blog-site/ieee/04-embed.html`, `05-embed.html`; pre-title backups in
 `blog-site/ieee/versions/`.
 
-## Decisions pending Simon (not acted on)
+## Decisions still pending Simon (not acted on)
 
-1. **Status**: create as `draft` now, or `publish` alongside the frontend gate?
-   (Static embed 404 until deployed, so a published wrapper would show an empty
-   iframe behind the gate.)
-2. **Password protection**: keep the existing series pattern — frontend SHA-256
-   gate inside the embed — or use a WP native `post_password`?
-3. **Password**: do 04/05 keep the Entry 3 preview password digest, or get a
-   separate new password (plaintext needed to recompute the SHA-256 HASH)?
+1. **Publish go**: both wrappers are `draft`; publish only on explicit go. The
+   static embeds are already live, so a published wrapper will load real content.
+2. **Password protection**: current pattern is the frontend SHA-256 gate inside
+   the embed (same as 03); confirm whether any WP native `post_password` is also
+   wanted on the wrapper.
+3. **Password**: 04/05 currently reuse the Entry 3 preview password digest; a
+   separate new password needs plaintext to recompute the SHA-256 HASH.
 4. TOC on the WP parent/menu: the embed TOC already lists 04/05; confirm whether
    any WP nav menu also needs the two links.
 
-## Recovery path
+## Prior blocker notes (kept for reference)
 
-Once the CF challenge clears for this egress (or a clean browser session supplies
-fresh cookie + nonce / cf_clearance): run the create script with `--apply`, then
-read back with `context=edit` to verify slug/parent/status/iframe; deploy the
-04/05 static embeds before any publish.
+Earlier rounds could not POST: VM egress was CF-challenged, and the stale local
+nonce caused `rest_cookie_invalid_nonce`. Resolved via Mac egress + refreshed
+credentials (see Resolution above). Do not retry a scripted login POST
+(Wordfence lockout risk); refresh cookie/nonce from the Feishu doc only on a
+403 / non-JSON block page.
