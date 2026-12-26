@@ -1,6 +1,6 @@
 {
   "status": "AWAITING_SIMON",
-  "consecutive_wait_rounds": 1,
+  "consecutive_wait_rounds": 2,
   "updated": "2026-12-26",
   "blockers": [
     "Fork B: build decision — two-model advisory NOT_YET; awaiting Simon's call to hold Fork A or authorize a bounded Fork B prototype",
@@ -8,10 +8,10 @@
   ],
   "last_fact_check": {
     "date": "2026-12-26",
-    "venue_offical_cfp": "no update vs #97 survey",
-    "aied_2027": "abstracts due 22 Jan 2027 confirmed on official site; full-paper deadline not yet published",
-    "edm_2027": "official CFP not published; third-party aggregate dates (abstract 8 Feb 2027, full/short/industry 15 Feb 2027, notification 6 Apr 2027) remain unverified",
+    "venue_official_cfp": "no update vs wait round 1",
+    "aied_2027": "official site rechecked: main track CFP published; abstracts due 22 Jan 2027 confirmed; full-paper deadline still not separately listed",
+    "edm_2027": "official CFP not published; third-party aggregate dates remain unverified",
     "ls_2027": "CFP not published"
   },
-  "note": "No new authorization this round. Authorized items (gap-fill, venue read-only survey, CPU-only multiseed/diagnostic) are complete. No pipeline rerun to chase a result. Model advisories are not venue decisions."
+  "note": "No new authorization this round (issue, Feishu, remote checked). Authorized items complete. No pipeline rerun to chase a result. Two consecutive rounds on the same blockers; next unchanged round marks BLOCKED per rule. Model advisories are not venue decisions."
 }
