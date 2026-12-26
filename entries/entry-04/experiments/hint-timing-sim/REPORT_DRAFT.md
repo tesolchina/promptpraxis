@@ -77,7 +77,11 @@ Five policies were implemented in `simulate.py` and run with the same seed and
 student count:
 
 - **immediate** — hint every time a struggle state is entered.
-- **delayed** — hint only after two consecutive struggle segments.
+- **delayed** — hint only after two consecutive struggle segments. The
+  consecutive-struggle counter accumulates within the struggle set
+  `{debugging, seekingHelp}`, so a `debugging → seekingHelp` (or reverse) run
+  still counts as consecutive; the counter resets as soon as the session enters a
+  non-struggle state (`thinking`, `implementing`, `testing`).
 - **none** — no hint; final feedback only.
 - **adaptive_transition** — hint when a struggle state follows a testing segment
   (a test failure just led into struggle).
@@ -104,6 +108,12 @@ text reviewer returning a structured JSON score form (v1 style). See
 Config (`results/meta.json`): N=1000/policy, seed 42, max 40 steps,
 `P_SOLVED_FROM_TESTING=0.15`, `HINT_HELP_MASS=0.45`.
 
+**Definition of success.** A session is marked solved when it reaches the
+`testing` state and the solve draw under `P_SOLVED_FROM_TESTING=0.15` succeeds;
+if the session reaches the 40-step cap without that draw succeeding, it is
+counted as not solved. Success rate = solved sessions / N. Steps, hints and
+struggle segments are counted over all sessions, solved or not.
+
 | policy | success rate | mean steps | mean hints | mean struggle segments |
 | --- | --- | --- | --- | --- |
 | immediate | 0.374 | 32.054 | 11.565 | 11.565 |
@@ -111,6 +121,25 @@ Config (`results/meta.json`): N=1000/policy, seed 42, max 40 steps,
 | delayed | 0.237 | 35.133 | 0.616 | 14.027 |
 | adaptive_persist | 0.221 | 35.321 | 0.000 | 14.133 |
 | none | 0.226 | 35.495 | 0.000 | 14.259 |
+
+**Multi-seed spread (six seeds `[42, 1, 2, 3, 4, 5]`, N=1000/policy;
+`results/multiseed_summary.csv`).** The base run above is a single seed. The
+table below reports the across-seed mean and a 95% interval
+(mean ± 1.96·SEM across seeds). This interval measures random-seed variability
+of the simulator only; it is **not** a student-level confidence interval, and it
+says nothing about real learners.
+
+| policy | success rate, mean [95% seed CI] | mean hints, mean [95% seed CI] |
+| --- | --- | --- |
+| immediate | 0.409 [0.390, 0.428] | 11.29 [11.15, 11.43] |
+| delayed | 0.225 [0.216, 0.235] | 0.60 [0.58, 0.62] |
+| none | 0.220 [0.212, 0.228] | 0.00 [0.00, 0.00] |
+| adaptive_transition | 0.226 [0.218, 0.234] | 0.80 [0.78, 0.82] |
+| adaptive_persist | 0.206 [0.197, 0.216] | 0.00 [0.00, 0.00] |
+
+The four non-`immediate` success intervals overlap heavily. `adaptive_transition`
+edges `delayed` in 4 of 6 seeds, but the gap is within seed noise; the
+multi-seed run does **not** support a robust advantage over `delayed`.
 
 Stage-1 observations (this model only, not a pedagogical claim):
 
@@ -132,7 +161,8 @@ Stage-1 observations (this model only, not a pedagogical claim):
 - `adaptive_transition` beats `delayed` at 4 of 5 solved-probability levels and
   at all 5 hint-mass levels, but the edge is modest and reverses at the lowest
   `P_SOLVED_FROM_TESTING=0.05` (0.058 vs delayed 0.074). With N=500 this is
-  **not a robust dominance claim**.
+  **not a robust dominance claim**; the six-seed check in §5.1 reaches the same
+  conclusion — the transition-vs-delayed gap sits within seed-to-seed noise.
 - `adaptive_persist` tracks `none` across the grid: it rarely fires because the
   calibrated chain has no struggle-state self-transitions.
 
@@ -161,8 +191,20 @@ Stage-1 observations (this model only, not a pedagogical claim):
 - The transition matrix is calibrated on observed sequences; the source data has
   no counterfactual hint condition, so the **hint effect is an explicit
   assumption** (`HINT_HELP_MASS`), not a measured causal effect.
+- How a hint shifts the next-state distribution: when a hint fires, the next
+  state row is a mixture `(1 − HINT_HELP_MASS) × observed empirical row +
+  HINT_HELP_MASS × helper row`. The helper row puts 0.6 mass on `implementing`
+  and 0.4 on `testing`; with `HINT_HELP_MASS=0.45`, 45% of the next-step mass
+  is pulled toward these productive states and 55% keeps the empirical row. The
+  `none` policy never mixes, so it always follows the empirical row. This
+  steering is the assumed hint model; it is not measured from a real intervention.
 - Completion from a testing segment (`P_SOLVED_FROM_TESTING`) is also an
   assumption; absolute success rates depend on it.
+- The 40-step cap (`MAX_STEPS=40`) is a working cutoff, not a value calibrated
+  from real session lengths: the committed derived tables store per-state dwell
+  times only, not a whole-session step-count distribution. Sessions reaching the
+  cap are counted as not solved. A real session-length distribution should set
+  this cap in any future run.
 - This is a fixed-policy simulator, not yet the autonomous AI Scientist agent
   loop. The slice validates the loop, metrics and figures, **not** a validated
   pedagogical claim.
@@ -187,7 +229,7 @@ Stage-1 observations (this model only, not a pedagogical claim):
 ## 9. Provenance
 
 - Code: `extract_transitions.py`, `eda_figure.py`, `simulate.py`,
-  `sensitivity.py`.
+  `sensitivity.py`, `multiseed.py`.
 - Ideation: `ais-ideation/`; debate: `ais-ideation/debate_select.py`.
 - Review probe: `ais-review/probe_gateway.py`.
 - Decision record: `SELECTION_LOG.md`; outputs: `results/`.
