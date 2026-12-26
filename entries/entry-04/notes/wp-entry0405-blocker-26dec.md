@@ -44,12 +44,41 @@ not a credential failure. Per the skill, do **not** retry a scripted login POST
 (Wordfence lockout risk); refresh cookie/nonce from the Feishu credentials doc
 only when calls return 403 / a non-JSON block page.
 
+### Additional egress tried this round (26 Dec, no headless browser)
+
+- VM `curl`/`urllib` with cookie + nonce + browser UA + wp-admin Referer → 403
+  `cf-mitigated: challenge` ("Just a moment…"); VM gost proxy `127.0.0.1:8118`
+  also times out (HTTP 000).
+- Simon's MacBook (office/home IP 221.127.162.249) and the Windows office box:
+  TCP/TLS handshake completes, but the HTTP layer hangs to a 15–25 s timeout
+  (HTTP 000, no response headers), with and without a browser UA; system proxy
+  is disabled on Windows (`ProxyEnable=0`, no PAC).
+- Both mainland ECS instances (corgent `i-7xv0wk4kg9cuan9m8is6`, pretutor
+  `i-7xv28gfgutmcsr325k92`) return 504 or hang to timeout.
+- The server-side reader (`web_fetch`) still passes CF and reads anonymous REST
+  JSON, but cannot issue a POST write.
+
+So every command-line egress available here fails before reaching the WP write
+layer; only a real browser session that clears the Turnstile JS challenge can
+POST. That conflicts with the "no headless browser" instruction, so the write
+is parked rather than force-completed.
+
 ## Prepared, not applied
 
 A draft-only create script is ready and passes dry-run (two payloads built,
 1224 bytes wrapper each): parent 14006, slugs `entry04`/`entry05`, status
 `draft`, wrapper mirroring 14120 (iframe + postMessage height script). Default
 `draft` because the skill rule is: publish only on Simon's explicit go.
+
+Working titles (set by Simon, applied to the embed H1, browser `<title>`, and
+both TOC entries; create script `ENTRIES` titles match):
+
+- entry04: **How can an AI agent conduct research on AI autonomously**
+- entry05: **How to leverage an automated research pipeline with human in the loop**
+
+Embed source already committed to `procomm-microlearning` (mirror) at
+`blog-site/ieee/04-embed.html`, `05-embed.html`; pre-title backups in
+`blog-site/ieee/versions/`.
 
 ## Decisions pending Simon (not acted on)
 
