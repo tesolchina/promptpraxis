@@ -1,0 +1,16 @@
+{
+  "n_per_seed": 1000,
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "max_steps": 40,
+  "p_solved_from_testing": 0.15,
+  "hint_help_mass": 0.45,
+  "interval": "mean +/- 1.96*SEM across seeds; seed-to-seed variability only, not a student-level CI.",
+  "note": "Hint effect is an explicit assumption; no causal estimate in the source data."
+}
