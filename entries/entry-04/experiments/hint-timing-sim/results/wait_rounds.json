@@ -1,6 +1,6 @@
 {
   "status": "BLOCKED",
-  "consecutive_wait_rounds": 4,
+  "consecutive_wait_rounds": 5,
   "updated": "2026-12-26",
   "blockers": [
     "Fork B: build decision — two-model advisory NOT_YET; awaiting Simon's call to hold Fork A or authorize a bounded Fork B prototype",
@@ -8,12 +8,12 @@
   ],
   "last_fact_check": {
     "date": "2026-12-26",
-    "scope": "issue #34 comments, Feishu experiment doc rev 264, local vs remote sha",
-    "new_authorization": "none — no Simon comment or decision in the issue; Feishu tail still ends at wait round 3 BLOCKED; local and remote main aligned",
+    "scope": "issue #34 comments (72, all tesolchina agent account; no Simon comment), Feishu experiment doc rev 266, local vs remote main sha 9b311c7",
+    "new_authorization": "none — no Simon decision or authorization in the issue; Feishu tail ends at the WP 04/05 wrappers note; local and remote main aligned",
     "venue_official_cfp": "not re-surveyed this round; carry over wait round 3 figures",
     "aied_2027": "main track CFP published; abstracts due 22 Jan 2027 confirmed; full-paper deadline still not separately listed",
     "edm_2027": "official CFP not published; third-party aggregate dates remain unverified",
     "ls_2027": "CFP not published"
   },
-  "note": "BLOCKED, wait round 4: same two blockers with no new authorization. Authorized items complete; no pipeline rerun to chase a result. Stand by for Simon's decision on Fork B and venue; model advisories are not venue decisions. No further autonomous action on this slice until a new authorization arrives."
+  "note": "BLOCKED, wait round 5: same two blockers with no new authorization. Authorized items complete; no pipeline rerun to chase a result. Stand by for Simon's decision on Fork B and venue; model advisories are not venue decisions. No further autonomous action on this slice until a new authorization arrives."
 }
