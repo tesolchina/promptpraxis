@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry 3 — Reading with agentic AI · Prompt &amp; Praxis</title>
+<style>
+  :root{--ink:#1f2d3a;--soft:#5c6f83;--ieee:#006699;--line:#d9e6f2;--gold:#b35c00;--bg:#f7fafc}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:30px}
+  .wrap{max-width:1170px;margin:0 auto;padding:0 15px}
+  .entrybanner{display:block;width:100%;margin:0 auto 26px}
+  .col{max-width:1140px}
+  h1{font-family:'Open Sans Condensed','Open Sans',sans-serif;font-weight:700;font-size:40px;line-height:1.2;margin:0 0 10px}
+  .standfirst{color:#33475b;margin:0 0 26px;font-size:18px}
+  .entry-date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ieee);margin:0 0 12px}
+  h2{font-size:22px;margin:1.6em 0 .5em;color:#004270}
+  h3{font-size:17px;margin:1.2em 0 .4em}
+  p{margin:.7em 0}
+  a{color:var(--ieee)}
+  .tag{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3em .8em;border-radius:3px;margin:.2em 0 .8em}
+  .note{background:#f1f6fa;border-left:4px solid var(--ieee);padding:12px 16px;font-size:.95em;margin:1em 0;border-radius:0 8px 8px 0}
+  /* guest authors */
+  .e3-guest{border:1px solid #cfe0f0;border-radius:10px;overflow:hidden;margin:1.2em 0;background:#f7fbfe}
+  .e3-guest-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .9em;padding:.7em 1em;background:#eaf3fa;cursor:pointer;user-select:none}
+  .e3-guest-bar:hover{background:#e0eef8}
+  .e3-guest-tag{background:#006699;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.3em .7em;border-radius:4px;text-transform:uppercase}
+  .e3-guest-names{font-size:.95rem;font-weight:700;color:#1a1a1a}
+  .e3-guest-hint{margin-left:auto;font-size:.8rem;font-style:italic;color:#5b6b7a}
+  .e3-guest-cards{display:flex;flex-wrap:wrap;gap:1em;padding:1em}
+  .e3-gcard{flex:1 1 300px;display:flex;gap:.9em;background:#fff;border:1px solid #d8e3ec;border-radius:8px;padding:.9em 1em}
+  .e3-gcard img{width:104px;height:128px;object-fit:cover;border:1px solid #e3e9f1;border-radius:4px;flex:0 0 auto}
+  .e3-gcard .g-name{margin:.1em 0 .3em;font-weight:700;font-size:1.02rem}
+  .e3-gcard .g-badge{background:#006699;color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.06em;padding:.18em .5em;border-radius:3px;vertical-align:middle;margin-left:.4em}
+  .e3-gcard .g-role{margin:.1em 0 .1em;font-size:.86rem;color:#333}
+  .e3-gcard .g-inst{margin:.1em 0 .6em;font-size:.82rem;color:#6a7a88}
+  .e3-gcard .g-bio{margin:0;font-size:.93rem;line-height:1.55;color:#333}
+  @media (max-width:640px){.e3-guest-cards{flex-direction:column}.e3-guest-hint{display:none}}
+  ol.steps{counter-reset:e3step;list-style:none;padding:0;margin:1em 0}
+  ol.steps li{position:relative;padding-left:2.4em;margin:.9em 0}
+  ol.steps li::before{counter-increment:e3step;content:counter(e3step);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--ieee);color:#fff;font-size:.82em;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .e3-panel{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:420px;margin:1.2em 0;display:block}
+  .e3-panel-toggle{border:1px solid var(--line);border-radius:12px;margin:1.2em 0;background:#fff}
+  .e3-panel-toggle>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#004270;list-style:none;position:relative}
+  .e3-panel-toggle>summary::-webkit-details-marker{display:none}
+  .e3-panel-toggle>summary::after{content:"\25BE";position:absolute;right:16px;top:14px;color:var(--soft);transition:transform .15s ease}
+  .e3-panel-toggle[open]>summary::after{transform:rotate(180deg)}
+  .e3-panel-toggle .e3-panel{margin:0 16px 16px}
+  /* TOC */
+  .series-toc{border:1px solid #c9def5;background:#f4f9ff;border-radius:4px;padding:14px 22px 12px;margin:0 0 26px;max-width:1140px}
+  .series-toc .toc-title{font-size:120%;font-weight:500;text-align:center;margin:0;padding:0 26px 8px 0;color:#333;cursor:pointer;list-style:none;position:relative}
+  .series-toc .toc-title::-webkit-details-marker{display:none}
+  .series-toc .toc-title::after{content:"\25BE";position:absolute;right:4px;top:2px;font-size:.7em;color:#666;transition:transform .15s ease}
+  .series-toc[open] .toc-title::after{transform:rotate(180deg)}
+  .series-toc[open] .toc-title{border-bottom:1px solid #dde9f7;margin-bottom:8px}
+  .series-toc .toc-list{list-style:none;counter-reset:toc;margin:0;padding:0}
+  .series-toc .toc-list li{counter-increment:toc;font-size:95%;font-weight:500;line-height:1.7;padding:0}
+  .series-toc .toc-list li::before{content:counter(toc) ". ";font-weight:700;color:#069}
+  .series-toc a{color:#069;text-decoration:none}
+  .series-toc a:hover{text-decoration:underline}
+  .series-toc .toc-now{color:#7a7a7a;font-size:.9em}
+  .series-toc.toc-bar{float:none;width:auto;max-width:1140px;margin:0 0 26px;padding:0 0 4px;clear:both;border:1px solid #c3d9ec;border-top:3px solid #006699;background:#fff}
+  .series-toc.toc-bar .toc-title{text-align:left;font-size:1.05rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px;margin:0;background:#006699;color:#fff}
+  .series-toc.toc-bar .toc-title::after{color:#fff;right:18px;top:16px;font-size:.8em}
+  .series-toc.toc-bar[open] .toc-title{padding-bottom:13px;margin-bottom:0;border-bottom:0}
+  .series-toc.toc-bar nav{padding:14px 22px 2px}
+  .series-toc.toc-bar .toc-list li{font-size:1.05rem;line-height:1.95}
+  .series-toc.toc-bar .toc-note{margin:12px 22px 6px;font-size:.85rem;color:#6a6a6a}
+  /* gate */
+  .gate{border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin:0 0 24px;background:var(--bg)}
+  .gate p{margin:0 0 16px;font-size:16px;color:var(--soft)}
+  .gate-row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=password]{font:inherit;font-size:16px;padding:10px 13px;border:1px solid #b9c9d8;border-radius:6px;width:220px;max-width:100%}
+  button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--ieee);border:0;border-radius:6px;padding:12px 24px;cursor:pointer}
+  footer{border-top:1px solid #ddd;margin-top:2em;padding-top:1em;font-size:.85rem;color:#5b6b7a}
+  code{background:#eef3f8;padding:.1em .35em;border-radius:4px}
+  @media (max-width:600px){h1{font-size:28px;line-height:34px}.wrap{padding:0 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <img class="entrybanner" src="assets/banner-b2.png" alt="Prompt &amp; Praxis — Experiments in AI and professional communication · A working series for IEEE ProComm · Simon Wang">
+
+  <div class="col">
+    <details class="series-toc toc-bar" open>
+      <summary class="toc-title">Table of Contents</summary>
+      <nav aria-label="Entries in this series">
+        <ol class="toc-list">
+          <li><a target="_top" rel="noopener" href="https://procomm.ieee.org/ai-resources/prompt-and-praxis/entry01/">Entry 1: From plain texts to playable</a> <span class="toc-now">&middot; earlier entry</span></li>
+          <li><a target="_top" rel="noopener" href="https://procomm.ieee.org/ai-resources/prompt-and-praxis/entry02/">Entry 2: Introduction to Agentic AI</a> <span class="toc-now">&middot; earlier entry</span></li>
+          <li class="toc-current"><a target="_top" rel="noopener" href="https://procomm.ieee.org/ai-resources/prompt-and-praxis/entry03/">Entry 3: Reading with agentic AI</a> <span class="toc-now">&middot; reading now</span></li>
+        </ol>
+      </nav>
+      <p class="toc-note">Later entries follow every two weeks.</p>
+    </details>
+    <details class="series-toc toc-bar">
+      <summary class="toc-title">About this blog series</summary>
+      <p>Dr Simon Wang is Lecturer in English and Innovation Officer at the Language Centre, Hong Kong Baptist University. This series documents his experiments with AI technologies, and his exploration of how professional communication researchers, teachers and practitioners can communicate more effectively with large language models. Entries are written collaboratively: the AI model drafts the text, he directs and corrects it, and he reviews every sentence as gatekeeper before taking full responsibility for what is published. The code shared in these entries is open-sourced in the series repository.</p>
+      <p>All assertions, experiments and outcomes in these entries are his own; they are not an endorsement by IEEE, IEEE ProComm, or IEEE as a whole.</p>
+    </details>
+
+    <p class="entry-date"><i>Prompt &amp; Praxis</i> (IEEE ProComm) &middot; Entry Three &middot; Series Host: Dr Simon Wang (Language Centre, HKBU)</p>
+    <span class="tag">Draft · password protected</span>
+    <h1>Leverage agentic AI to read journal articles at scale, with a focus on the Introduction section</h1>
+    <p class="standfirst">Picking up step three of Gosztyla&rsquo;s reading routine, this entry shows how agentic AI can help us read more papers efficiently without removing the human from the loop: we distill our own reading route into a written skill, let the agent run it at scale, and check each result against the source text. The approach and resources are transferable to other agentic AI platforms.</p>
+
+    <div class="e3-guest" id="e3guest">
+      <div class="e3-guest-bar" onclick="var c=document.getElementById('e3guest-cards');var h=document.getElementById('e3guest-hint');var hidden=c.style.display==='none';c.style.display=hidden?'flex':'none';h.textContent=hidden?'— click to collapse/expand details':(window.innerWidth>640?'— click to collapse/expand details':'');" role="button" tabindex="0" aria-expanded="true">
+        <span class="e3-guest-tag">Guest Authors</span>
+        <span class="e3-guest-names">Wenyun (Winnie) FU (Journalism, HKBU) &nbsp;&middot;&nbsp; Zian (Andy) Zheng (Computer Science, HKBU)</span>
+        <span class="e3-guest-hint" id="e3guest-hint">&mdash; click to collapse/expand details</span>
+      </div>
+      <div class="e3-guest-cards" id="e3guest-cards">
+        <div class="e3-gcard">
+          <img src="assets/winnie-portrait.jpg" alt="Portrait of Wenyun (Winnie) FU">
+          <div>
+            <p class="g-name">Wenyun (Winnie) FU <span class="g-badge">CO-AUTHOR</span></p>
+            <p class="g-role">Final year student &middot; <b>Department of Journalism</b></p>
+            <p class="g-inst">School of Communication, Hong Kong Baptist University</p>
+            <p class="g-bio">Final-year Journalism undergraduate, HKBU. Human-in-the-loop writing workflows, source verification, literature synthesis.</p>
+          </div>
+        </div>
+        <div class="e3-gcard">
+          <img src="assets/andy-portrait.jpg" alt="Portrait of Zian (Andy) Zheng">
+          <div>
+            <p class="g-name">Zian (Andy) Zheng <span class="g-badge">CO-AUTHOR</span></p>
+            <p class="g-role">Final year student &middot; <b>Department of Computer Science</b></p>
+            <p class="g-inst">Faculty of Science, Hong Kong Baptist University</p>
+            <p class="g-bio">Final-year Computer Science undergraduate, HKBU. Agentic pipelines, prototyping, API orchestration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="e3gate">
+      <div class="gate">
+        <p style="font-weight:700;color:var(--ink)">This entry is being prepared</p>
+        <p>Entry 3 of <i>Prompt &amp; Praxis</i> is at draft stage. Reviewers may preview the text — enter the access password:</p>
+        <div class="gate-row">
+          <input id="e3pass" type="password" placeholder="Enter password" aria-label="Entry password" onkeydown="if(event.key==='Enter')e3unlock()">
+          <button onclick="e3unlock()">View draft</button>
+        </div>
+        <p id="e3err" style="display:none;color:#b35c00;margin:12px 0 0">Wrong password — try again.</p>
+      </div>
+    </div>
+
+    <div id="e3body" style="display:none">
+
+      <h2>Part 1 · How can agentic AI help us read journal articles</h2>
+      <p>In <a href="https://procomm.ieee.org/ai-resources/prompt-and-praxis/entry02/">entry 02</a>, we demonstrated how agentic AI could offer an alternative route to implement the first two steps proposed by Gosztyla in her <a href="https://www.nature.com/articles/d41586-022-01878-7"><i>Nature</i> Career Column</a>. Instead of relying on off-the-shelf software solutions such as Zotero and Feedly for research literature management, agentic AI can build mini apps on the fly to meet our customised needs.</p>
+      <p>When it comes to step 3, the actual reading of the literature, Gosztyla focused on how to manage time effectively and develop an efficient workflow without discussing how to leverage the technology to assist reading. This is understandable as the column was written before the advent of the Large Language Models.</p>
+      <p>Now Generative AI offers new possibilities given their capabilities to simulate comprehension of natural languages and generate human-like texts. In this entry, we explore how agentic AI can help us read more papers efficiently.</p>
+
+      <h2>Part 2 · Teaching AI to read journal articles through skill development</h2>
+      <p>We can always send an article to an LLM for a summary or another deliverable. There are two limitations in this approach. First, human is not in the loop. Even if we write good prompts to enhance the quality of the output, it is still the LLM deciding how to read. Second, we can only send one article at a time, making it difficult to scale up the solution, i.e. asking the LLM to read, for example, 100 journal articles.</p>
+      <p>In this entry, we take a different approach by first teaching AI how to read a journal article to meet our needs. The teaching process involves developing a skill for the AI agent which can then apply the skill to numerous journal articles. This is what we mean by &ldquo;Leverage agentic AI to read journal articles at scale, with a focus on the Introduction section&rdquo;.</p>
+      <p>To teach an AI agent to read the research article, the following steps are taken:</p>
+      <ol class="steps">
+        <li><b>Step 1</b> — A human researcher read through the paper verbally while screen-recording, generating video recordings and transcripts. For the demo, we analyzed Jwa (2027), <a href="https://www.sciencedirect.com/science/article/pii/S1060374326001074?via%3Dihub">a recent article</a> published in the <i>Journal of Second Language Writing</i>.</li>
+        <li><b>Step 2</b> — An AI agent was given video recordings, transcripts and the PDF of the paper to learn how the paper was read. Check out the doc <a href="https://my.feishu.cn/docx/ZV8qd5AKJoJ9b2xRntCcitZJn3e">here</a> for more details.</li>
+        <li><b>Step 3</b> — A skill package is created for AI agents to access and apply to new research articles: <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-03/skill">github.com/tesolchina/promptpraxis · entries/entry-03/skill</a>. The interactive panel below shows how the skill works — its inputs, seven steps, refusal list, hard rules, and how the routine evolved.</li>
+        <li><b>Step 4</b> — The skill package will then be applied by an AI agent to a sample paper. More details can be found in Part 3 below.</li>
+      </ol>
+      <div class="note"><b>Note:</b> screen-recording is not a must; the human researcher could share how they read papers in different formats, e.g. as an annotated research article.</div>
+
+      <details class="e3-panel-toggle">
+        <summary>Interactive panel · The skill in motion: inputs, seven steps, refusal list, hard rules, and how the routine evolved</summary>
+        <iframe class="e3-panel" src="entry03-skill.html" title="intro-mapper skill: how the written routine works" scrolling="no"></iframe>
+      </details>
+
+      <h2>Part 3 · Applying the skills to a sample paper</h2>
+      <p>Here we present step 4 described above in more detail and review the results of the application.</p>
+      <ol class="steps">
+        <li><b>Step 1</b> — Provide the AI agent with the links to skill package and sample paper to analyze.</li>
+        <li><b>Step 2</b> — The AI agent will access the skill and analyze the paper producing results in various formats.</li>
+        <li><b>Step 3</b> — Human researchers will review the output and provide feedback for the agent to revise the output and propose changes to the skill package.</li>
+        <li><b>Step 4</b> — (Optional) Issue a pull request to propose changes to the skill.</li>
+      </ol>
+      <p>It is important to note that a skill can evolve over time as more human users provide feedback to the results of agents applying the skills. As suggested in step 4, we welcome pull requests from our readers&rsquo; community to suggest how the skill of visualizing the structure of Introduction sections of research papers can be improved. Winnie has already run the skill on a second paper, Dong, Wang &amp; Li (2026); her full demo &mdash; boundaries, paragraph inventory, visual maps and edge audit &mdash; is recorded in <a href="https://my.feishu.cn/docx/SgHudMPIiovWl1xmmMQc19rRnqf?from=from_copylink">this doc</a>.</p>
+
+      <details class="e3-panel-toggle">
+        <summary>Interactive panel · Jwa (2027) output explorer: paragraph map, six spoken claims checked against the text, and the baseline comparison</summary>
+        <iframe class="e3-panel" src="entry03-jwa.html" title="Jwa (2027) output explorer: paragraphs and spoken claims checked against the text" scrolling="no"></iframe>
+      </details>
+
+      <h2>Part 4 · Over to the readers</h2>
+      <p>To further validate our approach, we invite readers of this blog entry to apply the skill using their AI agents and share the output with us. In <a href="https://my.feishu.cn/drive/folder/Bw21fF556lTl7AdJiqWcjqcWnQg?from=from_copylink">this folder</a>, we present the output shared by our readers. We welcome more readers to share the output by 31 Dec 2026 and will update the folder. If interested, please contact Andy (<a href="mailto:zian.zheng0715@gmail.com">zian.zheng0715@gmail.com</a>) or Winnie (<a href="mailto:winnie.fu.208@gmail.com">winnie.fu.208@gmail.com</a>) by email.</p>
+
+      <h2>Part 5 · AI agents as an amplifier of human insights and skills</h2>
+      <p>Generally speaking, AI is good at solving problems without the need to understand the users&rsquo; specific needs as the Large Language Models are trained on enormous amounts of textual data from diverse sources. Yet, AI does not understand the needs of individual users. In the case of reading journal articles, different users may approach the texts in their own ways. In this entry, we illustrate how a researcher can teach an AI agent to read a journal article not in a generally intelligent way relying on LLM&rsquo;s training data and users&rsquo; prompts, but to imitate and simulate the researchers&rsquo; approach to reading a research paper. Since users may ask an AI agent to develop skills that reflect their idiosyncratic preferences, the approach illustrated in this entry can be applicable to a wide range of users&rsquo; needs.</p>
+
+      <footer>
+        <p>Series repository: <a href="https://github.com/tesolchina/promptpraxis">github.com/tesolchina/promptpraxis</a>. Demo paper: Jwa, S. (2027), <i>Enhancing learner autonomy: Action research in a ChatGPT-assisted L2 writing classroom</i>, Journal of Second Language Writing 75, 101387. DOI: 10.1016/j.jslw.2026.101387. On a paywalled paper the map is for personal comprehension; the DOI is what appears in public artefacts.</p>
+      </footer>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var HASH = "1271e2d8d5c71196cfb4d28301ede1de50ea1a1721240269925aaff7f90fda40";
+  function sha256hex(s){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b), function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    });
+  }
+  window.e3unlock = function(){
+    var err = document.getElementById('e3err');
+    if (!window.crypto || !crypto.subtle) {
+      err.textContent = 'This browser cannot verify the password. Please use a current browser over https.';
+      err.style.display = 'block'; return;
+    }
+    sha256hex(document.getElementById('e3pass').value).then(function(h){
+      if (h === HASH) {
+        document.getElementById('e3gate').style.display = 'none';
+        document.getElementById('e3body').style.display = 'block';
+        try{sessionStorage.setItem('pp-e3','1');}catch(e){}
+        report();
+      } else { err.style.display = 'block'; }
+    });
+  };
+  try{ if(sessionStorage.getItem('pp-e3')==='1'){
+    document.getElementById('e3gate').style.display='none';
+    document.getElementById('e3body').style.display='block';
+  }}catch(e){}
+
+  // ---- panel fitting -------------------------------------------------
+  // Children live on the same origin, so measure their documents directly:
+  // the one-shot postMessage they fire on parse can land before this
+  // listener exists (that is why both panels used to stick at 420px).
+  var MIN_PANEL = 420;
+  function panels(){ return document.querySelectorAll('iframe.e3-panel'); }
+  // scrollHeight always reports at least the viewport, so measuring it would
+  // feed the iframe height back into itself. Measure the real content bottom.
+  function contentBottom(doc){
+    if (!doc || !doc.body) return 0;
+    var body = doc.body, max = body.offsetHeight || 0, kids = body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var r = el.getBoundingClientRect();
+      if (r.bottom > max) max = r.bottom;
+    }
+    return Math.round(max);
+  }
+  function fit(f){
+    var hgt = 0;
+    try { hgt = contentBottom(f.contentDocument); } catch (e) { hgt = 0; }
+    if (hgt > 0) {
+      var target = Math.max(MIN_PANEL, hgt + 24);
+      if (Math.abs((parseInt(f.style.height, 10) || 0) - target) > 1) f.style.height = target + 'px';
+    }
+  }
+  function fitAll(){
+    Array.prototype.forEach.call(panels(), fit);
+    report();
+  }
+  function ask(){
+    Array.prototype.forEach.call(panels(), function(f){
+      try { f.contentWindow.postMessage({type:'pp-need-height'}, '*'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'pp-need-height') { report(); return; }
+    if (d.type !== 'pp-height') return;
+    Array.prototype.forEach.call(panels(), function(f){
+      try {
+        if (f.contentWindow && f.contentWindow === e.source) {
+          f.style.height = Math.max(MIN_PANEL, (d.height || 0) + 24) + 'px';
+          report();
+        }
+      } catch (err) {}
+    });
+  });
+
+  // Report this embed's own height to the WP parent
+  function report(){
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var last = document.body.lastElementChild;
+    while (last && (last.tagName === 'SCRIPT' || last.tagName === 'FOOTER' || last.tagName === 'STYLE')) last = last.previousElementSibling;
+    if (last && last.getBoundingClientRect) {
+      var bottom = last.getBoundingClientRect().bottom + window.scrollY;
+      if (bottom > 200 && bottom < h) h = bottom;
+    }
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({type:'pp-height', height:h}, '*');
+    }
+  }
+
+  function boot(){
+    Array.prototype.forEach.call(panels(), function(f){
+      fit(f);
+      if (f.getAttribute('data-fit-bound') === '1') return;
+      f.setAttribute('data-fit-bound','1');
+      f.addEventListener('load', function(){ fit(f); ask(); });
+    });
+    ask();
+    fitAll();
+    // fonts, images and lazy panels settle over the first seconds
+    [200,600,1200,2400,4000,6000].forEach(function(t){ setTimeout(fitAll, t); });
+    if (window.ResizeObserver && document.body) {
+      try { new ResizeObserver(function(){ fitAll(); }).observe(document.body); } catch (e) {}
+    }
+    document.addEventListener('toggle', function(){ setTimeout(fitAll, 60); }, true);
+    document.addEventListener('click', function(){ setTimeout(fitAll, 60); }, true);
+  }
+
+  window.addEventListener('load', boot);
+  window.addEventListener('resize', function(){ fitAll(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) fitAll(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(fitAll, 1200);
+})();
+</script>
+</body>
+</html>
