@@ -45,6 +45,12 @@
   .fig img{width:100%;height:auto;display:block;border-radius:6px}
   .fig .cap{font-size:13px;color:var(--soft);margin-top:8px}
   code{background:#eef3f8;padding:.1em .35em;border-radius:4px}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92rem}
+  .table-wrap{overflow-x:auto}
+  table{min-width:520px}
+  th,td{border:1px solid var(--line);padding:.5em .7em;text-align:left}
+  th{background:#eaf3fa;color:#004270}
+  tr:nth-child(even) td{background:#f7fbfe}
   .ref-list{font-size:.9rem;color:#333}
   footer{border-top:1px solid #ddd;margin-top:2em;padding-top:1em;font-size:.85rem;color:#5b6b7a}
   @media (max-width:600px){h1{font-size:28px;line-height:34px}.wrap{padding:0 14px}}
@@ -147,18 +153,79 @@
     <p class="note">Related tutoring reference (verified): Alam, N., Maniktala, M., Mostafavi, B., Chi, M., &amp; Barnes, T. (2023). Does knowing when help is needed improve subgoal hint performance in an intelligent data-driven logic tutor? <i>AAAI-23 Proceedings</i>, 15895–15902. <a href="https://ojs.aaai.org/index.php/AAAI/article/download/26887/26659" target="_blank" rel="noopener">link</a>. (The ITS meta-analysis suggested in the chat still has its citation metadata to confirm before publication.)</p>
 
     <h2>Part 3 · Module 2 — Experiments</h2>
-    <div class="outline-sec">
-      <p class="os-note">Outline only — prose not drafted yet</p>
-      <ul>
-        <li>What the module does: execute the proposed experiments, log results, and visualise for the write-up.</li>
-        <li><strong>v1 (template-based):</strong> a human-provided scaffold — official templates NanoGPT, 2D Diffusion, Grokking; community templates also checked in; the system plans up to five experiments, edits code through Aider, debugs its own failures, and keeps an experimental journal as memory. Stage order <code>generate_ideas → perform_experiments → perform_writeup → perform_review</code>; entry <code>launch_scientist.py</code>.</li>
-        <li><strong>v2 (template-free):</strong> progressive best-first agentic tree search over four stages (preliminary investigation → hyperparameter tuning → research agenda execution → ablation studies), guided by an experiment manager agent; entry <code>launch_scientist_bfts.py</code>, config <code>bfts_config.yaml</code>; built on the AIDE project; node types include hyperparameter, ablation, replication, aggregation.</li>
-        <li><strong>Data:</strong> no standalone front-loaded EDA stage in either version; data inspection happens inside experiment nodes. v1 works on small character-level text sets prepared by the template; v2 takes a broad topic description plus an optional dataset reference (<code>--add_dataset_ref</code>).</li>
-        <li><strong>Compute and environment:</strong> v2 needs Linux + NVIDIA GPU/CUDA; a single paper can run many hours. Expected inputs: template/subfield, base model and provider API key, novelty engine, number of ideas, GPUs.</li>
-        <li><strong>Safety boundary:</strong> the codebase executes LLM-written code, may use potentially dangerous packages, uncontrolled web access, and spawn processes; run in a restricted container, and state this boundary in the entry.</li>
-        <li><strong>Visual V3:</strong> repo/entry-point call graph from the cloned trees — v1 linear stages vs v2 tree search.</li>
-      </ul>
+    <p>Module 2 takes the idea that survives the novelty check and turns it into runnable work: write code, execute experiments, debug failures, log results, and prepare figures for the write-up. The upstream pipeline ran this module in two settings; we then ran a small, CPU-based slice of our own so we could inspect the loop directly rather than only read about it.</p>
+
+    <h3>Experiments run by the Nature team</h3>
+    <p><strong>Focused mode (v1, template-based).</strong> In the first setting, the system works inside a human-authored code scaffold. The official templates checked into the repository are NanoGPT, 2D Diffusion, and Grokking; a further set of community templates is also committed. The top-level entry <code>launch_scientist.py</code> chains idea generation, novelty check, experiments, write-up and review in sequence, with no hand back to a person between stages. Inside <code>perform_experiments.py</code>, the LLM edits code through the Aider coding agent, a subprocess runs <code>experiment.py</code>, and the return code and results JSON are fed back into the next prompt. The inner loop has hard caps (five experiment runs, four iterations per run); a failed run retries up to the iteration cap, after which the idea is marked failed and the runner moves on.</p>
+
+    <p><strong>Template-free open-ended mode (v2, agentic tree search).</strong> In the second setting, no template is supplied. The entry <code>launch_scientist_bfts.py</code> feeds an open brief (title, keywords, TL;DR, abstract) into <code>perform_ideation_temp_free.py</code>, then hands the idea to an <code>AgentManager</code> that runs a best-first tree search over four stages: preliminary investigation (basic working prototype, viability), hyperparameter tuning (converging curves, at least two datasets), execution of the main research agenda, and ablation studies. At each stage an LLM evaluator picks the best leaf node to seed the next stage; candidate nodes are hyperparameter, ablation, replication and aggregation nodes. The search is built on the AIDE project. Once the tree search finishes, the pipeline moves to plotting, write-up, text review and VLM figure review.</p>
+
+    <p><strong>Data and inspection.</strong> Neither version has a standalone front-loaded EDA stage. Data inspection happens inside experiment nodes — code run, plotting, LLM/VLM critique — rather than as a separate human data-exploration step. v1 works on small character-level text sets prepared by the template; v2 takes a broad topic description plus an optional dataset reference.</p>
+
+    <p><strong>Compute environment.</strong> The orchestrating system itself (ideation, code editing, run, write-up, review) runs on CPU with API calls; the GPU is consumed only by the experiment worker subprocesses that train neural-network templates. v2 detects GPUs and falls back to CPU-only when none are available, but templates that train neural models still expect a Linux + NVIDIA GPU/CUDA environment, and a single manuscript can run for many hours.</p>
+
+    <div class="fig">
+      <img src="assets/module2-codebase.svg" alt="Module 2 codebase call graph: v1 linear stages versus v2 best-first tree search">
+      <div class="cap">Figure 4. Module 2 codebase call graph from the cloned repositories: v1 runs a linear chain of scripts, while v2 searches an agentic tree across four stages.</div>
     </div>
+
+    <div class="note"><b>Execution boundary:</b> the module executes LLM-written code in subprocesses, with timeouts and failed/buggy nodes recorded by the runner. Code of this kind should be run only inside an isolated, restricted container; we treat that isolation as a non-negotiable boundary rather than an optional setup.</div>
+
+    <h3>Experiments we ran: a minimal hint-timing simulator slice</h3>
+    <p>Our own slice stays CPU-computable and does not involve real learners. We calibrated a Markov-chain simulated student on public behavioural telemetry from TutorTrace — two introductory Python courses with an integrated AI tutor, 371 students and 10,590 segments (the raw 213 MB telemetry is not committed; only small derived tables are). Observed states are thinking, implementing, testing, debugging and seekingHelp; debugging and seekingHelp count as struggle states.</p>
+
+    <p>We compared five hint-timing policies: <strong>immediate</strong> (hint every time a struggle state is entered), <strong>delayed</strong> (hint after two consecutive struggle segments), <strong>none</strong> (no hint; final feedback only), <strong>adaptive_transition</strong> (hint when a struggle state follows a testing segment), and <strong>adaptive_persist</strong> (hint after two consecutive steps in the same struggle state). The base run uses seed 42, 1000 simulated students per policy, a 40-step maximum, and two assumption parameters: completion from a testing segment <code>P_SOLVED_FROM_TESTING=0.15</code> and hint help mass <code>HINT_HELP_MASS=0.45</code>.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Policy</th><th>Success rate</th><th>Mean steps</th><th>Mean hints</th><th>Mean struggle segments</th></tr></thead>
+      <tbody>
+        <tr><td>immediate</td><td>0.374</td><td>32.05</td><td>11.57</td><td>11.57</td></tr>
+        <tr><td>adaptive_transition</td><td>0.239</td><td>34.92</td><td>0.82</td><td>13.84</td></tr>
+        <tr><td>delayed</td><td>0.237</td><td>35.13</td><td>0.62</td><td>14.03</td></tr>
+        <tr><td>adaptive_persist</td><td>0.221</td><td>35.32</td><td>0.00</td><td>14.13</td></tr>
+        <tr><td>none</td><td>0.226</td><td>35.50</td><td>0.00</td><td>14.26</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Stage-1 observations — this model only, not a pedagogical claim:</p>
+    <ul>
+      <li><strong>immediate</strong> ranks first on completion, but at the cost of roughly 11.6 hints per simulated student.</li>
+      <li><strong>adaptive_transition</strong> sits close to <strong>delayed</strong> (0.239 vs 0.237) with slightly more hints; both remain well below immediate.</li>
+      <li><strong>adaptive_persist</strong> never fires: the calibrated chain has zero debugging→debugging and seekingHelp→seekingHelp self-transitions, so "two steps in the same struggle state" never occurs. It collapses to <strong>none</strong> — a property of the observed transitions, not a tuned outcome.</li>
+    </ul>
+
+    <div class="fig">
+      <img src="assets/eda_overview.png" alt="EDA overview of the TutorTrace derived data: state mix, transition counts and dwell times">
+      <div class="cap">Figure 5. Calibration overview: state mix, transition counts and dwell times derived from the TutorTrace segments.</div>
+    </div>
+
+    <div class="fig">
+      <img src="assets/success_and_hints.png" alt="Success rate and mean hints by policy">
+      <div class="cap">Figure 6. Success rate and mean hints per simulated student, by policy (base run).</div>
+    </div>
+
+    <div class="fig">
+      <img src="assets/steps_box.png" alt="Steps to completion by policy">
+      <div class="cap">Figure 7. Distribution of steps to completion, by policy.</div>
+    </div>
+
+    <p><strong>Sensitivity check.</strong> A second run (N=500 per policy, seed 42) varies the two assumption parameters one factor at a time: <code>P_SOLVED_FROM_TESTING</code> at 0.05, 0.10, 0.15, 0.20, 0.25 and <code>HINT_HELP_MASS</code> at 0.20, 0.35, 0.45, 0.60, 0.75. Across the tested grid:</p>
+    <ul>
+      <li><strong>immediate</strong> ranks first in every configuration.</li>
+      <li>Absolute success rate moves mainly with <code>P_SOLVED_FROM_TESTING</code>; <code>HINT_HELP_MASS</code> only moves the hinted policies, and the none policy is flat by construction.</li>
+      <li><strong>delayed</strong> does not beat <strong>none</strong> for completion in this model.</li>
+      <li><strong>adaptive_transition</strong> edges <strong>delayed</strong> at four of five solved-probability levels and at all five mass levels, but the edge is modest and reverses at the lowest level (0.05); with N=500 this is not a robust dominance claim.</li>
+      <li><strong>adaptive_persist</strong> tracks <strong>none</strong> across the grid, for the self-transition reason given above.</li>
+    </ul>
+
+    <div class="fig">
+      <img src="assets/sensitivity.png" alt="Sensitivity of policy success rates to the two assumption parameters">
+      <div class="cap">Figure 8. Sensitivity scan: success rates by policy as the two assumption parameters vary one factor at a time.</div>
+    </div>
+
+    <div class="note"><b>Limits, read before citing any number:</b> the hint effect is an explicit assumption (<code>HINT_HELP_MASS</code>), not a measured causal effect — the source dataset has no counterfactual hint condition. Completion from a testing segment is also an assumption, and the absolute success rates depend on it. This is a fixed-policy simulator, not yet the AI Scientist agent loop; it runs on a CPU sandbox, with no real subjects, no wet-lab data, and no neural-network training. The reproducible slice lives in <a href="https://github.com/tesolchina/promptpraxis/tree/main/entries/entry-04/experiments/hint-timing-sim" target="_blank" rel="noopener">entries/entry-04/experiments/hint-timing-sim</a>.</div>
 
     <h2>Part 4 · Module 3 — Writing and reviewing a manuscript</h2>
     <div class="outline-sec">
