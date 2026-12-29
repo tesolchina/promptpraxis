@@ -30,7 +30,7 @@ students' devices.
 
 | Tool | Maker | Entry point | Best for |
 |---|---|---|---|
-| Doubao 豆包 | ByteDance | doubao.com/chat; desktop doubao.com/download/desktop; mobile app store "豆包" | Quick research, brainstorming, drafting; strong in Chinese and English |
+| Doubao | ByteDance | doubao.com/chat; desktop doubao.com/download/desktop; mobile app store search "Doubao" | Quick research, brainstorming, drafting; strong in Chinese and English |
 | WorkBuddy | Tencent | workbuddy.ai (CN mirror workbuddy.cn); free tier | Ongoing team research; keeps context, works with documents; Ask → Plan → Craft flow |
 | Codex | OpenAI | Sign in with a ChatGPT account; desktop Codex mode, CLI, IDE extension or web | Building small pages or tools in a project folder. ChatGPT access may be restricted in some regions |
 
